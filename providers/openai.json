@@ -2,8 +2,11 @@
   "schemaVersion": 1,
   "provider": "openai",
   "name": "OpenAI",
-  "version": "1.3.0",
-  "tool": { "min": 4 },
+  "version": "1.4.1",
+  "tool": { "min": 5 },
+  "usage": [
+    { "providerId": "openai-codex", "protocol": "codex.v1", "path": "/backend-api/wham/usage", "card": "windows", "bar": "tightest", "bucket": "Codex", "refreshSeconds": 300 }
+  ],
   "entries": [
     {
       "id": "chatgpt-plan",

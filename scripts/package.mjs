@@ -33,6 +33,8 @@ export function build(root, index, files) {
     engines: { node: '>=24' }, bin: { 'openvulcan-models': 'cli.mjs' }, openvulcanCatalog: JSON.stringify(index),
   }, {
     'index.json': encode(index), 'release.pub': key, 'cli.mjs': readFileSync(join(root, 'src/cli.mjs')),
+    'defaults.json': encode([...files].filter(([id, bytes]) =>
+      id === 'openai' || JSON.parse(bytes.toString('utf8')).usage?.length).map(([id]) => id)),
     'runtime.mjs': stripTypeScriptTypes(readFileSync(join(root, 'src/runtime.ts'), 'utf8')),
   })
 }

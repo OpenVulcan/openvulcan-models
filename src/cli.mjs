@@ -27,7 +27,11 @@ if (command === 'import') {
 } else if (command === 'update') {
   if (id) await catalog.sync(id)
   else {
-    if (!catalog.provider('openai')) await catalog.sync('openai')
+    const defaults = new Set(JSON.parse(read('defaults.json')))
+    for (const { id, installed, compatible } of catalog.info().providers) {
+      if (!installed && compatible && defaults.has(id)) await catalog.sync(id)
+      if (catalog.info().issue) break
+    }
     if (!catalog.info().issue) await catalog.sync()
   }
 }

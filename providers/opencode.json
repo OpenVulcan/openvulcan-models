@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "provider": "opencode",
+  "name": "OpenCode",
+  "version": "1.0.1",
+  "tool": { "min": 5 },
+  "entries": [],
+  "usage": [
+    { "providerId": "opencode-go", "protocol": "go.v1", "path": "/console/api/go/status", "card": "windows", "bar": "tightest", "refreshSeconds": 300 }
+  ]
+}

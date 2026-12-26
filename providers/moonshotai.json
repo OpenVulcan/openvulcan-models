@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "provider": "moonshotai",
+  "name": "Moonshot AI",
+  "version": "1.0.0",
+  "tool": { "min": 5 },
+  "entries": [],
+  "usage": [
+    { "providerId": "kimi-coding", "protocol": "kimi.v1", "path": "/coding/v1/usages", "card": "windows", "bar": "tightest", "refreshSeconds": 300 }
+  ]
+}

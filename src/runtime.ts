@@ -7,7 +7,8 @@ import { join } from 'node:path'
 const imagesVersion = 2
 const pricingVersion = 3
 const inferenceVersion = 4
-export const toolVersion = inferenceVersion
+const usageVersion = 5
+export const toolVersion = usageVersion
 export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
@@ -63,6 +64,28 @@ export interface ImageModel {
   markup: boolean
   complexity?: string[]
 }
+// Only named native routes can authorize a query. Manifests may move a read endpoint
+// within its API namespace, never select an origin, credentials or executable code.
+// 只允许原生线路授权。清单可调整同一 API 下的读取路径，不可指定域名、凭据或代码。
+const usageRoutes = {
+  'codex.v1': ['openai', '/backend-api/wham/', 'openai-codex'],
+  'minimax.v1': ['minimax', '/v1/token_plan/', 'minimax', 'minimax-cn'],
+  'go.v1': ['opencode', '/console/api/go/', 'opencode-go'],
+  'kimi.v1': ['moonshotai', '/coding/v1/', 'kimi-coding'],
+  'deepseek.v1': ['deepseek', '/user/', 'deepseek', 'deepseek-official'],
+  'openrouter.v1': ['openrouter', '/api/v1/', 'openrouter'],
+  'mimo-balance.v1': ['xiaomi', '/v1/platform/', 'xiaomi'],
+  'mimo-plan.v1': ['xiaomi', '/v1/platform/', 'xiaomi-token-plan-cn', 'xiaomi-token-plan-sgp', 'xiaomi-token-plan-ams'],
+} as const
+export interface UsageSpec {
+  providerId: string
+  protocol: keyof typeof usageRoutes
+  path: string
+  card: 'windows' | 'balance'
+  bar: 'primary' | 'model' | 'tightest' | 'balance' | 'off'
+  bucket?: string
+  refreshSeconds: number
+}
 export interface Provider {
   schemaVersion: 1
   provider: string
@@ -70,6 +93,7 @@ export interface Provider {
   version: string
   tool: ToolRange
   entries: Entry[]
+  usage?: UsageSpec[]
   images?: {
     protocol: 'openai-images.v1'
     binding: { kind: 'native'; providerId: 'openai' }
@@ -221,14 +245,35 @@ export function validateInference(data: Provider) {
   }
 }
 
+export function validateUsage(data: Provider) {
+  if (data.usage === undefined) return ensure(data.entries.length > 0)
+  ensure(data.tool.min >= usageVersion && Array.isArray(data.usage) && data.usage.length > 0 && data.usage.length <= 64)
+  const ids = new Set<string>()
+  for (const rule of data.usage) {
+    only(rule, ['providerId', 'protocol', 'path', 'card', 'bar', 'bucket', 'refreshSeconds'])
+    ensure(typeof rule.protocol === 'string' && Object.hasOwn(usageRoutes, rule.protocol))
+    const [owner, prefix, ...allowed] = usageRoutes[rule.protocol]
+    const balance = ['deepseek.v1', 'openrouter.v1', 'mimo-balance.v1'].includes(rule.protocol)
+    ensure(data.provider === owner && allowed.some(id => id === rule.providerId) && !ids.has(rule.providerId)
+      && typeof rule.path === 'string' && rule.path.length <= 128 && rule.path.startsWith(prefix)
+      && /^(?:\/[a-zA-Z0-9_-]+)+$/.test(rule.path)
+      && rule.card === (balance ? 'balance' : 'windows')
+      && (rule.bucket === undefined || (!balance && title(rule.bucket, 80)))
+      && (balance ? ['balance', 'off'] : ['primary', 'tightest', 'model', 'off']).includes(rule.bar)
+      && Number.isInteger(rule.refreshSeconds) && rule.refreshSeconds >= 60 && rule.refreshSeconds <= 86400)
+    ids.add(rule.providerId)
+  }
+}
+
 export function validateProvider(id: string, meta: Descriptor, document: string): Provider {
   ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
     && createHash('sha256').update(document).digest('hex') === meta.sha256)
   const data: Provider = JSON.parse(document)
-  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images'])
+  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage'])
   ensure(data.schemaVersion === 1 && data.provider === id && data.name === meta.name && data.version === meta.version
     && JSON.stringify(data.tool) === JSON.stringify(meta.tool) && Array.isArray(data.entries)
-    && data.entries.length > 0 && data.entries.length <= 64)
+    && data.entries.length <= 64)
+  validateUsage(data)
   const entries = new Set<string>()
   const targets = new Set<string>()
   for (const entry of data.entries) {
@@ -262,6 +307,7 @@ export function changes(previous: Provider | undefined, next: Provider): Change 
     for (const entry of p?.entries ?? []) {
       for (const model of entry.models) versions.set(entry.id + '/' + model.id, JSON.stringify([entry.binding, model]))
     }
+    for (const rule of p?.usage ?? []) versions.set('usage/' + rule.providerId, JSON.stringify(rule))
     const images = p?.images
     if (images) {
       for (const model of images.models) {

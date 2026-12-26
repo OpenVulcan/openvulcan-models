@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "provider": "openrouter",
+  "name": "OpenRouter",
+  "version": "1.0.0",
+  "tool": { "min": 5 },
+  "entries": [],
+  "usage": [
+    { "providerId": "openrouter", "protocol": "openrouter.v1", "path": "/api/v1/credits", "card": "balance", "bar": "balance", "refreshSeconds": 300 }
+  ]
+}

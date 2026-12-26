@@ -70,6 +70,35 @@ function release(version, ...providers) {
 }
 
 const initial = release('2024.02.29.1', provider())
+
+test('usage-only bindings can change the card and refresh schedule without a host upgrade', async t => {
+  const spec = { providerId: 'minimax-cn', protocol: 'minimax.v1', path: '/v1/token_plan/remains',
+    card: 'windows', bar: 'model', refreshSeconds: 300 }
+  const source = { ...provider('minimax'), tool: { min: 5 }, entries: [], usage: [spec] }
+  const seed = release('2024.03.01.1', provider(), source)
+  const rule = { ...spec, path: '/v1/token_plan/limits', bar: 'off', refreshSeconds: 180 }
+  const fresh = release('2024.03.02.1', provider(), { ...source, version: '1.1.0', usage: [rule] })
+  const home = temporaryHome(t)
+  const catalog = new Catalog(home, publicKey, seed.index, seed.documents, undefined, registry(fresh).request)
+  await catalog.sync()
+  assert.deepEqual(catalog.provider('minimax').usage, [rule])
+  assert.deepEqual(catalog.info().providers.find(p => p.id === 'minimax').changes.changed, ['usage/minimax-cn'])
+  const restarted = new Catalog(home, publicKey, seed.index, seed.documents)
+  await restarted.restore()
+  assert.deepEqual(restarted.provider('minimax').usage, [rule])
+  for (const patch of [{ providerId: 'openrouter' }, { protocol: 'go.v1' }, { path: '//example.org' },
+    { path: '/v1/token_plan/../secret' }, { path: '/account' }, { path: '/v1/token_plan/%2E%2E' },
+    { headers: {} }, { refreshSeconds: 0 }, { card: 'balance' }, { bar: 'balance' }]) {
+    const invalid = { ...source, usage: [{ ...spec, ...patch }] }
+    assert.throws(() => checkProvider(invalid, source.provider))
+    const document = encode(invalid)
+    const meta = { ...seed.index.providers.minimax, sha256: createHash('sha256').update(document).digest('hex') }
+    assert.throws(() => validateProvider(source.provider, meta, document))
+  }
+  for (const extra of [{ tool: { min: 4 } }, { usage: [] }, { usage: [spec, spec] }]) {
+    assert.throws(() => checkProvider({ ...source, ...extra }, source.provider))
+  }
+})
 const latest = 'https://registry.npmjs.org/@openvulcan%2fmodels/latest'
 const endpoint = (id, version) => 'https://registry.npmjs.org/@openvulcan%2fmodels-' + id + '/' + version
 

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "provider": "minimax",
+  "name": "MiniMax",
+  "version": "1.0.1",
+  "tool": { "min": 5 },
+  "entries": [],
+  "usage": [
+    { "providerId": "minimax", "protocol": "minimax.v1", "path": "/v1/token_plan/remains", "card": "windows", "bar": "model", "bucket": "general", "refreshSeconds": 300 },
+    { "providerId": "minimax-cn", "protocol": "minimax.v1", "path": "/v1/token_plan/remains", "card": "windows", "bar": "model", "bucket": "general", "refreshSeconds": 300 }
+  ]
+}

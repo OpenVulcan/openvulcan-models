@@ -15,7 +15,23 @@
         "max": { "$ref": "#/definitions/tokens" }
       }
     },
-    "entries": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/definitions/entry" } },
+    "entries": { "type": "array", "maxItems": 64, "items": { "$ref": "#/definitions/entry" } },
+    "usage": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["providerId", "protocol", "path", "card", "bar", "refreshSeconds"],
+        "properties": {
+          "providerId": { "$ref": "#/definitions/id" },
+          "protocol": { "enum": ["codex.v1", "minimax.v1", "go.v1", "kimi.v1", "deepseek.v1", "openrouter.v1", "mimo-balance.v1", "mimo-plan.v1"] },
+          "path": { "type": "string", "maxLength": 128, "pattern": "^(/[a-zA-Z0-9_-]+)+$" },
+          "card": { "enum": ["windows", "balance"] },
+          "bar": { "enum": ["primary", "model", "tightest", "balance", "off"] },
+          "bucket": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "refreshSeconds": { "type": "integer", "minimum": 60, "maximum": 86400 }
+        }
+      }
+    },
     "images": {
       "type": "object",
       "additionalProperties": false,

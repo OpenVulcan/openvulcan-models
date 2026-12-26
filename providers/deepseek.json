@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "provider": "deepseek",
+  "name": "DeepSeek",
+  "version": "1.0.0",
+  "tool": { "min": 5 },
+  "entries": [],
+  "usage": [
+    { "providerId": "deepseek-official", "protocol": "deepseek.v1", "path": "/user/balance", "card": "balance", "bar": "balance", "refreshSeconds": 300 },
+    { "providerId": "deepseek", "protocol": "deepseek.v1", "path": "/user/balance", "card": "balance", "bar": "balance", "refreshSeconds": 300 }
+  ]
+}

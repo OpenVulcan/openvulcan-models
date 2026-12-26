@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "provider": "xiaomi",
+  "name": "Xiaomi MiMo",
+  "version": "1.0.0",
+  "tool": { "min": 5 },
+  "entries": [],
+  "usage": [
+    { "providerId": "xiaomi", "protocol": "mimo-balance.v1", "path": "/v1/platform/balance", "card": "balance", "bar": "balance", "refreshSeconds": 300 },
+    { "providerId": "xiaomi-token-plan-ams", "protocol": "mimo-plan.v1", "path": "/v1/platform/token_plan", "card": "windows", "bar": "primary", "refreshSeconds": 300 },
+    { "providerId": "xiaomi-token-plan-cn", "protocol": "mimo-plan.v1", "path": "/v1/platform/token_plan", "card": "windows", "bar": "primary", "refreshSeconds": 300 },
+    { "providerId": "xiaomi-token-plan-sgp", "protocol": "mimo-plan.v1", "path": "/v1/platform/token_plan", "card": "windows", "bar": "primary", "refreshSeconds": 300 }
+  ]
+}
