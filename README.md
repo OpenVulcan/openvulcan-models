@@ -48,12 +48,14 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 1. 使用 `npm ci` 安装校验依赖。修改对应 JSON 并提升该供应商版本，保持其他文件不变。运行 `npm test`。加入新供应商时确保文件名与 provider 一致，且服务入口绑定无冲突。下架模型时移除对应模型，整条线路停用时保留入口和空列表。
 2. 设置 `OPENVULCAN_MODELS_KEY_FILE` 指向仓库外的发布私钥，默认使用 `~/.config/openvulcan-models/release.pem`。已有发布身份时请沿用原密钥。`npm run keygen` 只用于初始化新身份，公钥已经固定在主插件中。
 3. 执行 `npm run sign -- YYYY.MM.DD.N`，使用实际日期和当日递增序号。执行 `npm run check` 和 `npm run pack:catalog`。目录版本映射为 npm 的 `YYYY.MMDD.N`，月份前导零去除。提交源清单、签名目录和公钥。不要提交私钥或构建目录。
-4. 在相应的 `dist/vYYYY.MM.DD.N` 中先发布新增或有变化的供应商，再发布目录。未变化的供应商沿用旧 npm 包。以下命令以 OpenAI 1.2.0 为例。
+4. 在相应的 `dist/vYYYY.MM.DD.N` 中先发布新增或有变化的供应商。等待公开版本可匿名下载并校验与本地包一致后，再发布目录。未变化的供应商沿用旧 npm 包。以下命令以 OpenAI 1.2.0 为例。
 
 ```sh
 npm publish ./openvulcan-models-openai-1.2.0.tgz --access public
 npm publish ./openvulcan-models-2026.1226.4.tgz --access public
 ```
+
+npm 接收包后可能仍在处理。确认 `latest` 指向正式目录版本后，在空的临时 `DSH_HOME` 中运行 `npx @openvulcan/models@latest update openai`，检查目录版本、供应商版本和签名校验结果。目录或指定供应商版本返回 404 时，`issue` 分别为 `catalogMissing` 或 `providerMissing`。401 和 403 对应 `registryDenied`，网络或服务不可用对应 `offline`。更新失败会保留已通过校验的本地清单。
 
 可加 `--dry-run` 做本地预检。签名文件 `openai-1.2.0.json` 可单独交付给离线用户。
 

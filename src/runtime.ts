@@ -77,7 +77,7 @@ export interface CatalogInfo {
   version: string
   toolVersion: number
   providers: { id: string; descriptor: Descriptor; compatible: boolean; installed?: Provider; changes?: Change }[]
-  issue?: 'offline' | 'invalid' | 'storage'
+  issue?: 'offline' | 'catalogMissing' | 'providerMissing' | 'registryDenied' | 'invalid' | 'storage'
 }
 
 class InvalidCatalog extends Error {}
@@ -249,13 +249,31 @@ export function changes(previous: Provider | undefined, next: Provider): Change 
 }
 
 
+class RegistryError extends Error {
+  readonly issue: 'registryDenied' | 'catalogMissing' | 'providerMissing'
+
+  constructor(name: string, version: string, status: number) {
+    super('npm returned HTTP ' + status + ' for ' + name + '@' + version + '.')
+    this.issue = status !== 404 ? 'registryDenied' : name === packageName ? 'catalogMissing' : 'providerMissing'
+  }
+}
+
+function syncIssue(error: unknown, phase: CatalogInfo['issue']) {
+  if (error instanceof RegistryError) return error.issue
+  return error instanceof InvalidCatalog || error instanceof SyntaxError ? 'invalid' : phase
+}
+
 async function metadata(name: string, version: string, request: typeof fetch) {
   const url = 'https://registry.npmjs.org/' + name.replace('/', '%2f') + '/' + version
   const response = await request(url, {
     headers: { Accept: 'application/json' }, credentials: 'omit', redirect: 'error',
     signal: AbortSignal.timeout(12000),
   })
-  if (!response.ok || !response.body) throw new Error('Registry unavailable.')
+  if (!response.ok || !response.body) {
+    await response.body?.cancel().catch(() => {})
+    if ([401, 403, 404].includes(response.status)) throw new RegistryError(name, version, response.status)
+    throw new Error('Registry unavailable.')
+  }
   const reader = response.body.getReader()
   const chunks: Uint8Array[] = []
   let length = 0
@@ -435,8 +453,8 @@ export class Catalog {
           phase = 'storage'
           await this.save(key + '-' + meta.version + '.json', { index: next, document })
           this.activate(provider)
-        } catch (error) { this.issue = error instanceof InvalidCatalog || error instanceof SyntaxError ? 'invalid' : phase }
+        } catch (error) { this.issue = syncIssue(error, phase) }
       }
-    } catch (error) { this.issue = error instanceof InvalidCatalog || error instanceof SyntaxError ? 'invalid' : phase }
+    } catch (error) { this.issue = syncIssue(error, phase) }
   }
 }

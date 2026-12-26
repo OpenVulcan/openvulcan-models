@@ -404,7 +404,25 @@ test('check only updates the index, sync updates installed models, and retiremen
   assert.deepEqual(restarted.provider('openai'), updated)
 })
 
-test('bad npm signatures, digests, package versions and offline fetches preserve the last trusted models', async t => {
+test('missing public catalog, denied access and connectivity failures are distinct and recover on refresh', async t => {
+  const npm = registry(initial)
+  let status
+  const request = async (...args) => {
+    if (status === 0) throw new TypeError('fetch failed')
+    if (status) return new Response('registry error', { status })
+    return npm.request(...args)
+  }
+  const catalog = new Catalog(temporaryHome(t), publicKey, initial.index, initial.documents, undefined, request)
+  for (const [code, issue] of [[404, 'catalogMissing'], [403, 'registryDenied'], [401, 'registryDenied'],
+    [503, 'offline'], [0, 'offline'], [undefined, undefined]]) {
+    status = code
+    await catalog.sync()
+    assert.equal(catalog.info().issue, issue)
+    assert.deepEqual(catalog.provider('openai'), provider())
+  }
+})
+
+test('bad npm signatures, digests, package versions and missing provider packages preserve the last trusted models', async t => {
   const next = release('2024.03.01.1', provider('openai', '1.1.0', []))
   const url = endpoint('openai', '1.1.0')
   const npm = registry(next)
@@ -430,7 +448,7 @@ test('bad npm signatures, digests, package versions and offline fetches preserve
   assert.deepEqual(catalog.provider('openai'), provider())
   npm.packages.delete(url)
   await catalog.sync()
-  assert.equal(catalog.info().issue, 'offline')
+  assert.equal(catalog.info().issue, 'providerMissing')
   assert.deepEqual(catalog.provider('openai'), provider())
   npm.packages.set(url, pack)
   await catalog.sync()
