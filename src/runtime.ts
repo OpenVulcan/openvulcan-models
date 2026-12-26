@@ -4,7 +4,8 @@ import { createHash, randomUUID, verify } from 'node:crypto'
 import { rename, mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-export const toolVersion = 1
+const imagesVersion = 2
+export const toolVersion = imagesVersion
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
 export const indexLimit = 64 * 1024
@@ -35,6 +36,17 @@ export interface Entry {
   protocol: 'openai-responses.v1'
   models: ModelSpec[]
 }
+export interface ImageModel {
+  id: string
+  name: string
+  actions: ('generate' | 'edit')[]
+  quality: string[]
+  formats: ('png' | 'jpeg' | 'webp')[]
+  maxImages: number
+  mask: boolean
+  markup: boolean
+  complexity?: string[]
+}
 export interface Provider {
   schemaVersion: 1
   provider: string
@@ -42,6 +54,11 @@ export interface Provider {
   version: string
   tool: ToolRange
   entries: Entry[]
+  images?: {
+    protocol: 'openai-images.v1'
+    binding: { kind: 'native'; providerId: 'openai' }
+    models: ImageModel[]
+  }
 }
 export interface Snapshot { index: Index; document: string }
 export interface Change { added: string[]; removed: string[]; changed: string[] }
@@ -104,11 +121,42 @@ export function validateIndex(index: Index, publicKey: string): Index {
   return index
 }
 
+function choices(items: unknown, allowed: string[]) {
+  return Array.isArray(items) && items.length > 0 && items.length <= allowed.length
+    && items.every(value => allowed.includes(value)) && new Set(items).size === items.length
+}
+
+// Publication and the dependency-free reader enforce the same media boundary.
+// 发布校验和不依赖外部库的读取器共同执行媒体入口约束。
+export function validateImages(data: Provider) {
+  ensure(data.entries.every(entry => entry.models.every(model => !model.id.startsWith('gpt-image-'))))
+  const images = data.images
+  if (images === undefined) return
+  only(images, ['protocol', 'binding', 'models'])
+  only(images.binding, ['kind', 'providerId'])
+  ensure(data.provider === 'openai' && data.tool.min >= imagesVersion && images.protocol === 'openai-images.v1'
+    && images.binding.kind === 'native' && images.binding.providerId === 'openai'
+    && Array.isArray(images.models) && images.models.length <= 1024)
+  const seen = new Set<string>()
+  for (const model of images.models) {
+    only(model, ['id', 'name', 'actions', 'quality', 'formats', 'maxImages', 'mask', 'markup', 'complexity'])
+    ensure(typeof model.id === 'string' && model.id.length <= 128 && /^gpt-image-[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(model.id)
+      && !seen.has(model.id) && title(model.name, 100) && choices(model.actions, ['generate', 'edit'])
+      && choices(model.quality, ['low', 'medium', 'high', 'xhigh', 'max', 'auto'])
+      && choices(model.formats, ['png', 'jpeg', 'webp'])
+      && (model.complexity === undefined || choices(model.complexity, ['low', 'medium', 'high']))
+      && typeof model.mask === 'boolean' && typeof model.markup === 'boolean')
+    if (model.actions.includes('edit')) ensure(positive(model.maxImages) && model.maxImages <= 16)
+    else ensure(model.maxImages === 0 && !model.mask && !model.markup)
+    seen.add(model.id)
+  }
+}
+
 export function validateProvider(id: string, meta: Descriptor, document: string): Provider {
   ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
     && createHash('sha256').update(document).digest('hex') === meta.sha256)
   const data: Provider = JSON.parse(document)
-  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries'])
+  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images'])
   ensure(data.schemaVersion === 1 && data.provider === id && data.name === meta.name && data.version === meta.version
     && JSON.stringify(data.tool) === JSON.stringify(meta.tool) && Array.isArray(data.entries)
     && data.entries.length > 0 && data.entries.length <= 64)
@@ -136,12 +184,22 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
   }
   if (id === 'openai') ensure(data.entries.some(entry => entry.id === 'chatgpt-plan'
     && entry.binding.kind === 'plugin' && entry.binding.providerId === 'openvulcan-chatgpt'))
+  validateImages(data)
   return data
 }
 
 export function changes(previous: Provider | undefined, next: Provider): Change {
-  const entries = (p?: Provider) => new Map(p?.entries.flatMap(entry =>
-    entry.models.map(model => [entry.id + '/' + model.id, JSON.stringify([entry.binding, model])] as const)))
+  function entries(p?: Provider) {
+    const versions = new Map<string, string>()
+    for (const entry of p?.entries ?? []) {
+      for (const model of entry.models) versions.set(entry.id + '/' + model.id, JSON.stringify([entry.binding, model]))
+    }
+    const images = p?.images
+    if (images) {
+      for (const model of images.models) versions.set('images/' + model.id, JSON.stringify([images.binding, model]))
+    }
+    return versions
+  }
   const a = entries(previous)
   const b = entries(next)
   return {

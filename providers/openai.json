@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "provider": "openai",
   "name": "OpenAI",
-  "version": "1.0.0",
-  "tool": { "min": 1 },
+  "version": "1.1.0",
+  "tool": { "min": 2 },
   "entries": [
     {
       "id": "chatgpt-plan",
@@ -84,5 +84,63 @@
         }
       ]
     }
-  ]
+  ],
+  "images": {
+    "protocol": "openai-images.v1",
+    "binding": { "kind": "native", "providerId": "openai" },
+    "models": [
+      {
+        "id": "gpt-image-2.6-sunburst",
+        "name": "GPT Image 2.6 Sunburst",
+        "actions": ["generate", "edit"],
+        "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
+        "formats": ["png", "jpeg", "webp"],
+        "maxImages": 16,
+        "mask": true,
+        "markup": true,
+        "complexity": ["low", "medium", "high"]
+      },
+      {
+        "id": "gpt-image-2.6-flare",
+        "name": "GPT Image 2.6 Flare",
+        "actions": ["generate", "edit"],
+        "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
+        "formats": ["png", "jpeg", "webp"],
+        "maxImages": 16,
+        "mask": true,
+        "markup": true,
+        "complexity": ["low", "medium", "high"]
+      },
+      {
+        "id": "gpt-image-2.5-sunburst",
+        "name": "GPT Image 2.5 Sunburst",
+        "actions": ["generate", "edit"],
+        "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
+        "formats": ["png", "jpeg", "webp"],
+        "maxImages": 16,
+        "mask": true,
+        "markup": true
+      },
+      {
+        "id": "gpt-image-2.5-flare",
+        "name": "GPT Image 2.5 Flare",
+        "actions": ["generate", "edit"],
+        "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
+        "formats": ["png", "jpeg", "webp"],
+        "maxImages": 16,
+        "mask": true,
+        "markup": true
+      },
+      {
+        "id": "gpt-image-2",
+        "name": "GPT Image 2",
+        "actions": ["generate", "edit"],
+        "quality": ["low", "medium", "high", "auto"],
+        "formats": ["png", "jpeg", "webp"],
+        "maxImages": 16,
+        "mask": true,
+        "markup": false
+      }
+    ]
+  }
 }

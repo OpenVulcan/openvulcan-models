@@ -2,7 +2,7 @@ import { createHash, sign, verify } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import Ajv from 'ajv'
-import { indexLimit, providerLimit, npmVersion } from '../src/runtime.ts'
+import { indexLimit, providerLimit, npmVersion, validateImages } from '../src/runtime.ts'
 
 const ajv = new Ajv({ strict: true, allErrors: true })
 const validate = ajv.compile(JSON.parse(readFileSync(new URL('../schemas/provider.schema.json', import.meta.url))))
@@ -18,6 +18,7 @@ export function checkProvider(data, provider) {
   if (!validate(data)) throw new Error(ajv.errorsText(validate.errors))
   if (data.provider !== provider || provider === 'index') throw new Error('Provider filename mismatch or reserved ID.')
   if (!data.name.trim()) throw new Error('Empty provider name.')
+  validateImages(data)
   const targets = data.entries.map(entry => entry.binding.providerId)
   if (targets.length !== new Set(targets).size) throw new Error('Duplicate provider binding.')
   if (data.tool.max !== undefined && data.tool.min > data.tool.max) throw new Error('Invalid tool range.')

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { generateKeyPairSync } from 'node:crypto'
+import { createHash, generateKeyPairSync } from 'node:crypto'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkIndex, checkProvider, encode, newer, signedIndex, sources, versionParts } from '../scripts/release.mjs'
-import { Catalog, checkUpgrade, compatible, npmVersion, toolVersion, validateIndex, validateProvider } from '../src/runtime.ts'
+import { Catalog, changes, checkUpgrade, compatible, npmVersion, toolVersion, validateIndex, validateProvider } from '../src/runtime.ts'
 
 const keys = generateKeyPairSync('ed25519')
 const publicKey = keys.publicKey.export({ type: 'spki', format: 'pem' })
@@ -33,6 +33,27 @@ function provider(id = 'openai', version = '1.0.0', models = [model('first')]) {
       protocol: 'openai-responses.v1', models,
     }],
   }
+}
+
+function image(id = 'gpt-image-test') {
+  return {
+    id, name: id, actions: ['generate', 'edit'], quality: ['auto', 'high'], formats: ['png', 'jpeg', 'webp'],
+    maxImages: 16, mask: true, markup: true, complexity: ['low', 'medium', 'high'],
+  }
+}
+
+function withImages(models = [image()]) {
+  return {
+    ...provider('openai', '1.1.0'), tool: { min: 2 },
+    images: { protocol: 'openai-images.v1', binding: { kind: 'native', providerId: 'openai' }, models },
+  }
+}
+
+function readProvider(data) {
+  const { provider, name, version, tool } = data
+  const document = encode(data)
+  const sha256 = createHash('sha256').update(document).digest('hex')
+  return validateProvider(provider, { name, version, tool, sha256 }, document)
 }
 
 function release(version, ...providers) {
@@ -117,6 +138,85 @@ test('schema and semantic checks reject unsupported shapes but allow model retir
     { unsupported: true }, { name: '  ' }, { id: '../unsafe' }, { input: ['image'] }, { input: ['text', 'text'] },
     { reasoningEfforts: ['invalid'] }, { contextWindow: 0 }, { contextWindow: item.maxContextWindow + 1 },
   ]) assert.throws(() => checkProvider(provider('openai', '1.0.0', [{ ...item, ...invalid }]), 'openai'))
+})
+
+test('image catalogs require level two while chat-only catalogs remain readable at both levels', () => {
+  const legacy = provider()
+  const media = withImages()
+  assert.equal(compatible(legacy.tool, 1), true)
+  assert.equal(compatible(legacy.tool), true)
+  assert.equal(compatible(media.tool, 1), false)
+  assert.equal(compatible(media.tool, 2), true)
+  assert.deepEqual(readProvider(legacy), legacy)
+  assert.deepEqual(readProvider(media), media)
+  assert.throws(() => readProvider({ ...legacy, tool: { min: 1, max: 1 } }))
+  const generate = { ...image(), actions: ['generate'], maxImages: 0, mask: false, markup: false }
+  delete generate.complexity
+  for (const allowed of [withImages([]), withImages([generate]), withImages([{ ...image(), actions: ['edit'] }])]) {
+    checkProvider(allowed, 'openai')
+    assert.deepEqual(readProvider(allowed), allowed)
+  }
+})
+
+test('publication and runtime reject untrusted image parameters and chat/media overlap', () => {
+  const valid = withImages()
+  const { images } = valid
+  const cases = [
+    { ...valid, tool: { min: 1 } },
+    { ...provider('other'), tool: valid.tool, images },
+    provider('openai', '1.0.0', [model(image().id)]),
+    { ...valid, images: null },
+    ...[
+      { protocol: 'openai-responses.v1' }, { endpoint: 'https://example.invalid/' },
+      { binding: { ...images.binding, kind: 'plugin' } }, { binding: { ...images.binding, providerId: 'other' } },
+      { binding: { ...images.binding, apiKey: 'forbidden' } }, { models: [image(), image()] },
+    ].map(fields => ({ ...valid, images: { ...images, ...fields } })),
+    ...[
+      { id: 'chat-model' }, { id: 'gpt-image-../test' }, { name: ' ' }, { extra_body: {} },
+      { actions: [] }, { actions: ['edit', 'edit'] }, { actions: ['upload'] }, { actions: ['generate'] },
+      { maxImages: 0 }, { maxImages: 17 }, { maxImages: 1.5 }, { mask: 1 }, { markup: null },
+      { quality: [] }, { quality: ['other'] }, { quality: ['high', 'high'] }, { formats: ['svg'] },
+      { formats: ['gif'] }, { formats: ['png', 'png'] }, { complexity: ['auto'] }, { complexity: [] },
+    ].map(fields => withImages([{ ...image(), ...fields }])),
+  ]
+  for (const invalid of cases) {
+    assert.throws(() => checkProvider(invalid, invalid.provider), encode(invalid))
+    assert.throws(() => readProvider(invalid), encode(invalid))
+  }
+})
+
+test('image model additions, capability changes and removals stay separate from chat changes', () => {
+  const before = withImages([image(), image('gpt-image-previous')])
+  const after = withImages([{ ...image(), markup: false }, image('gpt-image-next')])
+  assert.deepEqual(changes(before, after), {
+    added: ['images/gpt-image-next'], removed: ['images/gpt-image-previous'], changed: ['images/gpt-image-test'],
+  })
+  assert.deepEqual(changes(after, provider()).removed, ['images/gpt-image-test', 'images/gpt-image-next'])
+})
+
+test('a media upgrade restores from cache and rejects older signed releases and newer level-one-only data', async t => {
+  const home = temporaryHome(t)
+  const media = withImages()
+  const current = release('2024.03.01.1', media)
+  const npm = registry(current)
+  const open = request => new Catalog(home, publicKey, initial.index, initial.documents, undefined, request)
+  const catalog = open(npm.request)
+  await catalog.sync()
+  assert.equal(catalog.info().issue, undefined)
+  assert.deepEqual(catalog.provider('openai'), media)
+  assert.deepEqual(catalog.info().providers.find(item => item.id === 'openai').changes.added, ['images/gpt-image-test'])
+  await assert.rejects(catalog.importSnapshot('openai', { index: initial.index, document: initial.documents.openai }))
+  const downgraded = release('2024.03.01.2', { ...provider('openai', '1.2.0'), tool: { min: 1, max: 1 } })
+  const oldOnly = registry(downgraded)
+  const restarted = open(oldOnly.request)
+  await restarted.sync()
+  assert.deepEqual(oldOnly.calls, [latest])
+  assert.equal(restarted.info().version, downgraded.index.version)
+  assert.deepEqual(restarted.provider('openai'), media)
+  const offline = open(oldOnly.request)
+  await offline.restore()
+  assert.equal(offline.info().issue, undefined)
+  assert.deepEqual(offline.provider('openai'), media)
 })
 
 test('source collection normalizes Windows line endings and rejects duplicate bindings', t => {
