@@ -1,0 +1,340 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { generateKeyPairSync } from 'node:crypto'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { checkIndex, checkProvider, encode, newer, signedIndex, sources, versionParts } from '../scripts/release.mjs'
+import { Catalog, checkUpgrade, compatible, npmVersion, toolVersion, validateIndex, validateProvider } from '../src/runtime.ts'
+
+const keys = generateKeyPairSync('ed25519')
+const publicKey = keys.publicKey.export({ type: 'spki', format: 'pem' })
+const releaseCli = fileURLToPath(new URL('../scripts/cli.mjs', import.meta.url))
+
+function temporaryHome(t) {
+  const home = mkdtempSync(join(tmpdir(), 'openvulcan-models-test-'))
+  t.after(() => rmSync(home, { recursive: true, force: true }))
+  return home
+}
+
+function model(id) {
+  return { id, name: id, input: ['text'], contextWindow: 100, maxContextWindow: 200, reasoningEfforts: ['low'] }
+}
+
+function provider(id = 'openai', version = '1.0.0', models = [model('first')]) {
+  const plan = id === 'openai'
+  return {
+    schemaVersion: 1, provider: id, name: id, version, tool: { min: 1 },
+    entries: [{
+      id: plan ? 'chatgpt-plan' : 'api',
+      binding: plan ? { kind: 'plugin', providerId: 'openvulcan-chatgpt' } : { kind: 'native', providerId: id },
+      protocol: 'openai-responses.v1', models,
+    }],
+  }
+}
+
+function release(version, ...providers) {
+  const documents = {}
+  const files = new Map()
+  for (const data of providers) {
+    checkProvider(data, data.provider)
+    documents[data.provider] = encode(data)
+    files.set(data.provider, Buffer.from(documents[data.provider]))
+  }
+  const index = signedIndex(version, files, keys.privateKey)
+  checkIndex(index, files, keys.publicKey)
+  return { index, documents, files }
+}
+
+const initial = release('2024.02.29.1', provider())
+const latest = 'https://registry.npmjs.org/@openvulcan%2fmodels/latest'
+const endpoint = (id, version) => 'https://registry.npmjs.org/@openvulcan%2fmodels-' + id + '/' + version
+
+function registry({ index, documents }) {
+  const calls = []
+  const packages = new Map([[latest, {
+    name: '@openvulcan/models', version: npmVersion(index.version), openvulcanCatalog: JSON.stringify(index),
+  }]])
+  for (const [id, document] of Object.entries(documents)) {
+    const { version } = index.providers[id]
+    packages.set(endpoint(id, version), { name: '@openvulcan/models-' + id, version, openvulcanProvider: document })
+  }
+  const request = async (url, options) => {
+    calls.push(url)
+    assert.equal(options.redirect, 'error')
+    assert.equal(options.credentials, 'omit')
+    return packages.has(url) ? Response.json(packages.get(url)) : new Response(null, { status: 404 })
+  }
+  return { calls, packages, request }
+}
+
+test('release and runtime agree on valid catalog versions and numeric ordering', () => {
+  assert.deepEqual(versionParts('2024.02.29.10'), [2024, 2, 29, 10])
+  assert.equal(npmVersion('2024.02.29.10'), '2024.229.10')
+  assert.equal(newer('2024.02.29.10', '2024.02.29.9'), true)
+  assert.equal(newer('2024.02.29.10', '2024.02.29.10'), false)
+  assert.equal(newer('2024.02.29.10', '2024.03.01.1'), false)
+  for (const bad of ['2024.2.29.1', '2024.13.01.1', '2023.02.29.1', '2024.04.31.1',
+    '2024.02.29.0', '2024.02.29.01', '2024.02.29.100000000']) {
+    assert.throws(() => versionParts(bad), bad)
+    assert.throws(() => npmVersion(bad), bad)
+  }
+})
+
+test('tool ranges start at one, have an optional inclusive ceiling and allow future releases', () => {
+  assert.equal(compatible({ min: 1 }, 0), false)
+  assert.equal(compatible({ min: 1 }, 1), true)
+  assert.equal(compatible({ min: 1 }, 100), true)
+  assert.equal(compatible({ min: 2, max: 3 }, 1), false)
+  assert.equal(compatible({ min: 2, max: 3 }, 3), true)
+  assert.equal(compatible({ min: 2, max: 3 }, 4), false)
+  for (const tool of [{}, { min: 0 }, { min: 1.5 }, { min: 2, max: 1 }, { min: 1, max: null },
+    { min: Number.MAX_SAFE_INTEGER + 1 }, { min: 1, max: Number.MAX_SAFE_INTEGER + 1 }]) {
+    assert.throws(() => checkProvider({ ...provider(), tool }, 'openai'))
+  }
+})
+
+test('schema and semantic checks reject unsupported shapes but allow model retirement', () => {
+  const valid = provider()
+  const [entry] = valid.entries
+  const [item] = entry.models
+  assert.doesNotThrow(() => checkProvider(provider('openai', '2.0.0', []), 'openai'))
+  for (const version of ['1.0', '01.0.0', '1.0.0-beta', '1.0.0.0']) {
+    assert.throws(() => checkProvider({ ...valid, version }, 'openai'))
+  }
+  for (const name of ['  ', 'hidden\ncontrol']) assert.throws(() => checkProvider({ ...valid, name }, 'openai'))
+  assert.throws(() => checkProvider(valid, 'other'))
+  assert.throws(() => checkProvider(provider('index'), 'index'))
+  for (const entries of [
+    [], [entry, entry], [entry, { ...entry, id: 'duplicate-binding' }], [{ ...entry, id: 'wrong-plan' }],
+    [{ ...entry, protocol: 'unknown' }],
+    [{ ...entry, binding: { kind: 'native', providerId: 'openvulcan-chatgpt' } }],
+    [{ ...entry, models: [item, item] }],
+  ]) assert.throws(() => checkProvider({ ...valid, entries }, 'openai'))
+  for (const invalid of [
+    { unsupported: true }, { name: '  ' }, { id: '../unsafe' }, { input: ['image'] }, { input: ['text', 'text'] },
+    { reasoningEfforts: ['invalid'] }, { contextWindow: 0 }, { contextWindow: item.maxContextWindow + 1 },
+  ]) assert.throws(() => checkProvider(provider('openai', '1.0.0', [{ ...item, ...invalid }]), 'openai'))
+})
+
+test('source collection normalizes Windows line endings and rejects duplicate bindings', t => {
+  const root = temporaryHome(t)
+  mkdirSync(join(root, 'providers'))
+  assert.throws(() => sources(root))
+  writeFileSync(join(root, 'providers', 'openai.json'), initial.documents.openai.replaceAll('\n', '\r\n'))
+  assert.deepEqual(sources(root), initial.files)
+  const duplicate = provider('other')
+  duplicate.entries[0].binding = provider().entries[0].binding
+  writeFileSync(join(root, 'providers', 'other.json'), encode(duplicate))
+  assert.throws(() => sources(root))
+})
+
+test('the signature binds the index and each digest covers the exact provider bytes', () => {
+  const { index, documents, files } = initial
+  const foreign = generateKeyPairSync('ed25519')
+  const tampered = { ...index, version: '2024.03.01.1' }
+  assert.throws(() => checkIndex(index, files, foreign.publicKey))
+  assert.throws(() => checkIndex(tampered, files, keys.publicKey))
+  assert.throws(() => validateIndex(tampered, publicKey))
+  const altered = documents.openai + ' '
+  assert.throws(() => checkIndex(index, new Map([['openai', Buffer.from(altered)]]), keys.publicKey))
+  assert.throws(() => validateProvider('openai', index.providers.openai, altered))
+})
+
+test('even signed rollbacks, disappearing providers and overwritten versions are rejected', () => {
+  const prior = release('2024.02.29.10', provider('openai', '1.0.10'), provider('other'))
+  const next = (version, item) => release(version, item, provider('other')).index
+  const unchanged = provider('openai', '1.0.10')
+  checkUpgrade(prior.index, prior.index)
+  checkUpgrade(prior.index, next('2024.03.01.1', unchanged))
+  for (const index of [
+    next('2024.02.29.9', unchanged),
+    next('2024.02.29.10', provider('openai', '1.0.11')),
+    next('2024.03.01.1', provider('openai', '1.0.9')),
+    next('2024.03.01.1', provider('openai', '1.0.10', [])),
+    release('2024.03.01.1', unchanged).index,
+  ]) assert.throws(() => checkUpgrade(prior.index, index))
+})
+
+test('published npm metadata and JSON snapshots both install independently and restore offline', async t => {
+  const root = temporaryHome(t)
+  const extra = provider('example-api')
+  const next = release('2024.03.01.1', provider(), extra)
+  mkdirSync(join(root, 'providers'))
+  for (const [id, file] of next.files) writeFileSync(join(root, 'providers', id + '.json'), file)
+  writeFileSync(join(root, 'release.pub'), publicKey)
+  writeFileSync(join(root, 'index.json'), encode(next.index))
+  mkdirSync(join(root, 'src'))
+  for (const file of ['LICENSE', 'src/cli.mjs', 'src/runtime.ts']) {
+    copyFileSync(new URL('../' + file, import.meta.url), join(root, file))
+  }
+  execFileSync(process.execPath, [releaseCli, 'build'], { cwd: root })
+  const dir = join(root, 'dist', 'v' + next.index.version)
+  const read = file => JSON.parse(readFileSync(join(dir, file), 'utf8'))
+  const npm = registry(next)
+  npm.packages.clear()
+  const url = endpoint(extra.provider, extra.version)
+  npm.packages.set(latest, read('models/package.json'))
+  npm.packages.set(url, read('models-example-api/package.json'))
+  const catalog = new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)
+  await Promise.all([catalog.sync(), catalog.sync(extra.provider)])
+  assert.equal(catalog.info().issue, undefined)
+  assert.deepEqual(npm.calls, [latest, latest, url])
+  assert.deepEqual(catalog.provider(extra.provider), extra)
+  assert.deepEqual(catalog.provider('openai'), provider())
+
+  const snapshot = read(extra.provider + '-' + extra.version + '.json')
+  const offlineHome = temporaryHome(t)
+  const offline = new Catalog(offlineHome, publicKey, initial.index, {}, undefined, npm.request)
+  await assert.rejects(offline.importSnapshot('openai', snapshot))
+  await assert.rejects(offline.importSnapshot(extra.provider, { ...snapshot, document: snapshot.document + ' ' }))
+  assert.equal(offline.info().version, initial.index.version)
+  assert.equal(offline.provider(extra.provider), undefined)
+  await offline.importSnapshot(extra.provider, snapshot)
+  const restarted = new Catalog(offlineHome, publicKey, initial.index, {}, undefined, npm.request)
+  await restarted.restore()
+  assert.equal(restarted.info().issue, undefined)
+  assert.equal(restarted.info().version, next.index.version)
+  assert.deepEqual(restarted.provider(extra.provider), extra)
+  assert.equal(restarted.provider('openai'), undefined)
+  assert.deepEqual(npm.calls, [latest, latest, url])
+  const listing = JSON.parse(execFileSync(process.execPath, [join(dir, 'models', 'cli.mjs'), 'list'], {
+    cwd: root, env: { ...process.env, DSH_HOME: offlineHome },
+  }))
+  assert.deepEqual(listing.providers.find(item => item.id === extra.provider).installed, extra)
+})
+
+test('download pins a verified snapshot without installing it and rejects mismatched packages', async t => {
+  const extra = provider('other')
+  const next = release('2024.03.01.1', provider(), extra)
+  const npm = registry(next)
+  const catalog = new Catalog(temporaryHome(t), publicKey, next.index, {}, undefined, npm.request)
+  await assert.rejects(catalog.download('unknown'))
+  assert.deepEqual(npm.calls, [])
+  const url = endpoint(extra.provider, extra.version)
+  const pack = npm.packages.get(url)
+  const snapshot = await catalog.download(extra.provider)
+  assert.deepEqual(snapshot, { index: next.index, document: next.documents.other })
+  assert.deepEqual(npm.calls, [url])
+  for (const mismatch of [{ name: 'wrong' }, { version: '1.0.1' }, { openvulcanProvider: next.documents.openai }]) {
+    npm.packages.set(url, { ...pack, ...mismatch })
+    await assert.rejects(catalog.download(extra.provider))
+  }
+  assert.equal(catalog.provider(extra.provider), undefined)
+})
+
+test('a damaged cached snapshot cannot advance the index or displace a verified previous version', async t => {
+  const root = temporaryHome(t)
+  const working = provider('openai', '1.0.9')
+  const prior = release('2024.03.01.1', working)
+  const next = release('2024.03.01.2', provider('openai', '1.0.10', []))
+  const npm = registry(next)
+  const open = () => new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)
+  const catalog = open()
+  await catalog.importSnapshot('openai', { index: prior.index, document: prior.documents.openai })
+  await catalog.importSnapshot('openai', { index: next.index, document: next.documents.openai })
+  const path = join(root, 'cache', 'openvulcan', 'models', 'v' + toolVersion, 'openai-1.0.10.json')
+  const snapshot = JSON.parse(readFileSync(path, 'utf8'))
+  writeFileSync(path, encode({ ...snapshot, document: snapshot.document + ' ' }))
+  const restarted = open()
+  await restarted.restore()
+  assert.equal(restarted.info().issue, 'invalid')
+  assert.equal(restarted.info().version, prior.index.version)
+  assert.deepEqual(restarted.provider('openai'), working)
+  assert.deepEqual(npm.calls, [])
+})
+
+test('check only updates the index, sync updates installed models, and retirement survives restart', async t => {
+  const root = temporaryHome(t)
+  const prior = release('2024.03.01.1', provider('openai', '1.0.0', [model('first'), model('retired')]))
+  const updated = provider('openai', '1.1.0', [{ ...model('first'), contextWindow: 150 }, model('new')])
+  const next = release('2024.03.01.2', updated, provider('other'))
+  const npm = registry(next)
+  let notifications = 0
+  const catalog = new Catalog(root, publicKey, prior.index, prior.documents, () => notifications++, npm.request)
+  await catalog.sync(undefined, true)
+  assert.equal(catalog.info().version, next.index.version)
+  assert.equal(catalog.provider('openai').version, '1.0.0')
+  assert.deepEqual(npm.calls, [latest])
+  assert.equal(notifications, 0)
+  await catalog.sync()
+  assert.equal(catalog.info().issue, undefined)
+  assert.deepEqual(catalog.provider('openai'), updated)
+  assert.equal(catalog.provider('other'), undefined)
+  assert.deepEqual(npm.calls, [latest, latest, endpoint('openai', updated.version)])
+  assert.deepEqual(catalog.info().providers.find(item => item.id === 'openai').changes, {
+    added: ['chatgpt-plan/new'], removed: ['chatgpt-plan/retired'], changed: ['chatgpt-plan/first'],
+  })
+  await catalog.sync()
+  assert.equal(notifications, 1)
+  assert.equal(npm.calls.length, 4)
+  const restarted = new Catalog(root, publicKey, prior.index, prior.documents, undefined, npm.request)
+  await restarted.restore()
+  assert.equal(restarted.info().issue, undefined)
+  assert.deepEqual(restarted.provider('openai'), updated)
+  await assert.rejects(restarted.importSnapshot('openai', { index: prior.index, document: prior.documents.openai }))
+  assert.deepEqual(restarted.provider('openai'), updated)
+})
+
+test('bad npm signatures, digests, package versions and offline fetches preserve the last trusted models', async t => {
+  const next = release('2024.03.01.1', provider('openai', '1.1.0', []))
+  const url = endpoint('openai', '1.1.0')
+  const npm = registry(next)
+  const root = temporaryHome(t)
+  const catalog = new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)
+  const original = npm.packages.get(latest)
+  const tampered = { ...next.index, version: '2024.03.02.1' }
+  for (const pkg of [
+    { ...original, version: npmVersion(tampered.version), openvulcanCatalog: JSON.stringify(tampered) },
+    { ...original, version: '2024.301.2' },
+  ]) {
+    npm.packages.set(latest, pkg)
+    await catalog.sync()
+    assert.equal(catalog.info().issue, 'invalid')
+    assert.equal(catalog.info().version, initial.index.version)
+  }
+  assert.deepEqual(npm.calls, [latest, latest])
+  npm.packages.set(latest, original)
+  const pack = npm.packages.get(url)
+  npm.packages.set(url, { ...pack, openvulcanProvider: pack.openvulcanProvider + ' ' })
+  await catalog.sync()
+  assert.equal(catalog.info().issue, 'invalid')
+  assert.deepEqual(catalog.provider('openai'), provider())
+  npm.packages.delete(url)
+  await catalog.sync()
+  assert.equal(catalog.info().issue, 'offline')
+  assert.deepEqual(catalog.provider('openai'), provider())
+  npm.packages.set(url, pack)
+  await catalog.sync()
+  assert.equal(catalog.info().issue, undefined)
+  assert.deepEqual(catalog.provider('openai'), provider('openai', '1.1.0', []))
+})
+
+test('a newer incompatible provider stays discoverable without displacing a working cached release', async t => {
+  const root = temporaryHome(t)
+  const working = provider('openai', '1.1.0', [model('working')])
+  const prior = release('2024.03.01.1', working)
+  const future = { ...provider('openai', '2.0.0'), tool: { min: toolVersion + 1 } }
+  const next = release('2024.03.01.2', future)
+  const npm = registry(next)
+  const catalog = new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)
+  await catalog.importSnapshot('openai', { index: prior.index, document: prior.documents.openai })
+  await catalog.sync()
+  assert.equal(catalog.info().issue, undefined)
+  assert.equal(catalog.info().version, next.index.version)
+  const item = catalog.info().providers.find(item => item.id === 'openai')
+  assert.equal(item.compatible, false)
+  assert.equal(item.descriptor.version, future.version)
+  assert.deepEqual(item.installed, working)
+  await catalog.sync('openai')
+  assert.equal(catalog.info().issue, 'invalid')
+  assert.deepEqual(npm.calls, [latest, latest])
+  await assert.rejects(catalog.importSnapshot('openai', { index: next.index, document: next.documents.openai }))
+  const restarted = new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)
+  await restarted.restore()
+  assert.equal(restarted.info().issue, undefined)
+  assert.equal(restarted.info().version, next.index.version)
+  assert.deepEqual(restarted.provider('openai'), working)
+})

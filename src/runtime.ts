@@ -1,0 +1,345 @@
+// OpenVulcan model catalog API. Node built-ins only; npm metadata is always treated as data.
+// OpenVulcan 模型目录接口。只使用 Node 内置模块，绝不加载远端可执行代码。
+import { createHash, randomUUID, verify } from 'node:crypto'
+import { rename, mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+export const toolVersion = 1
+export const packageName = '@openvulcan/models'
+export const providerLimit = 512 * 1024
+export const indexLimit = 64 * 1024
+const metadataLimit = 2 * 1024 * 1024
+const idPattern = /^[a-z][a-z0-9-]{0,63}$/
+const semver = /^(?:0|[1-9]\d{0,7})(?:\.(?:0|[1-9]\d{0,7})){2}$/
+const calendar = /^[1-9]\d{3}\.(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12]\d|3[01])\.[1-9]\d{0,7}$/
+
+export interface ToolRange { min: number; max?: number }
+export interface Descriptor { version: string; name: string; tool: ToolRange; sha256: string }
+export interface Index {
+  schemaVersion: 1
+  version: string
+  providers: Record<string, Descriptor>
+  signature: string
+}
+export interface ModelSpec {
+  id: string
+  name: string
+  input: ('text' | 'image')[]
+  contextWindow: number
+  maxContextWindow: number
+  reasoningEfforts: string[]
+}
+export interface Entry {
+  id: string
+  binding: { kind: 'native' | 'plugin'; providerId: string }
+  protocol: 'openai-responses.v1'
+  models: ModelSpec[]
+}
+export interface Provider {
+  schemaVersion: 1
+  provider: string
+  name: string
+  version: string
+  tool: ToolRange
+  entries: Entry[]
+}
+export interface Snapshot { index: Index; document: string }
+export interface Change { added: string[]; removed: string[]; changed: string[] }
+export interface CatalogInfo {
+  version: string
+  toolVersion: number
+  providers: { id: string; descriptor: Descriptor; compatible: boolean; installed?: Provider; changes?: Change }[]
+  issue?: 'offline' | 'invalid' | 'storage'
+}
+
+class InvalidCatalog extends Error {}
+
+function ensure(ok: unknown): asserts ok {
+  if (!ok) throw new InvalidCatalog('Invalid or untrusted OpenVulcan catalog.')
+}
+
+function only(value: unknown, fields: string[]) {
+  ensure(value && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).every(id => fields.includes(id)))
+}
+function positive(n: number) { return Number.isSafeInteger(n) && n > 0 }
+function title(name: string, length: number) {
+  return typeof name === 'string' && !!name.trim() && name.length <= length && !/[\u0000-\u001f\u007f]/.test(name)
+}
+function identifier(id: string) { return typeof id === 'string' && idPattern.test(id) }
+export function compatible(tool: ToolRange, level = toolVersion) {
+  return level >= tool.min && (tool.max === undefined || level <= tool.max)
+}
+export function compare(a: string, b: string) {
+  const right = b.split('.')
+  for (const [i, n] of a.split('.').entries()) {
+    const delta = Number(n) - Number(right[i])
+    if (delta) return delta
+  }
+  return 0
+}
+export function npmVersion(version: string) {
+  ensure(typeof version === 'string' && calendar.test(version))
+  const [year, month, day, revision] = version.split('.')
+  ensure(new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDate() === Number(day))
+  return [year, Number(month! + day!), revision].join('.')
+}
+export function validateIndex(index: Index, publicKey: string): Index {
+  only(index, ['schemaVersion', 'version', 'providers', 'signature'])
+  const { signature, ...body } = index
+  ensure(index.schemaVersion === 1 && typeof index.version === 'string' && calendar.test(index.version)
+    && typeof signature === 'string' && /^[A-Za-z0-9+/]{86}==$/.test(signature)
+    && Buffer.byteLength(JSON.stringify(index)) <= indexLimit
+    && verify(null, Buffer.from(JSON.stringify(body)), publicKey, Buffer.from(signature, 'base64')))
+  npmVersion(index.version)
+  ensure(index.providers && typeof index.providers === 'object' && !Array.isArray(index.providers)
+    && Object.hasOwn(index.providers, 'openai'))
+  for (const [id, meta] of Object.entries(index.providers)) {
+    only(meta, ['version', 'name', 'tool', 'sha256'])
+    only(meta.tool, ['min', 'max'])
+    ensure(id !== 'index' && identifier(id) && title(meta.name, 80) && typeof meta.version === 'string' && semver.test(meta.version)
+      && positive(meta.tool.min) && (meta.tool.max === undefined || (positive(meta.tool.max) && meta.tool.max >= meta.tool.min))
+      && typeof meta.sha256 === 'string' && /^[a-f0-9]{64}$/.test(meta.sha256))
+  }
+  return index
+}
+
+export function validateProvider(id: string, meta: Descriptor, document: string): Provider {
+  ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
+    && createHash('sha256').update(document).digest('hex') === meta.sha256)
+  const data: Provider = JSON.parse(document)
+  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries'])
+  ensure(data.schemaVersion === 1 && data.provider === id && data.name === meta.name && data.version === meta.version
+    && JSON.stringify(data.tool) === JSON.stringify(meta.tool) && Array.isArray(data.entries)
+    && data.entries.length > 0 && data.entries.length <= 64)
+  const entries = new Set<string>()
+  const targets = new Set<string>()
+  for (const entry of data.entries) {
+    only(entry, ['id', 'protocol', 'binding', 'models'])
+    only(entry.binding, ['kind', 'providerId'])
+    ensure(identifier(entry.id) && !entries.has(entry.id) && entry.protocol === 'openai-responses.v1'
+      && ['plugin', 'native'].includes(entry.binding.kind) && identifier(entry.binding.providerId)
+      && !targets.has(entry.binding.providerId) && Array.isArray(entry.models) && entry.models.length <= 1024)
+    entries.add(entry.id)
+    targets.add(entry.binding.providerId)
+    const seen = new Set<string>()
+    for (const model of entry.models) {
+      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts'])
+      ensure(typeof model.id === 'string' && /^[a-z0-9][a-z0-9._/-]{0,127}$/.test(model.id) && !seen.has(model.id)
+        && title(model.name, 100) && positive(model.contextWindow) && positive(model.maxContextWindow)
+        && model.contextWindow <= model.maxContextWindow && Array.isArray(model.input) && model.input.includes('text')
+        && model.input.every(m => m === 'text' || m === 'image') && new Set(model.input).size === model.input.length
+        && Array.isArray(model.reasoningEfforts) && model.reasoningEfforts.every(e => ['low', 'medium', 'high', 'xhigh', 'max'].includes(e))
+        && new Set(model.reasoningEfforts).size === model.reasoningEfforts.length)
+      seen.add(model.id)
+    }
+  }
+  if (id === 'openai') ensure(data.entries.some(entry => entry.id === 'chatgpt-plan'
+    && entry.binding.kind === 'plugin' && entry.binding.providerId === 'openvulcan-chatgpt'))
+  return data
+}
+
+export function changes(previous: Provider | undefined, next: Provider): Change {
+  const entries = (p?: Provider) => new Map(p?.entries.flatMap(entry =>
+    entry.models.map(model => [entry.id + '/' + model.id, JSON.stringify([entry.binding, model])] as const)))
+  const a = entries(previous)
+  const b = entries(next)
+  return {
+    added: [...b.keys()].filter(id => !a.has(id)),
+    removed: [...a.keys()].filter(id => !b.has(id)),
+    changed: [...b.keys()].filter(id => a.has(id) && a.get(id) !== b.get(id)),
+  }
+}
+
+
+async function metadata(name: string, version: string, request: typeof fetch) {
+  const url = 'https://registry.npmjs.org/' + name.replace('/', '%2f') + '/' + version
+  const response = await request(url, {
+    headers: { Accept: 'application/json' }, credentials: 'omit', redirect: 'error',
+    signal: AbortSignal.timeout(12000),
+  })
+  if (!response.ok || !response.body) throw new Error('Registry unavailable.')
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let length = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      length += value.length
+      ensure(length <= metadataLimit)
+      chunks.push(value)
+    }
+  } finally { await reader.cancel() }
+  const data = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  ensure(data && data.name === name && (version === 'latest' || data.version === version))
+  return data
+}
+
+export function checkUpgrade(prior: Index, next: Index) {
+  const delta = compare(next.version, prior.version)
+  ensure(delta > 0 || (delta === 0 && prior.signature === next.signature))
+  for (const [id, old] of Object.entries(prior.providers)) {
+    const fresh = next.providers[id]
+    ensure(fresh && (compare(fresh.version, old.version) > 0 ||
+      (fresh.version === old.version && fresh.sha256 === old.sha256)))
+  }
+}
+
+// Versioned snapshots let independent npx and DSH processes publish without replacing a newer file.
+// 带版本的快照使 npx 和 DSH 并行更新时不会覆盖更新的版本。
+export class Catalog {
+  private directory: string
+  private publicKey: string
+  private index: Index
+  private installed = new Map<string, Provider>()
+  private changes = new Map<string, Change>()
+  private issue?: CatalogInfo['issue']
+  private request: typeof fetch
+  private queue: Promise<void> = Promise.resolve()
+  private notify: () => void
+
+  constructor(home: string, publicKey: string, index: Index, seeds: Record<string, string>,
+    notify = () => {}, request = globalThis.fetch) {
+    this.directory = join(home, 'cache', 'openvulcan', 'models', 'v' + toolVersion)
+    this.publicKey = publicKey
+    this.index = validateIndex(index, publicKey)
+    this.request = request
+    this.notify = notify
+    for (const [id, document] of Object.entries(seeds)) {
+      this.installed.set(id, validateProvider(id, index.providers[id]!, document))
+    }
+  }
+
+  provider(id: string) { return this.installed.get(id) }
+
+  info(): CatalogInfo {
+    return { version: this.index.version, toolVersion, issue: this.issue,
+      providers: Object.entries(this.index.providers).map(([id, descriptor]) => ({
+        id, descriptor, compatible: compatible(descriptor.tool),
+        installed: this.provider(id), changes: this.changes.get(id),
+      })),
+    }
+  }
+
+  private activate(item: Provider) {
+    const current = this.provider(item.provider)
+    if (current && compare(current.version, item.version) >= 0) return
+    this.changes.set(item.provider, changes(current, item))
+    this.installed.set(item.provider, item)
+    this.notify()
+  }
+
+  private async save(name: string, data: unknown) {
+    await mkdir(this.directory, { recursive: true, mode: 0o700 })
+    const temp = join(this.directory, randomUUID() + '.tmp')
+    const file = join(this.directory, name)
+    try {
+      await writeFile(temp, JSON.stringify(data), { flag: 'wx', mode: 0o600 })
+      await rename(temp, file)
+    } finally { await unlink(temp).catch(() => {}) }
+  }
+
+  async restore() {
+    let names: string[]
+    try { names = await readdir(this.directory) }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') this.issue = 'storage'
+      return
+    }
+    for (const name of names) {
+      if (!/^(?:index|[a-z][a-z0-9-]*)-[\d.]+\.json$/.test(name)) continue
+      try {
+        const path = join(this.directory, name)
+        ensure((await stat(path)).size <= metadataLimit)
+        const snapshot: Snapshot = JSON.parse(await readFile(path, 'utf8'))
+        const index = validateIndex(snapshot.index, this.publicKey)
+        const id = name.slice(0, name.lastIndexOf('-'))
+        const meta = index.providers[id]
+        if (id === 'index') ensure(name === 'index-' + index.version + '.json')
+        else ensure(meta && name === id + '-' + meta.version + '.json')
+        const item = id !== 'index' && meta && compatible(meta.tool)
+          ? validateProvider(id, meta, snapshot.document) : undefined
+        if (compare(index.version, this.index.version) >= 0) {
+          checkUpgrade(this.index, index)
+          this.index = index
+        } else checkUpgrade(index, this.index)
+        if (item) this.activate(item)
+      } catch { this.issue = 'invalid' }
+    }
+  }
+
+  importSnapshot(id: string, snapshot: Snapshot) {
+    const operation = this.queue.then(async () => {
+      await this.restore()
+      ensure(identifier(id))
+      const { document } = snapshot
+      const index = validateIndex(snapshot.index, this.publicKey)
+      checkUpgrade(this.index, index)
+      const provider = validateProvider(id, index.providers[id]!, document)
+      await this.save(id + '-' + provider.version + '.json', { index, document })
+      this.index = index
+      this.activate(provider)
+      this.issue = undefined
+    })
+    this.queue = operation.catch(() => {})
+    return operation
+  }
+
+  async download(id: string): Promise<Snapshot> {
+    const index = this.index
+    ensure(identifier(id) && Object.hasOwn(index.providers, id))
+    const meta = index.providers[id]!
+    ensure(compatible(meta.tool))
+    const pack = await metadata(packageName + '-' + id, meta.version, this.request)
+    const document = pack.openvulcanProvider
+    validateProvider(id, meta, document)
+    return { index, document }
+  }
+
+  // Explicit installs are queued behind a startup refresh, never merged into it.
+  // 手动安装排在启动刷新之后，避免请求被合并丢失。
+  sync(id?: string, checkOnly = false) {
+    const operation = this.queue.then(() => this.refresh(id, checkOnly))
+    this.queue = operation.catch(() => {})
+    return operation
+  }
+
+  private async refresh(id: string | undefined, checkOnly: boolean) {
+    this.issue = undefined
+    await this.restore()
+    let phase: CatalogInfo['issue'] = 'offline'
+    try {
+      const pkg = await metadata(packageName, 'latest', this.request)
+      phase = 'invalid'
+      const next = validateIndex(JSON.parse(pkg.openvulcanCatalog), this.publicKey)
+      ensure(pkg.version === npmVersion(next.version))
+      checkUpgrade(this.index, next)
+      if (next.version !== this.index.version) {
+        phase = 'storage'
+        await this.save('index-' + next.version + '.json', { index: next })
+        this.index = next
+      }
+      if (checkOnly) return
+      if (id !== undefined) {
+        phase = 'invalid'
+        ensure(identifier(id) && Object.hasOwn(next.providers, id) && compatible(next.providers[id]!.tool))
+      }
+      for (const [key, meta] of Object.entries(next.providers)) {
+        const installed = this.provider(key)
+        if (id === undefined ? !installed : key !== id) continue
+        if (!compatible(meta.tool) || installed?.version === meta.version) continue
+        try {
+          phase = 'offline'
+          const pack = await metadata(packageName + '-' + key, meta.version, this.request)
+          phase = 'invalid'
+          const document = pack.openvulcanProvider
+          const provider = validateProvider(key, meta, document)
+          phase = 'storage'
+          await this.save(key + '-' + meta.version + '.json', { index: next, document })
+          this.activate(provider)
+        } catch (error) { this.issue = error instanceof InvalidCatalog || error instanceof SyntaxError ? 'invalid' : phase }
+      }
+    } catch (error) { this.issue = error instanceof InvalidCatalog || error instanceof SyntaxError ? 'invalid' : phase }
+  }
+}
