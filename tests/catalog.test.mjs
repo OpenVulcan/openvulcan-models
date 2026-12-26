@@ -91,6 +91,36 @@ function registry({ index, documents }) {
   return { calls, packages, request }
 }
 
+test('level four descriptors are complete, versioned and limited to protocol capabilities', () => {
+  const spec = { ...model('future'), maxOutputTokens: 32, responsesFeatures: ['supportsStrictMode'],
+    reasoningEfforts: ['none', 'minimal', 'high'] }
+  const plan = (fields, min = 4) => ({ ...provider('openai', '1.3.0', [{ ...spec, ...fields }]), tool: { min } })
+  checkProvider(plan({}), 'openai')
+  assert.deepEqual(readProvider(plan({})), plan({}))
+  for (const invalid of [plan({}, 3), plan({ maxOutputTokens: undefined }), plan({ maxOutputTokens: 201 }),
+    plan({ maxOutputTokens: 0 }), plan({ responsesFeatures: undefined }), plan({ responsesFeatures: ['headers'] }),
+    plan({ responsesFeatures: ['supportsStrictMode', 'supportsStrictMode'] }), plan({ baseURL: 'https://invalid' }),
+    plan({ reasoningEfforts: ['none'] }), plan({ reasoningEfforts: ['unknown'] })]) {
+    assert.throws(() => checkProvider(invalid, 'openai'))
+    assert.throws(() => readProvider(invalid))
+  }
+})
+
+test('newer bundled data wins over a lagging registry, then accepts signed model changes', async t => {
+  const home = temporaryHome(t)
+  const spec = { ...model('future'), maxOutputTokens: 20, responsesFeatures: [] }
+  const newer = release('2024.03.02.1', { ...provider('openai', '1.3.0', [spec]), tool: { min: 4 } })
+  const npm = registry(initial)
+  const catalog = new Catalog(home, publicKey, newer.index, newer.documents, () => {}, npm.request)
+  await catalog.sync()
+  assert.equal(catalog.info().issue, undefined)
+  assert.equal(catalog.info().version, newer.index.version)
+  const next = release('2024.03.03.1', { ...provider('openai', '1.3.1', [spec, { ...spec, id: 'later' }]), tool: { min: 4 } })
+  for (const [k, v] of registry(next).packages) npm.packages.set(k, v)
+  await catalog.sync()
+  assert.deepEqual(catalog.info().providers.find(p => p.id === 'openai').changes.added, ['chatgpt-plan/later'])
+})
+
 test('release and runtime agree on valid catalog versions and numeric ordering', () => {
   assert.deepEqual(versionParts('2024.02.29.10'), [2024, 2, 29, 10])
   assert.equal(npmVersion('2024.02.29.10'), '2024.229.10')
@@ -460,7 +490,7 @@ test('a newer incompatible provider stays discoverable without displacing a work
   const root = temporaryHome(t)
   const working = provider('openai', '1.1.0', [model('working')])
   const prior = release('2024.03.01.1', working)
-  const future = { ...provider('openai', '2.0.0'), tool: { min: toolVersion + 1 } }
+  const future = { ...provider('openai', '2.0.0', []), tool: { min: toolVersion + 1 } }
   const next = release('2024.03.01.2', future)
   const npm = registry(next)
   const catalog = new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)

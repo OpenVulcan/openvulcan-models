@@ -19,7 +19,7 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新 OpenAI 和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 3 使用 `$DSH_HOME/cache/openvulcan/models/v3`，保留旧版 `v1` 和 `v2` 目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 4 使用 `$DSH_HOME/cache/openvulcan/models/v4`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -35,7 +35,9 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 | `images.prices` | 可选的费率表。按 ID 绑定直连 Images API 标准费率，单位为美元 / 百万 token，最多三位小数 |
 | `images.models[].price` | 可选的费率 ID。模型必须显式引用，未配置时费用未知 |
 
-当前接口等级为 3，仍支持 `{"min":1}` 的旧对话清单。声明 `images` 时必须将 `tool.min` 设为 2 或更高。OpenAI 1.1.0 起要求等级 2，OpenAI 1.2.0 的图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 4，仍可读取等级 1 至 3 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+
+OpenAI 1.3.0 起使用等级 4。对话模型必须提供 `maxOutputTokens`。ChatGPT 套餐还需提供 `responsesFeatures`，只可选用 Schema 中的协议能力，空数组表示基础协议。不接受请求地址、认证或任意请求参数。空推理档位数组表示不支持推理，支持关闭推理的模型在其他档位外增加 `none`。现有九个模型的输出限制、关闭推理支持和协议特性按 pi-ai 1.10.0 已有配置迁移。新增同协议模型只需补全声明、递增版本并签名。模型仍须出现在账号可见列表内，清单不授予权限。
 
 费率的 `asOf` 使用核对日期，`textInput`、`imageInput`、`imageOutput` 分别对应文本输入、图片输入和图片输出。仅按实际返回的 token 明细估算单次费用。缺少必要用量或费率时不得当作免费。2026-12-26 核对了 [官方标准价格](https://developers.openai.com/api/docs/pricing#images)、[GPT Image 2.5 价格](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) 和 [图片调用计费说明](https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing)。调价时修改费率和日期，必要时拆分费率 ID，再升级清单并签名。不要将 Batch 折扣或 Responses 工具的缓存优惠套用于此接口。
 

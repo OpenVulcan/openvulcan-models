@@ -70,10 +70,15 @@
         "name": { "$ref": "#/definitions/modelName" },
         "contextWindow": { "$ref": "#/definitions/tokens" },
         "maxContextWindow": { "$ref": "#/definitions/tokens" },
+        "maxOutputTokens": { "$ref": "#/definitions/tokens" },
+        "responsesFeatures": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["supportsStrictMode", "supportsOpenAIGrammarTools", "supportsAdditionalTools", "supportsToolSearch", "supportsMidConvoSystemMessages", "supportsExplicitPromptCacheMode"] }
+        },
         "input": { "type": "array", "uniqueItems": true, "contains": { "const": "text" }, "items": { "enum": ["text", "image"] } },
         "reasoningEfforts": {
           "type": "array", "uniqueItems": true,
-          "items": { "enum": ["low", "medium", "high", "xhigh", "max"] }
+          "items": { "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max"] }
         }
       }
     },

@@ -6,7 +6,8 @@ import { join } from 'node:path'
 
 const imagesVersion = 2
 const pricingVersion = 3
-export const toolVersion = pricingVersion
+const inferenceVersion = 4
+export const toolVersion = inferenceVersion
 export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
@@ -24,12 +25,17 @@ export interface Index {
   providers: Record<string, Descriptor>
   signature: string
 }
+const responseFeatures = ['supportsStrictMode', 'supportsOpenAIGrammarTools', 'supportsAdditionalTools',
+  'supportsToolSearch', 'supportsMidConvoSystemMessages', 'supportsExplicitPromptCacheMode'] as const
+
 export interface ModelSpec {
   id: string
   name: string
   input: ('text' | 'image')[]
   contextWindow: number
   maxContextWindow: number
+  maxOutputTokens?: number
+  responsesFeatures?: (typeof responseFeatures[number])[]
   reasoningEfforts: string[]
 }
 export interface Entry {
@@ -188,6 +194,33 @@ export function validateImages(data: Provider) {
   ensure(used.size === Object.keys(images.prices ?? {}).length)
 }
 
+// A complete plan descriptor is usable without any host catalog entry. Keep the
+// protocol options closed: signed data cannot set endpoints, headers or credentials.
+// 完整套餐声明无需宿主内置条目。协议选项仅限能力标志，不能写入地址、请求头或凭据。
+export function validateInference(data: Provider) {
+  for (const entry of data.entries) {
+    const plan = data.provider === 'openai' && entry.id === 'chatgpt-plan'
+    for (const model of entry.models) {
+      const { maxOutputTokens, responsesFeatures, reasoningEfforts } = model
+      const current = data.tool.min >= inferenceVersion
+      if (!current) {
+        ensure(maxOutputTokens === undefined && responsesFeatures === undefined)
+      } else {
+        ensure(maxOutputTokens !== undefined && positive(maxOutputTokens) && maxOutputTokens <= model.maxContextWindow)
+        if (plan) {
+          ensure(Array.isArray(responsesFeatures) && responsesFeatures.every(f => responseFeatures.includes(f))
+            && new Set(responsesFeatures).size === responsesFeatures.length)
+        } else ensure(responsesFeatures === undefined)
+      }
+      const efforts = ['low', 'medium', 'high', 'xhigh', 'max']
+      if (current) efforts.push('none', 'minimal')
+      ensure(Array.isArray(reasoningEfforts) && reasoningEfforts.every(e => efforts.includes(e))
+        && new Set(reasoningEfforts).size === reasoningEfforts.length
+        && !(reasoningEfforts.length === 1 && reasoningEfforts[0] === 'none'))
+    }
+  }
+}
+
 export function validateProvider(id: string, meta: Descriptor, document: string): Provider {
   ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
     && createHash('sha256').update(document).digest('hex') === meta.sha256)
@@ -208,18 +241,17 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
     targets.add(entry.binding.providerId)
     const seen = new Set<string>()
     for (const model of entry.models) {
-      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts'])
+      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts', 'maxOutputTokens', 'responsesFeatures'])
       ensure(typeof model.id === 'string' && /^[a-z0-9][a-z0-9._/-]{0,127}$/.test(model.id) && !seen.has(model.id)
         && title(model.name, 100) && positive(model.contextWindow) && positive(model.maxContextWindow)
         && model.contextWindow <= model.maxContextWindow && Array.isArray(model.input) && model.input.includes('text')
-        && model.input.every(m => m === 'text' || m === 'image') && new Set(model.input).size === model.input.length
-        && Array.isArray(model.reasoningEfforts) && model.reasoningEfforts.every(e => ['low', 'medium', 'high', 'xhigh', 'max'].includes(e))
-        && new Set(model.reasoningEfforts).size === model.reasoningEfforts.length)
+        && model.input.every(m => m === 'text' || m === 'image') && new Set(model.input).size === model.input.length)
       seen.add(model.id)
     }
   }
   if (id === 'openai') ensure(data.entries.some(entry => entry.id === 'chatgpt-plan'
     && entry.binding.kind === 'plugin' && entry.binding.providerId === 'openvulcan-chatgpt'))
+  validateInference(data)
   validateImages(data)
   return data
 }
@@ -429,6 +461,12 @@ export class Catalog {
       phase = 'invalid'
       const next = validateIndex(JSON.parse(pkg.openvulcanCatalog), this.publicKey)
       ensure(pkg.version === npmVersion(next.version))
+      // A packaged catalog can precede public npm publication. Never install an older generation.
+      // 新安装包可能先于 npm 发布，旧目录不能覆盖本地代际。
+      if (compare(next.version, this.index.version) < 0) {
+        checkUpgrade(next, this.index)
+        return
+      }
       checkUpgrade(this.index, next)
       if (next.version !== this.index.version) {
         phase = 'storage'
