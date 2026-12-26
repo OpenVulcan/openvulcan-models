@@ -5,7 +5,9 @@ import { rename, mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:
 import { join } from 'node:path'
 
 const imagesVersion = 2
-export const toolVersion = imagesVersion
+const pricingVersion = 3
+export const toolVersion = pricingVersion
+export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
 export const indexLimit = 64 * 1024
@@ -36,7 +38,15 @@ export interface Entry {
   protocol: 'openai-responses.v1'
   models: ModelSpec[]
 }
+export interface ImagePrice {
+  asOf: string
+  unit: 'usd-per-million-tokens'
+  textInput: number
+  imageInput: number
+  imageOutput: number
+}
 export interface ImageModel {
+  price?: string
   id: string
   name: string
   actions: ('generate' | 'edit')[]
@@ -57,6 +67,7 @@ export interface Provider {
   images?: {
     protocol: 'openai-images.v1'
     binding: { kind: 'native'; providerId: 'openai' }
+    prices?: Record<string, ImagePrice>
     models: ImageModel[]
   }
 }
@@ -126,20 +137,44 @@ function choices(items: unknown, allowed: string[]) {
     && items.every(value => allowed.includes(value)) && new Set(items).size === items.length
 }
 
+function validatePrices(images: NonNullable<Provider['images']>, min: number) {
+  const prices = images.prices
+  if (prices === undefined) return
+  ensure(min >= pricingVersion && prices && typeof prices === 'object' && !Array.isArray(prices))
+  const rows = Object.entries(prices)
+  ensure(rows.length > 0 && rows.length <= images.models.length)
+  for (const [id, price] of rows) {
+    only(price, ['asOf', 'unit', 'textInput', 'imageInput', 'imageOutput'])
+    ensure(identifier(id) && price.unit === 'usd-per-million-tokens' && typeof price.asOf === 'string'
+      && /^[1-9]\d{3}-\d{2}-\d{2}$/.test(price.asOf) && Number.isFinite(Date.parse(price.asOf))
+      && new Date(price.asOf).toISOString().slice(0, 10) === price.asOf)
+    for (const rate of [price.textInput, price.imageInput, price.imageOutput]) {
+      ensure(typeof rate === 'number' && rate >= 0 && Number.isSafeInteger(Math.round(rate * rateScale))
+        && Math.round(rate * rateScale) / rateScale === rate)
+    }
+  }
+}
+
 // Publication and the dependency-free reader enforce the same media boundary.
 // 发布校验和不依赖外部库的读取器共同执行媒体入口约束。
 export function validateImages(data: Provider) {
   ensure(data.entries.every(entry => entry.models.every(model => !model.id.startsWith('gpt-image-'))))
   const images = data.images
   if (images === undefined) return
-  only(images, ['protocol', 'binding', 'models'])
+  only(images, ['protocol', 'binding', 'models', 'prices'])
   only(images.binding, ['kind', 'providerId'])
   ensure(data.provider === 'openai' && data.tool.min >= imagesVersion && images.protocol === 'openai-images.v1'
     && images.binding.kind === 'native' && images.binding.providerId === 'openai'
     && Array.isArray(images.models) && images.models.length <= 1024)
+  validatePrices(images, data.tool.min)
+  const used = new Set<string>()
   const seen = new Set<string>()
   for (const model of images.models) {
-    only(model, ['id', 'name', 'actions', 'quality', 'formats', 'maxImages', 'mask', 'markup', 'complexity'])
+    only(model, ['id', 'name', 'actions', 'quality', 'formats', 'maxImages', 'mask', 'markup', 'complexity', 'price'])
+    if (model.price !== undefined) {
+      ensure(identifier(model.price) && images.prices && Object.hasOwn(images.prices, model.price))
+      used.add(model.price)
+    }
     ensure(typeof model.id === 'string' && model.id.length <= 128 && /^gpt-image-[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(model.id)
       && !seen.has(model.id) && title(model.name, 100) && choices(model.actions, ['generate', 'edit'])
       && choices(model.quality, ['low', 'medium', 'high', 'xhigh', 'max', 'auto'])
@@ -150,6 +185,7 @@ export function validateImages(data: Provider) {
     else ensure(model.maxImages === 0 && !model.mask && !model.markup)
     seen.add(model.id)
   }
+  ensure(used.size === Object.keys(images.prices ?? {}).length)
 }
 
 export function validateProvider(id: string, meta: Descriptor, document: string): Provider {
@@ -196,7 +232,10 @@ export function changes(previous: Provider | undefined, next: Provider): Change 
     }
     const images = p?.images
     if (images) {
-      for (const model of images.models) versions.set('images/' + model.id, JSON.stringify([images.binding, model]))
+      for (const model of images.models) {
+        const price = model.price && images.prices?.[model.price]
+        versions.set('images/' + model.id, JSON.stringify([images.binding, model, price]))
+      }
     }
     return versions
   }

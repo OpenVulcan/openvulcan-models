@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.26.3",
+  "version": "2026.12.26.4",
   "providers": {
     "openai": {
       "name": "OpenAI",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tool": {
-        "min": 2
+        "min": 3
       },
-      "sha256": "16bf084aa3f9e87c82f748a6195faa9f3858f42685c02fe47c8c533170213eb2"
+      "sha256": "f9c6526bf52d3bc7f3eef56975753a20a6a5a07376707ba7474c3b675cb45305"
     }
   },
-  "signature": "fzAOfMv7X3uke0o19eEqM7v307VFx+VAzWoTDb1yX5vqIscdblqRQn4dYacyy+uVxjSsEcBEMhKuItXk/vYDCA=="
+  "signature": "U5Y7MywIRbp7uK1Q5Xn9zZ4McfVZtdU9Oe3tSY2uBspQoS5SFTBc+cPkLGHSIzF+08G4e3lCy42v5B0vs5fhBw=="
 }

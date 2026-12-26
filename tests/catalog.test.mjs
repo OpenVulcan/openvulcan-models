@@ -185,6 +185,32 @@ test('publication and runtime reject untrusted image parameters and chat/media o
   }
 })
 
+test('image prices require a supported catalog, a real date, numeric rates and an explicit model binding', () => {
+  const rate = { asOf: '2026-01-02', unit: 'usd-per-million-tokens', textInput: 1.25, imageInput: 0, imageOutput: 9 }
+  function priced(fields = {}, price = 'standard') {
+    const data = withImages([{ ...image(), price }, image('gpt-image-unpriced')])
+    data.tool.min = 3
+    data.images.prices = { standard: { ...rate, ...fields } }
+    return data
+  }
+  const valid = priced()
+  checkProvider(valid, 'openai')
+  assert.deepEqual(readProvider(valid), valid)
+  assert.equal(compatible(valid.tool, 2), false)
+  assert.deepEqual(changes(valid, priced({ textInput: 1.255 })).changed, ['images/gpt-image-test'])
+  for (const source of [
+    { ...valid, tool: { min: 2 } }, priced({}, 'unknown'), priced({}, 'constructor'),
+    priced({ asOf: '2026-02-30' }), priced({ unit: 'USD' }), priced({ source: 'https://example.invalid' }),
+    priced({ imageInput: -1 }), priced({ textInput: 1.2345 }), priced({ imageOutput: null }),
+    priced({ textInput: '5' }), priced({ imageOutput: Number.MAX_SAFE_INTEGER }),
+    { ...valid, images: { ...valid.images, prices: {} } },
+    { ...valid, images: { ...valid.images, prices: { standard: rate, unused: rate } } },
+  ]) {
+    assert.throws(() => checkProvider(source, 'openai'))
+    assert.throws(() => readProvider(source))
+  }
+})
+
 test('image model additions, capability changes and removals stay separate from chat changes', () => {
   const before = withImages([image(), image('gpt-image-previous')])
   const after = withImages([{ ...image(), markup: false }, image('gpt-image-next')])

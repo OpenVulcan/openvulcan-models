@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "provider": "openai",
   "name": "OpenAI",
-  "version": "1.1.0",
-  "tool": { "min": 2 },
+  "version": "1.2.0",
+  "tool": { "min": 3 },
   "entries": [
     {
       "id": "chatgpt-plan",
@@ -88,9 +88,19 @@
   "images": {
     "protocol": "openai-images.v1",
     "binding": { "kind": "native", "providerId": "openai" },
+    "prices": {
+      "standard": {
+        "asOf": "2026-12-26",
+        "unit": "usd-per-million-tokens",
+        "textInput": 5,
+        "imageInput": 8,
+        "imageOutput": 30
+      }
+    },
     "models": [
       {
         "id": "gpt-image-2.6-sunburst",
+        "price": "standard",
         "name": "GPT Image 2.6 Sunburst",
         "actions": ["generate", "edit"],
         "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
@@ -102,6 +112,7 @@
       },
       {
         "id": "gpt-image-2.6-flare",
+        "price": "standard",
         "name": "GPT Image 2.6 Flare",
         "actions": ["generate", "edit"],
         "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
@@ -113,6 +124,7 @@
       },
       {
         "id": "gpt-image-2.5-sunburst",
+        "price": "standard",
         "name": "GPT Image 2.5 Sunburst",
         "actions": ["generate", "edit"],
         "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
@@ -123,6 +135,7 @@
       },
       {
         "id": "gpt-image-2.5-flare",
+        "price": "standard",
         "name": "GPT Image 2.5 Flare",
         "actions": ["generate", "edit"],
         "quality": ["low", "medium", "high", "xhigh", "max", "auto"],
@@ -133,6 +146,7 @@
       },
       {
         "id": "gpt-image-2",
+        "price": "standard",
         "name": "GPT Image 2",
         "actions": ["generate", "edit"],
         "quality": ["low", "medium", "high", "auto"],
