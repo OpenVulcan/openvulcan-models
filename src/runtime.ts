@@ -74,7 +74,6 @@ export interface ImageModel {
 const usageRoutes = {
   'commandcode.v1': ['commandcode', '/alpha/', 'commandcode'],
   'stepfun.v1': ['stepfun', '/step_plan/v1/', 'stepfun-plan-cn', 'stepfun-plan-global'],
-  'nodeai.v1': ['nodeai', '/v1/', 'nodeai', 'nodeai-anthropic'],
   'tavily.v1': ['tavily', '/', 'tavily'],
   'open-design.v1': ['open-design', '/api/v1/', 'open-design-account'],
   'codex.v1': ['openai', '/backend-api/wham/', 'openai-codex'],
@@ -162,6 +161,10 @@ export function npmVersion(version: string) {
   ensure(new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDate() === Number(day))
   return [year, Number(month! + day!), revision].join('.')
 }
+// Only this explicitly retired route can disappear across a signed upgrade.
+// 仅允许已明确下架的供应商从新版签名目录中移除，其他供应商仍要求逐一校验。
+const retired = (id: string, version: string) => id === 'nodeai' && compare(version, '2026.12.27.2') >= 0
+
 export function validateIndex(index: Index, publicKey: string): Index {
   only(index, ['schemaVersion', 'version', 'providers', 'signature'])
   const { signature, ...body } = index
@@ -175,7 +178,7 @@ export function validateIndex(index: Index, publicKey: string): Index {
   for (const [id, meta] of Object.entries(index.providers)) {
     only(meta, ['version', 'name', 'tool', 'sha256'])
     only(meta.tool, ['min', 'max'])
-    ensure(id !== 'index' && identifier(id) && title(meta.name, 80) && typeof meta.version === 'string' && semver.test(meta.version)
+    ensure(!retired(id, index.version) && id !== 'index' && identifier(id) && title(meta.name, 80) && typeof meta.version === 'string' && semver.test(meta.version)
       && positive(meta.tool.min) && (meta.tool.max === undefined || (positive(meta.tool.max) && meta.tool.max >= meta.tool.min))
       && typeof meta.sha256 === 'string' && /^[a-f0-9]{64}$/.test(meta.sha256))
   }
@@ -300,10 +303,10 @@ export function validateUsage(data: Provider) {
     only(rule, ['providerId', 'protocol', 'path', 'card', 'bar', 'bucket', 'refreshSeconds'])
     ensure(typeof rule.protocol === 'string' && Object.hasOwn(usageRoutes, rule.protocol))
     const [owner, prefix, ...allowed] = usageRoutes[rule.protocol]
-    if (['commandcode.v1', 'stepfun.v1', 'nodeai.v1', 'tavily.v1', 'open-design.v1'].includes(rule.protocol)) {
+    if (['commandcode.v1', 'stepfun.v1', 'tavily.v1', 'open-design.v1'].includes(rule.protocol)) {
       ensure(data.tool.min >= serviceVersion)
     }
-    const balance = ['deepseek.v1', 'openrouter.v1', 'mimo-balance.v1', 'nodeai.v1'].includes(rule.protocol)
+    const balance = ['deepseek.v1', 'openrouter.v1', 'mimo-balance.v1'].includes(rule.protocol)
     ensure(data.provider === owner && allowed.some(id => id === rule.providerId) && !ids.has(rule.providerId)
       && typeof rule.path === 'string' && rule.path.length <= 128 && rule.path.startsWith(prefix)
       && /^(?:\/[a-zA-Z0-9_-]+)+$/.test(rule.path)
@@ -428,6 +431,7 @@ export function checkUpgrade(prior: Index, next: Index) {
   ensure(delta > 0 || (delta === 0 && prior.signature === next.signature))
   for (const [id, old] of Object.entries(prior.providers)) {
     const fresh = next.providers[id]
+    if (!fresh && retired(id, next.version) && delta > 0) continue
     ensure(fresh && (compare(fresh.version, old.version) > 0 ||
       (fresh.version === old.version && fresh.sha256 === old.sha256)))
   }
@@ -469,6 +473,17 @@ export class Catalog {
     }
   }
 
+  private adopt(index: Index) {
+    this.index = index
+    for (const id of this.installed.keys()) {
+      if (retired(id, index.version)) {
+        this.installed.delete(id)
+        this.changes.delete(id)
+        this.notify()
+      }
+    }
+  }
+
   private activate(item: Provider) {
     const current = this.provider(item.provider)
     if (current && compare(current.version, item.version) >= 0) return
@@ -505,11 +520,12 @@ export class Catalog {
         const meta = index.providers[id]
         if (id === 'index') ensure(name === 'index-' + index.version + '.json')
         else ensure(meta && name === id + '-' + meta.version + '.json')
+        if (retired(id, this.index.version)) continue
         const item = id !== 'index' && meta && compatible(meta.tool)
           ? validateProvider(id, meta, snapshot.document) : undefined
         if (compare(index.version, this.index.version) >= 0) {
           checkUpgrade(this.index, index)
-          this.index = index
+          this.adopt(index)
         } else checkUpgrade(index, this.index)
         if (item) this.activate(item)
       } catch { this.issue = 'invalid' }
@@ -525,7 +541,7 @@ export class Catalog {
       checkUpgrade(this.index, index)
       const provider = validateProvider(id, index.providers[id]!, document)
       await this.save(id + '-' + provider.version + '.json', { index, document })
-      this.index = index
+      this.adopt(index)
       this.activate(provider)
       this.issue = undefined
     })
@@ -571,7 +587,7 @@ export class Catalog {
       if (next.version !== this.index.version) {
         phase = 'storage'
         await this.save('index-' + next.version + '.json', { index: next })
-        this.index = next
+        this.adopt(next)
       }
       if (checkOnly) return
       if (id !== undefined) {

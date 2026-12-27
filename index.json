@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.27.1",
+  "version": "2026.12.27.2",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -33,14 +33,6 @@
         "min": 6
       },
       "sha256": "72d554609168bbf7f6e7db9dd820d729f9712711ce8793094ffe0928265b17e5"
-    },
-    "nodeai": {
-      "name": "NODEAI",
-      "version": "1.0.0",
-      "tool": {
-        "min": 6
-      },
-      "sha256": "de13fee1b99b2b923fd9fcbe14a0afd91bedf5e56f63d426c6febe72378d8fec"
     },
     "open-design": {
       "name": "OpenDesign",
@@ -99,5 +91,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "FVFZQm+0Wh2n+YPcbvBSoQc3bxN74BDf74+dBm0TC2PF5WBAN+VQCPGgExAjq9xR7Q4cLsvDW/jCGD6emTBmBw=="
+  "signature": "94devMcjv6oGLjg2hR0fDXLP3YV2O9b/yZqW3htiTo7GGcGXzloWg8Hlp59RThnEfmZ5aP66aWtqtmG60qoqAg=="
 }

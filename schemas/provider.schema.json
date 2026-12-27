@@ -44,7 +44,7 @@
         "required": ["providerId", "protocol", "path", "card", "bar", "refreshSeconds"],
         "properties": {
           "providerId": { "$ref": "#/definitions/id" },
-          "protocol": { "enum": ["codex.v1", "minimax.v1", "go.v1", "kimi.v1", "deepseek.v1", "openrouter.v1", "mimo-balance.v1", "mimo-plan.v1", "commandcode.v1", "stepfun.v1", "nodeai.v1", "tavily.v1", "open-design.v1"] },
+          "protocol": { "enum": ["codex.v1", "minimax.v1", "go.v1", "kimi.v1", "deepseek.v1", "openrouter.v1", "mimo-balance.v1", "mimo-plan.v1", "commandcode.v1", "stepfun.v1", "tavily.v1", "open-design.v1"] },
           "path": { "type": "string", "maxLength": 128, "pattern": "^(/[a-zA-Z0-9_-]+)+$" },
           "card": { "enum": ["windows", "balance"] },
           "bar": { "enum": ["primary", "model", "tightest", "balance", "off"] },

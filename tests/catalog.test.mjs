@@ -343,6 +343,25 @@ test('even signed rollbacks, disappearing providers and overwritten versions are
   ]) assert.throws(() => checkUpgrade(prior.index, index))
 })
 
+test('provider retirement ignores obsolete cache files and still validates unrelated providers', async t => {
+  const root = temporaryHome(t)
+  const old = release('2026.12.27.1', provider(), provider('nodeai'), provider('other'))
+  const next = release('2026.12.27.2', provider(), provider('other'))
+  checkUpgrade(old.index, next.index)
+  assert.throws(() => checkUpgrade(old.index, release(next.index.version, provider()).index))
+  assert.throws(() => validateIndex(release('2026.12.27.3', provider(), provider('nodeai')).index, publicKey))
+  const legacy = new Catalog(root, publicKey, old.index, {}, undefined, registry(next).request)
+  for (const id of ['nodeai', 'other']) await legacy.importSnapshot(id, { index: old.index, document: old.documents[id] })
+  await legacy.sync(undefined, true)
+  assert.equal(legacy.provider('nodeai'), undefined)
+  const current = new Catalog(root, publicKey, next.index, next.documents)
+  await current.restore()
+  assert.equal(current.info().issue, undefined)
+  assert.equal(current.provider('nodeai'), undefined)
+  assert(current.provider('other'))
+  await assert.rejects(current.importSnapshot('nodeai', { index: old.index, document: old.documents.nodeai }))
+})
+
 test('published npm metadata and JSON snapshots both install independently and restore offline', async t => {
   const root = temporaryHome(t)
   const extra = provider('example-api')

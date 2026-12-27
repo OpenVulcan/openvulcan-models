@@ -42,9 +42,9 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 
 ### 接口 6 的数据来源
 
-OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 使用授权目录，排除非聊天项目。其 `deepseek-v4.1-flash-1214` 沿用 Vulcan Code 验证的 128000 输出上限，目录标注值为 32000。MiniMax、StepFun、NODEAI 以已有协议适配和可核实的模型参数为准。
+OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 使用授权目录，排除非聊天项目。其 `deepseek-v4.1-flash-1214` 沿用 Vulcan Code 验证的 128000 输出上限，目录标注值为 32000。MiniMax、StepFun 以已有协议适配和可核实的模型参数为准。
 
-接口 6 增加 Step Plan、CommandCode、OpenDesign Account、NODEAI 和 Tavily 用量。OpenDesign 的管理授权与推理授权隔离。供应商的认证、固定域名、多步查询和响应解析在主插件实现。Tavily 的读取路径限定为 `/usage`。新增媒体模型默认关闭，用户自行选择原生语音与搜索服务。
+接口 6 增加 Step Plan、CommandCode、OpenDesign Account 和 Tavily 用量。OpenDesign 的管理授权与推理授权隔离。供应商的认证、固定域名、多步查询和响应解析在主插件实现。Tavily 的读取路径限定为 `/usage`。新增媒体模型默认关闭，用户自行选择原生语音与搜索服务。
 
 ### 用量卡和会话底栏
 
@@ -86,6 +86,8 @@ npm 接收包后可能仍在处理。确认 `latest` 指向正式目录版本后
 可加 `--dry-run` 做本地预检。签名文件 `openai-1.2.0.json` 可单独交付给离线用户。
 
 ## 完整性
+
+目录自 `2026.12.27.2` 起下架 NODEAI。读取器保留旧索引的签名校验，跳过已下架的供应商缓存。其他供应商仍然必须存在且不得降级。
 
 `index.json` 的 Ed25519 签名覆盖移除 signature 后按原键顺序紧凑序列化的 JSON。每个 SHA-256 覆盖规范化为 LF 的供应商文件原始字节。npm 元数据中的 `openvulcanCatalog` 和 `openvulcanProvider` 使用字符串保留原始数据。客户端验证包身份、版本、签名、摘要和字段，再原子写入带版本的快照。较旧的目录、同版本变更和不受支持的清单不能替换有效版本。
 
