@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "provider": "stepfun",
   "name": "StepFun",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tool": {
-    "min": 6
+    "min": 8
   },
   "entries": [
     {
@@ -21,8 +21,15 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash-2603",
@@ -30,8 +37,13 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
-          "reasoningEfforts": ["low", "high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash",
@@ -39,7 +51,9 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
+          "input": [
+            "text"
+          ],
           "reasoningEfforts": []
         },
         {
@@ -49,8 +63,17 @@
           "contextWindow": 1024000,
           "maxContextWindow": 1024000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
         },
         {
           "id": "step-5-preview",
@@ -59,8 +82,33 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
         }
       ]
     },
@@ -78,8 +126,15 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash-2603",
@@ -87,8 +142,13 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
-          "reasoningEfforts": ["low", "high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash",
@@ -96,7 +156,9 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
+          "input": [
+            "text"
+          ],
           "reasoningEfforts": []
         },
         {
@@ -106,8 +168,17 @@
           "contextWindow": 1024000,
           "maxContextWindow": 1024000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
         },
         {
           "id": "step-5-preview",
@@ -116,8 +187,33 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
         }
       ]
     },
@@ -135,8 +231,15 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash-2603",
@@ -144,8 +247,13 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
-          "reasoningEfforts": ["low", "high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash",
@@ -153,7 +261,9 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
+          "input": [
+            "text"
+          ],
           "reasoningEfforts": []
         },
         {
@@ -163,8 +273,17 @@
           "contextWindow": 1024000,
           "maxContextWindow": 1024000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
         },
         {
           "id": "step-5-preview",
@@ -173,8 +292,33 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
         }
       ]
     },
@@ -192,8 +336,15 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash-2603",
@@ -201,8 +352,13 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
-          "reasoningEfforts": ["low", "high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high"
+          ]
         },
         {
           "id": "step-3.5-flash",
@@ -210,7 +366,9 @@
           "api": "openai-completions",
           "contextWindow": 256000,
           "maxContextWindow": 256000,
-          "input": ["text"],
+          "input": [
+            "text"
+          ],
           "reasoningEfforts": []
         },
         {
@@ -220,8 +378,17 @@
           "contextWindow": 1024000,
           "maxContextWindow": 1024000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
         },
         {
           "id": "step-5-preview",
@@ -230,8 +397,33 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
         }
       ]
     }
@@ -252,6 +444,160 @@
       "card": "windows",
       "bar": "tightest",
       "refreshSeconds": 300
+    }
+  ],
+  "media": [
+    {
+      "providerId": "stepfun-cn",
+      "models": [
+        {
+          "id": "stepaudio-3-chat",
+          "name": "StepAudio 3 Chat",
+          "action": "audio_read",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-3-tts",
+          "name": "StepAudio 3 TTS",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-3-gen",
+          "name": "StepAudio 3 Gen",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-3-asr-max",
+          "name": "StepAudio 3 ASR Max",
+          "action": "transcribe",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-3-asr",
+          "name": "StepAudio 3 ASR",
+          "action": "transcribe",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2.5-chat",
+          "name": "StepAudio 2.5 Chat",
+          "action": "audio_read",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2.5-tts",
+          "name": "StepAudio 2.5 TTS",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2.5-asr",
+          "name": "StepAudio 2.5 ASR",
+          "action": "transcribe",
+          "billing": "api"
+        },
+        {
+          "id": "step-tts-mini",
+          "name": "Step TTS Mini",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2-asr-pro",
+          "name": "StepAudio 2 ASR Pro",
+          "action": "transcribe",
+          "billing": "api"
+        },
+        {
+          "id": "step-asr",
+          "name": "Step ASR",
+          "action": "transcribe",
+          "billing": "api"
+        }
+      ]
+    },
+    {
+      "providerId": "stepfun-global",
+      "models": [
+        {
+          "id": "stepaudio-3-chat",
+          "name": "StepAudio 3 Chat",
+          "action": "audio_read",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-3-tts",
+          "name": "StepAudio 3 TTS",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-3-asr-max",
+          "name": "StepAudio 3 ASR Max",
+          "action": "transcribe",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2.5-chat",
+          "name": "StepAudio 2.5 Chat",
+          "action": "audio_read",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2.5-tts",
+          "name": "StepAudio 2.5 TTS",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "stepaudio-2.5-asr",
+          "name": "StepAudio 2.5 ASR",
+          "action": "transcribe",
+          "billing": "api"
+        }
+      ]
+    },
+    {
+      "providerId": "stepfun-plan-cn",
+      "models": [
+        {
+          "id": "stepaudio-2.5-chat",
+          "name": "StepAudio 2.5 Chat",
+          "action": "audio_read",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-2.5-tts",
+          "name": "StepAudio 2.5 TTS",
+          "action": "speech",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-2.5-asr",
+          "name": "StepAudio 2.5 ASR",
+          "action": "transcribe",
+          "billing": "plan"
+        }
+      ]
+    },
+    {
+      "providerId": "stepfun-plan-global",
+      "models": [
+        {
+          "id": "stepaudio-2.5-tts",
+          "name": "StepAudio 2.5 TTS",
+          "action": "speech",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-2.5-asr",
+          "name": "StepAudio 2.5 ASR",
+          "action": "transcribe",
+          "billing": "plan"
+        }
+      ]
     }
   ]
 }

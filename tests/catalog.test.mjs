@@ -613,3 +613,43 @@ test('usage-only Tavily accepts just the usage endpoint and no extra request opt
     assert.throws(() => readProvider(invalid))
   }
 })
+
+test('Tavily signed web routes require level seven and exact provider, action and billing', () => {
+  const usage = [{ providerId: 'tavily', protocol: 'tavily.v1', path: '/usage', card: 'windows',
+    bar: 'primary', refreshSeconds: 300 }]
+  const search = { id: 'search', action: 'search', name: 'Search', billing: 'api' }
+  const fetch = { id: 'extract', action: 'fetch', name: 'Extract', billing: 'api' }
+  const route = { providerId: 'tavily', models: [search, fetch] }
+  const source = { ...provider('tavily'), entries: [], tool: { min: 7 }, usage, media: [route] }
+  checkProvider(source, source.provider)
+  assert.deepEqual(readProvider(source), source)
+  assert.equal(compatible(source.tool, 6), false)
+  for (const change of [{ tool: { min: 6 } }, { media: [{ ...route, providerId: 'minimax' }] },
+    ...[ { action: 'fetch' }, { billing: 'plan' }, { id: 'other' }, { path: '/admin' } ]
+      .map(patch => ({ media: [{ ...route, models: [{ ...search, ...patch }] }] }))]) {
+    const invalid = { ...source, ...change }
+    assert.throws(() => checkProvider(invalid, source.provider))
+    assert.throws(() => readProvider(invalid))
+  }
+})
+
+test('Step audio enforces the signed service, region, minimum tool and billing', () => {
+  const service = provider('stepfun')
+  service.tool.min = 8
+  const entry = service.entries[0]
+  entry.protocol = 'pi-ai.v1'
+  entry.binding = { kind: 'plugin', providerId: 'stepfun-plan-cn' }
+  entry.models = [{ ...model('Example'), api: 'openai-completions' }]
+  const audio = { action: 'audio_read', billing: 'plan', id: 'stepaudio-2.5-chat', name: 'Chat' }
+  const route = { providerId: entry.binding.providerId, models: [audio] }
+  service.media = [route]
+  checkProvider(service, service.provider)
+  assert.deepEqual(readProvider(service), service)
+  for (const change of [{ tool: { min: 7 } }, { media: [{ ...route, providerId: 'stepfun-cn' }] },
+    ...[{ billing: 'api' }, { action: 'speech' }, { id: 'stepaudio-3-chat' }, { path: '/untrusted' }]
+      .map(patch => ({ media: [{ ...route, models: [{ ...audio, ...patch }] }] }))]) {
+    const invalid = { ...service, ...change }
+    assert.throws(() => checkProvider(invalid, service.provider))
+    assert.throws(() => readProvider(invalid))
+  }
+})

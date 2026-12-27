@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "provider": "open-design",
   "name": "OpenDesign",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tool": {
     "min": 6
   },
@@ -87,7 +87,7 @@
         },
         {
           "id": "deepseek-v4.1-flash-eco-1214",
-          "name": "deepseek-v4.1-flash-eco-1214",
+          "name": "DeepSeek V4.1 Flash Eco 1214",
           "api": "openai-completions",
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
@@ -147,7 +147,7 @@
         },
         {
           "id": "kimi-k3.2-flash",
-          "name": "kimi-k3.2-flash",
+          "name": "Kimi K3.2 Flash",
           "api": "openai-completions",
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
@@ -157,7 +157,7 @@
         },
         {
           "id": "kimi-k3.2-flash-eco",
-          "name": "kimi-k3.2-flash-eco",
+          "name": "Kimi K3.2 Flash Eco",
           "api": "openai-completions",
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,

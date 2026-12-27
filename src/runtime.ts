@@ -9,7 +9,9 @@ const pricingVersion = 3
 const inferenceVersion = 4
 const usageVersion = 5
 const serviceVersion = 6
-export const toolVersion = serviceVersion
+const webVersion = 7
+const stepAudioVersion = 8
+export const toolVersion = stepAudioVersion
 export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
@@ -99,7 +101,7 @@ export interface MediaEntry {
   models: {
     id: string
     name: string
-    action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'transcribe'
+    action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'fetch' | 'transcribe' | 'audio_read'
     billing: 'plan' | 'api'
   }[]
 }
@@ -244,6 +246,22 @@ export function validateImages(data: Provider) {
 // A complete plan descriptor is usable without any host catalog entry. Keep the
 // protocol options closed: signed data cannot set endpoints, headers or credentials.
 // 完整套餐声明无需宿主内置条目。协议选项仅限能力标志，不能写入地址、请求头或凭据。
+// The transport differs by region and plan. Never allow an API-only model on a plan key.
+// 各区域与套餐支持的语音接口不同，套餐密钥不能走按量专属模型。
+function stepAudio(id: string, m: MediaEntry['models'][number]) {
+  const plan = id.startsWith('stepfun-plan-')
+  const cn = id.endsWith('-cn')
+  if (m.billing !== (plan ? 'plan' : 'api')) return false
+  switch (m.action) {
+    case 'speech': return m.id === 'stepaudio-2.5-tts' || !plan &&
+      (m.id === 'stepaudio-3-tts' || cn && ['step-tts-mini', 'stepaudio-3-gen'].includes(m.id))
+    case 'audio_read': return (cn || !plan) && m.id === 'stepaudio-2.5-chat' || !plan && m.id === 'stepaudio-3-chat'
+    case 'transcribe': return m.id === 'stepaudio-2.5-asr' || !plan &&
+      (m.id === 'stepaudio-3-asr-max' || cn && ['stepaudio-3-asr', 'stepaudio-2-asr-pro', 'step-asr'].includes(m.id))
+    default: return false
+  }
+}
+
 function validateMedia(data: Provider) {
   if (data.media === undefined) return
   ensure(data.tool.min >= serviceVersion && Array.isArray(data.media) && data.media.length && data.media.length <= 16)
@@ -251,7 +269,11 @@ function validateMedia(data: Provider) {
   for (const route of data.media) {
     only(route, ['providerId', 'models'])
     const openai = data.provider === 'openai' && route.providerId === 'openai'
-    ensure(openai || (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
+    const tavily = data.provider === 'tavily' && route.providerId === 'tavily' && data.tool.min >= webVersion
+    const step = data.provider === 'stepfun' && data.tool.min >= stepAudioVersion &&
+      /^stepfun-(plan-)?(cn|global)$/.test(route.providerId) &&
+      data.entries.some(e => e.binding.kind === 'plugin' && e.binding.providerId === route.providerId)
+    ensure(openai || step || tavily || (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
     ensure(!routes.has(route.providerId) && Array.isArray(route.models) && route.models.length <= 256)
     routes.add(route.providerId)
     const seen = new Set<string>()
@@ -260,6 +282,17 @@ function validateMedia(data: Provider) {
       const key = m.action + '/' + m.id
       ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
         !seen.has(key) && title(m.name, 100))
+      if (step) {
+        ensure(stepAudio(route.providerId, m))
+        seen.add(key)
+        continue
+      }
+      if (tavily) {
+        ensure(m.billing === 'api' && ((m.action === 'search' && m.id === 'search') ||
+          (m.action === 'fetch' && m.id === 'extract')))
+        seen.add(key)
+        continue
+      }
       ensure(openai ? m.action === 'transcribe' : ['image_gen', 'video_gen', 'speech', 'vision', 'search'].includes(m.action))
       ensure(m.billing === (m.action === 'vision' || m.action === 'search' ? 'plan' : 'api'))
       seen.add(key)

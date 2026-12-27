@@ -19,7 +19,7 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 5 使用 `$DSH_HOME/cache/openvulcan/models/v5`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 8 使用 `$DSH_HOME/cache/openvulcan/models/v8`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -34,17 +34,23 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 | `images.models` | 图片模型 ID、名称、操作、质量、输出格式、编辑参考图上限、遮罩、标注层及可选复杂度 |
 | `images.prices` | 可选的费率表。按 ID 绑定直连 Images API 标准费率，单位为美元 / 百万 token，最多三位小数 |
 | `images.models[].price` | 可选的费率 ID。模型必须显式引用，未配置时费用未知 |
-| `media[]` | 接口 6 新增。按供应商入口声明模型、操作和计费类型。只允许 OpenAI 语音转写或 MiniMax 看图、生图、视频、语音、搜索 |
+| `media[]` | 接口 6 新增。按供应商入口声明模型、操作和计费类型。支持 OpenAI 语音转写和 MiniMax 看图、生图、视频、语音、搜索。接口 7 增加 Tavily 搜索和抓取，接口 8 增加 StepAudio 音频理解、语音合成和转写 |
 | `entries[].models[].api` | 接口 6 的 `pi-ai.v1` 入口逐模型声明 Chat Completions、Responses、Anthropic Messages 或 Google Generative AI 协议。只在有依据时指定输出上限 |
 | `usage[]` | 接口 5 新增。每个受支持的原生或插件服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
 
-当前接口等级为 6，仍可读取等级 1 至 5 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 7，仍可读取等级 1 至 6 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+
+### 接口 7 的网页能力
+
+Tavily 使用同一账号，分别声明 [Search](https://docs.tavily.com/documentation/api-reference/endpoint/search)（操作 `search`，ID `search`）与 [Extract](https://docs.tavily.com/documentation/api-reference/endpoint/extract)（操作 `fetch`，ID `extract`），计费类型为 `api`。接口 7 的宿主负责固定目标地址与返回结构，清单不能改写 URL、请求头或鉴权。两项默认关闭，分别在 DSH 原生的网页搜索和获取菜单选择账号。
 
 ### 接口 6 的数据来源
 
 OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 使用授权目录，排除非聊天项目。其 `deepseek-v4.1-flash-1214` 沿用 Vulcan Code 验证的 128000 输出上限，目录标注值为 32000。MiniMax、StepFun 以已有协议适配和可核实的模型参数为准。
 
-接口 6 增加 Step Plan、CommandCode、OpenDesign Account 和 Tavily 用量。OpenDesign 的管理授权与推理授权隔离。供应商的认证、固定域名、多步查询和响应解析在主插件实现。Tavily 的读取路径限定为 `/usage`。新增媒体模型默认关闭，用户自行选择原生语音与搜索服务。
+接口 8 增加 StepAudio。按 StepFun 入口分别核对[中国 API](https://platform.stepfun.com/docs/zh/guides/models/audio)、[国际 API](https://platform.stepfun.ai/docs/en/api-reference/audio/asr-sse)、[中国套餐](https://platform.stepfun.com/docs/zh/step-plan/integrations/audio-api)与[国际套餐](https://platform.stepfun.ai/docs/en/step-plan/overview)。语音合成、转写和音频理解只能绑定清单中同名的插件入口。DeepSeek V4.1 Flash 使用 Chat Completions 的图文输入和官方思考档位，套餐月度上限以 [Step Plan 说明](https://platform.stepfun.com/docs/zh/step-plan/overview)为准。
+
+接口 6 增加 Step Plan、CommandCode、OpenDesign Account 和 Tavily 用量。OpenDesign 的管理授权与推理授权隔离。供应商的认证、固定域名、多步查询和响应解析在主插件实现。Tavily 的用量读取路径限定为 `/usage`。新增媒体模型默认关闭，用户自行选择原生语音与搜索服务。
 
 ### 用量卡和会话底栏
 

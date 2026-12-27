@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.27.2",
+  "version": "2026.12.27.5",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -36,11 +36,11 @@
     },
     "open-design": {
       "name": "OpenDesign",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tool": {
         "min": 6
       },
-      "sha256": "c2801f3fbbcabe3c285e1f723a319b555809129d2f8d5e2e836ef26dc439ed88"
+      "sha256": "0f0430ca5569a3e089aa1096646d07a1e23bde2259f3bab77b366b6508fc9479"
     },
     "openai": {
       "name": "OpenAI",
@@ -68,19 +68,19 @@
     },
     "stepfun": {
       "name": "StepFun",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tool": {
-        "min": 6
+        "min": 8
       },
-      "sha256": "6c9836952bdc1fe146d6d6c6175c82633ba45ccfdfc378c009e73d68c093001b"
+      "sha256": "ab778b3c43a9a06bd6d0e0e51df82c8c168f4074e94240043e449780abb505b9"
     },
     "tavily": {
       "name": "Tavily",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tool": {
-        "min": 6
+        "min": 7
       },
-      "sha256": "e88398ccb616a17a17144b7361404f4df079d52049ab3b01d4590445f5cfeff1"
+      "sha256": "f3cabfe5cd4c6c1d4244ca346322360073ef4d43bc79638f1d24dbaffc380cd6"
     },
     "xiaomi": {
       "name": "Xiaomi MiMo",
@@ -91,5 +91,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "94devMcjv6oGLjg2hR0fDXLP3YV2O9b/yZqW3htiTo7GGcGXzloWg8Hlp59RThnEfmZ5aP66aWtqtmG60qoqAg=="
+  "signature": "gPiE/vV7DmDqj+dlUGQkMu8Ys+N2zbt6d0amWWUkKI+UOcvpzxXE9F/caY3kZghAftJokBFqICtXxbvek4HwDw=="
 }

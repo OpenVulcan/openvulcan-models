@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "provider": "tavily",
   "name": "Tavily",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tool": {
-    "min": 6
+    "min": 7
   },
   "entries": [],
   "usage": [
@@ -16,6 +16,25 @@
       "bar": "model",
       "bucket": "Account plan",
       "refreshSeconds": 300
+    }
+  ],
+  "media": [
+    {
+      "providerId": "tavily",
+      "models": [
+        {
+          "id": "search",
+          "name": "Tavily Search",
+          "action": "search",
+          "billing": "api"
+        },
+        {
+          "id": "extract",
+          "name": "Tavily Extract",
+          "action": "fetch",
+          "billing": "api"
+        }
+      ]
     }
   ]
 }

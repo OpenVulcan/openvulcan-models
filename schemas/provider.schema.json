@@ -29,7 +29,7 @@
               "properties": {
                 "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
                 "name": { "$ref": "#/definitions/modelName" },
-                "action": { "enum": ["image_gen", "video_gen", "speech", "vision", "search", "transcribe"] },
+                "action": { "enum": ["image_gen", "video_gen", "speech", "vision", "search", "fetch", "transcribe", "audio_read"] },
                 "billing": { "enum": ["plan", "api"] }
               }
             }
