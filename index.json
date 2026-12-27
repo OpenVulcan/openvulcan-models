@@ -1,46 +1,70 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.26.7",
+  "version": "2026.12.27.1",
   "providers": {
-    "deepseek": {
-      "name": "DeepSeek",
+    "commandcode": {
+      "name": "CommandCode",
       "version": "1.0.0",
       "tool": {
-        "min": 5
+        "min": 6
       },
-      "sha256": "74320a61e821b6debb3d8d2be40fd16f1fa24b8eec381e6c7b30f5e584b3e1c5"
+      "sha256": "f0743fefbb45dc64cb2b40be0877e4008418d0b886ccb917002538737482e3b0"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "version": "1.1.0",
+      "tool": {
+        "min": 6
+      },
+      "sha256": "27bda2118414f88f8471f10d269565e5253d91a05b7c9135bd7377330ca92e94"
     },
     "minimax": {
       "name": "MiniMax",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "tool": {
-        "min": 5
+        "min": 6
       },
-      "sha256": "9e62f6a3437ac0f3d3c2267f654594977878fcc5081c0ca2627755e376d40776"
+      "sha256": "8653d0927e7ab3706bde4ec098d19c373504efc36a7ac615ead0881f24a64cf8"
     },
     "moonshotai": {
       "name": "Moonshot AI",
+      "version": "1.1.0",
+      "tool": {
+        "min": 6
+      },
+      "sha256": "72d554609168bbf7f6e7db9dd820d729f9712711ce8793094ffe0928265b17e5"
+    },
+    "nodeai": {
+      "name": "NODEAI",
       "version": "1.0.0",
       "tool": {
-        "min": 5
+        "min": 6
       },
-      "sha256": "24607a36a7d701007a62235d1285c3f26feb7f29322a47a62942b36ddfe3f196"
+      "sha256": "de13fee1b99b2b923fd9fcbe14a0afd91bedf5e56f63d426c6febe72378d8fec"
+    },
+    "open-design": {
+      "name": "OpenDesign",
+      "version": "1.0.0",
+      "tool": {
+        "min": 6
+      },
+      "sha256": "c2801f3fbbcabe3c285e1f723a319b555809129d2f8d5e2e836ef26dc439ed88"
     },
     "openai": {
       "name": "OpenAI",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "tool": {
-        "min": 5
+        "min": 6
       },
-      "sha256": "26ce43bfe2ea6bfd22fbe467963bc2af18c657624848cbba6dd3177c845428bf"
+      "sha256": "b209eace08ddf1cb1e67da8796a61f6dfdf4e6c15809349f5054ca5dc61a5585"
     },
     "opencode": {
       "name": "OpenCode",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "tool": {
-        "min": 5
+        "min": 6
       },
-      "sha256": "14837e4873a19fd75c954715cc9ad4ae0b8b95903f901e229375c1250df74b04"
+      "sha256": "331022c55bdad56f6793e4649de49398436b3856cd2ff616f8034d3e4af50f76"
     },
     "openrouter": {
       "name": "OpenRouter",
@@ -50,14 +74,30 @@
       },
       "sha256": "6a24c85e7af905b24040f392216e942b5b70d09e71141408a9555eb310370432"
     },
-    "xiaomi": {
-      "name": "Xiaomi MiMo",
+    "stepfun": {
+      "name": "StepFun",
       "version": "1.0.0",
       "tool": {
-        "min": 5
+        "min": 6
       },
-      "sha256": "837a20fef5f8046fd90c4f1512b94f0d474eceaec25f524af1a852614a75fa2d"
+      "sha256": "6c9836952bdc1fe146d6d6c6175c82633ba45ccfdfc378c009e73d68c093001b"
+    },
+    "tavily": {
+      "name": "Tavily",
+      "version": "1.0.0",
+      "tool": {
+        "min": 6
+      },
+      "sha256": "e88398ccb616a17a17144b7361404f4df079d52049ab3b01d4590445f5cfeff1"
+    },
+    "xiaomi": {
+      "name": "Xiaomi MiMo",
+      "version": "1.1.0",
+      "tool": {
+        "min": 6
+      },
+      "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "RVXLrqz/6zfusIy4rGlm8Ap+2d/dAVRfmwLtoPBZEWP4F1YANv/F27tg5uA4c/r+m7W0n/SIt2biYc4+bPz2Ag=="
+  "signature": "FVFZQm+0Wh2n+YPcbvBSoQc3bxN74BDf74+dBm0TC2PF5WBAN+VQCPGgExAjq9xR7Q4cLsvDW/jCGD6emTBmBw=="
 }

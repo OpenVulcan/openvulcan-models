@@ -16,6 +16,27 @@
       }
     },
     "entries": { "type": "array", "maxItems": 64, "items": { "$ref": "#/definitions/entry" } },
+    "media": {
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["providerId", "models"],
+        "properties": {
+          "providerId": { "$ref": "#/definitions/id" },
+          "models": {
+            "type": "array", "maxItems": 256,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["id", "name", "action", "billing"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+                "name": { "$ref": "#/definitions/modelName" },
+                "action": { "enum": ["image_gen", "video_gen", "speech", "vision", "search", "transcribe"] },
+                "billing": { "enum": ["plan", "api"] }
+              }
+            }
+          }
+        }
+      }
+    },
     "usage": {
       "type": "array", "minItems": 1, "maxItems": 64,
       "items": {
@@ -23,7 +44,7 @@
         "required": ["providerId", "protocol", "path", "card", "bar", "refreshSeconds"],
         "properties": {
           "providerId": { "$ref": "#/definitions/id" },
-          "protocol": { "enum": ["codex.v1", "minimax.v1", "go.v1", "kimi.v1", "deepseek.v1", "openrouter.v1", "mimo-balance.v1", "mimo-plan.v1"] },
+          "protocol": { "enum": ["codex.v1", "minimax.v1", "go.v1", "kimi.v1", "deepseek.v1", "openrouter.v1", "mimo-balance.v1", "mimo-plan.v1", "commandcode.v1", "stepfun.v1", "nodeai.v1", "tavily.v1", "open-design.v1"] },
           "path": { "type": "string", "maxLength": 128, "pattern": "^(/[a-zA-Z0-9_-]+)+$" },
           "card": { "enum": ["windows", "balance"] },
           "bar": { "enum": ["primary", "model", "tightest", "balance", "off"] },
@@ -73,7 +94,7 @@
             "providerId": { "$ref": "#/definitions/id" }
           }
         },
-        "protocol": { "enum": ["openai-responses.v1"] },
+        "protocol": { "enum": ["openai-responses.v1", "pi-ai.v1"] },
         "models": { "type": "array", "maxItems": 1024, "items": { "$ref": "#/definitions/model" } }
       }
     },
@@ -82,7 +103,8 @@
       "additionalProperties": false,
       "required": ["id", "name", "contextWindow", "maxContextWindow", "input", "reasoningEfforts"],
       "properties": {
-        "id": { "type": "string", "pattern": "^(?!gpt-image-)[a-z0-9][a-z0-9._/-]{0,127}$" },
+        "id": { "type": "string", "pattern": "^(?!gpt-image-)[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$" },
+        "api": { "enum": ["openai-completions", "openai-responses", "anthropic-messages", "google-generative-ai"] },
         "name": { "$ref": "#/definitions/modelName" },
         "contextWindow": { "$ref": "#/definitions/tokens" },
         "maxContextWindow": { "$ref": "#/definitions/tokens" },

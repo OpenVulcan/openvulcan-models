@@ -2,10 +2,90 @@
   "schemaVersion": 1,
   "provider": "moonshotai",
   "name": "Moonshot AI",
-  "version": "1.0.0",
-  "tool": { "min": 5 },
-  "entries": [],
+  "version": "1.1.0",
+  "tool": {
+    "min": 6
+  },
+  "entries": [
+    {
+      "id": "kimi-coding",
+      "binding": {
+        "kind": "native",
+        "providerId": "kimi-coding"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "k3",
+          "name": "Kimi K3",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 1048576,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "k3-256k",
+          "name": "Kimi K3-256K",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 1048576,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "k3.1-pro-highspeed",
+          "name": "Kimi K3.1 Pro Highspeed",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 1048576,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "kimi-for-coding",
+          "name": "Kimi K2.8 Preview",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 32768,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "kimi-for-coding-highspeed",
+          "name": "Kimi For Coding HighSpeed",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        }
+      ]
+    }
+  ],
   "usage": [
-    { "providerId": "kimi-coding", "protocol": "kimi.v1", "path": "/coding/v1/usages", "card": "windows", "bar": "tightest", "refreshSeconds": 300 }
+    {
+      "providerId": "kimi-coding",
+      "protocol": "kimi.v1",
+      "path": "/coding/v1/usages",
+      "card": "windows",
+      "bar": "tightest",
+      "refreshSeconds": 300
+    }
   ]
 }

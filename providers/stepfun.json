@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "provider": "stepfun",
+  "name": "StepFun",
+  "version": "1.0.0",
+  "tool": {
+    "min": 6
+  },
+  "entries": [
+    {
+      "id": "stepfun-cn",
+      "binding": {
+        "kind": "plugin",
+        "providerId": "stepfun-cn"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "step-3.7-flash",
+          "name": "Step 3.7 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "step-3.5-flash-2603",
+          "name": "Step 3.5 Flash 2603",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high"]
+        },
+        {
+          "id": "step-3.5-flash",
+          "name": "Step 3.5 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "api": "openai-completions",
+          "contextWindow": 1024000,
+          "maxContextWindow": 1024000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "step-5-preview",
+          "name": "Step 5 Preview",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        }
+      ]
+    },
+    {
+      "id": "stepfun-global",
+      "binding": {
+        "kind": "plugin",
+        "providerId": "stepfun-global"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "step-3.7-flash",
+          "name": "Step 3.7 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "step-3.5-flash-2603",
+          "name": "Step 3.5 Flash 2603",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high"]
+        },
+        {
+          "id": "step-3.5-flash",
+          "name": "Step 3.5 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "api": "openai-completions",
+          "contextWindow": 1024000,
+          "maxContextWindow": 1024000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "step-5-preview",
+          "name": "Step 5 Preview",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        }
+      ]
+    },
+    {
+      "id": "stepfun-plan-cn",
+      "binding": {
+        "kind": "plugin",
+        "providerId": "stepfun-plan-cn"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "step-3.7-flash",
+          "name": "Step 3.7 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "step-3.5-flash-2603",
+          "name": "Step 3.5 Flash 2603",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high"]
+        },
+        {
+          "id": "step-3.5-flash",
+          "name": "Step 3.5 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "api": "openai-completions",
+          "contextWindow": 1024000,
+          "maxContextWindow": 1024000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "step-5-preview",
+          "name": "Step 5 Preview",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        }
+      ]
+    },
+    {
+      "id": "stepfun-plan-global",
+      "binding": {
+        "kind": "plugin",
+        "providerId": "stepfun-plan-global"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "step-3.7-flash",
+          "name": "Step 3.7 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "step-3.5-flash-2603",
+          "name": "Step 3.5 Flash 2603",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high"]
+        },
+        {
+          "id": "step-3.5-flash",
+          "name": "Step 3.5 Flash",
+          "api": "openai-completions",
+          "contextWindow": 256000,
+          "maxContextWindow": 256000,
+          "input": ["text"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "api": "openai-completions",
+          "contextWindow": 1024000,
+          "maxContextWindow": 1024000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "step-5-preview",
+          "name": "Step 5 Preview",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "providerId": "stepfun-plan-cn",
+      "protocol": "stepfun.v1",
+      "path": "/step_plan/v1/usage",
+      "card": "windows",
+      "bar": "tightest",
+      "refreshSeconds": 300
+    },
+    {
+      "providerId": "stepfun-plan-global",
+      "protocol": "stepfun.v1",
+      "path": "/step_plan/v1/usage",
+      "card": "windows",
+      "bar": "tightest",
+      "refreshSeconds": 300
+    }
+  ]
+}

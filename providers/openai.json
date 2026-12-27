@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "provider": "openai",
   "name": "OpenAI",
-  "version": "1.4.1",
-  "tool": { "min": 5 },
+  "version": "1.5.0",
+  "tool": { "min": 6 },
+  "media": [{"providerId":"openai","models":[{"id":"gpt-transcribe","name":"gpt-transcribe","action":"transcribe","billing":"api"}]}],
   "usage": [
     { "providerId": "openai-codex", "protocol": "codex.v1", "path": "/backend-api/wham/usage", "card": "windows", "bar": "tightest", "bucket": "Codex", "refreshSeconds": 300 }
   ],

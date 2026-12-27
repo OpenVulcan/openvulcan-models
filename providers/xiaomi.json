@@ -2,13 +2,204 @@
   "schemaVersion": 1,
   "provider": "xiaomi",
   "name": "Xiaomi MiMo",
-  "version": "1.0.0",
-  "tool": { "min": 5 },
-  "entries": [],
+  "version": "1.1.0",
+  "tool": {
+    "min": 6
+  },
+  "entries": [
+    {
+      "id": "xiaomi",
+      "binding": {
+        "kind": "native",
+        "providerId": "xiaomi"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "mimo-v2.6-flash",
+          "name": "MiMo-V2.6-Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro",
+          "name": "MiMo-V2.6-Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro-ultraspeed",
+          "name": "MiMo-V2.6-Pro-UltraSpeed",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-token-plan-cn",
+      "binding": {
+        "kind": "native",
+        "providerId": "xiaomi-token-plan-cn"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "mimo-v2.6-flash",
+          "name": "MiMo-V2.6-Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro",
+          "name": "MiMo-V2.6-Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro-ultraspeed",
+          "name": "MiMo-V2.6-Pro-UltraSpeed",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-token-plan-sgp",
+      "binding": {
+        "kind": "native",
+        "providerId": "xiaomi-token-plan-sgp"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "mimo-v2.6-flash",
+          "name": "MiMo-V2.6-Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro",
+          "name": "MiMo-V2.6-Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro-ultraspeed",
+          "name": "MiMo-V2.6-Pro-UltraSpeed",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-token-plan-ams",
+      "binding": {
+        "kind": "native",
+        "providerId": "xiaomi-token-plan-ams"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "mimo-v2.6-flash",
+          "name": "MiMo-V2.6-Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro",
+          "name": "MiMo-V2.6-Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "mimo-v2.6-pro-ultraspeed",
+          "name": "MiMo-V2.6-Pro-UltraSpeed",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        }
+      ]
+    }
+  ],
   "usage": [
-    { "providerId": "xiaomi", "protocol": "mimo-balance.v1", "path": "/v1/platform/balance", "card": "balance", "bar": "balance", "refreshSeconds": 300 },
-    { "providerId": "xiaomi-token-plan-ams", "protocol": "mimo-plan.v1", "path": "/v1/platform/token_plan", "card": "windows", "bar": "primary", "refreshSeconds": 300 },
-    { "providerId": "xiaomi-token-plan-cn", "protocol": "mimo-plan.v1", "path": "/v1/platform/token_plan", "card": "windows", "bar": "primary", "refreshSeconds": 300 },
-    { "providerId": "xiaomi-token-plan-sgp", "protocol": "mimo-plan.v1", "path": "/v1/platform/token_plan", "card": "windows", "bar": "primary", "refreshSeconds": 300 }
+    {
+      "providerId": "xiaomi",
+      "protocol": "mimo-balance.v1",
+      "path": "/v1/platform/balance",
+      "card": "balance",
+      "bar": "balance",
+      "refreshSeconds": 300
+    },
+    {
+      "providerId": "xiaomi-token-plan-ams",
+      "protocol": "mimo-plan.v1",
+      "path": "/v1/platform/token_plan",
+      "card": "windows",
+      "bar": "primary",
+      "refreshSeconds": 300
+    },
+    {
+      "providerId": "xiaomi-token-plan-cn",
+      "protocol": "mimo-plan.v1",
+      "path": "/v1/platform/token_plan",
+      "card": "windows",
+      "bar": "primary",
+      "refreshSeconds": 300
+    },
+    {
+      "providerId": "xiaomi-token-plan-sgp",
+      "protocol": "mimo-plan.v1",
+      "path": "/v1/platform/token_plan",
+      "card": "windows",
+      "bar": "primary",
+      "refreshSeconds": 300
+    }
   ]
 }

@@ -541,3 +541,56 @@ test('a newer incompatible provider stays discoverable without displacing a work
   assert.equal(restarted.info().version, next.index.version)
   assert.deepEqual(restarted.provider('openai'), working)
 })
+
+test('signed service models require explicit per-model protocols and cannot inject transport options', () => {
+  const service = provider('commandcode')
+  service.tool.min = 6
+  service.entries[0].protocol = 'pi-ai.v1'
+  service.entries[0].binding.kind = 'plugin'
+  const models = service.entries[0].models = [
+    { ...model('First/1'), api: 'anthropic-messages', maxOutputTokens: 20 },
+    { ...model('second'), api: 'openai-completions' },
+  ]
+  checkProvider(service, service.provider)
+  assert.deepEqual(readProvider(service), service)
+  for (const patch of [{ api: undefined }, { api: 'unknown' }, { baseURL: 'https://example.org' },
+    { headers: { secret: 'test' } }, { maxOutputTokens: 201 }, { responsesFeatures: [] }]) {
+    const invalid = structuredClone(service)
+    invalid.entries[0].models[0] = { ...models[0], ...patch }
+    assert.throws(() => checkProvider(invalid, service.provider))
+    assert.throws(() => readProvider(invalid))
+  }
+  service.tool.min--
+  assert.throws(() => readProvider(service))
+})
+
+test('media permissions and billing stay scoped to the signed owner', () => {
+  const source = { ...provider('minimax', '1.0.0', []), tool: { min: 6 } }
+  const model = { id: 'example', name: 'Example', action: 'vision', billing: 'plan' }
+  const route = { providerId: 'minimax-cn', models: [model] }
+  source.media = [route]
+  checkProvider(source, source.provider)
+  assert.deepEqual(readProvider(source), source)
+  for (const media of [[route, route], [{ ...route, providerId: 'openai' }],
+    ...[{ billing: 'api' }, { action: 'transcribe' }, { url: 'https://example.org' }]
+      .map(p => [{ ...route, models: [{ ...model, ...p }] }])]) {
+    const invalid = { ...source, media }
+    assert.throws(() => checkProvider(invalid, source.provider))
+    assert.throws(() => readProvider(invalid))
+  }
+  assert.deepEqual(changes({ ...source, media: [] }, source).added, ['minimax-cn/media/vision/example'])
+})
+
+test('usage-only Tavily accepts just the usage endpoint and no extra request options', () => {
+  const rule = { providerId: 'tavily', protocol: 'tavily.v1', path: '/usage', card: 'windows',
+    bar: 'primary', refreshSeconds: 300 }
+  const source = { ...provider('tavily'), tool: { min: 6 }, entries: [], usage: [rule] }
+  checkProvider(source, source.provider)
+  assert.deepEqual(readProvider(source), source)
+  for (const patch of [{ path: '/billing' }, { path: '/usage?token=x' }, { providerId: 'open-design' },
+    { method: 'POST' }]) {
+    const invalid = { ...source, usage: [{ ...rule, ...patch }] }
+    assert.throws(() => checkProvider(invalid, source.provider))
+    assert.throws(() => readProvider(invalid))
+  }
+})

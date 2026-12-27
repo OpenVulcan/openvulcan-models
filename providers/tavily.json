@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "provider": "tavily",
+  "name": "Tavily",
+  "version": "1.0.0",
+  "tool": {
+    "min": 6
+  },
+  "entries": [],
+  "usage": [
+    {
+      "providerId": "tavily",
+      "protocol": "tavily.v1",
+      "path": "/usage",
+      "card": "windows",
+      "bar": "model",
+      "bucket": "Account plan",
+      "refreshSeconds": 300
+    }
+  ]
+}

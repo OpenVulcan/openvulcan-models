@@ -34,9 +34,17 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 | `images.models` | 图片模型 ID、名称、操作、质量、输出格式、编辑参考图上限、遮罩、标注层及可选复杂度 |
 | `images.prices` | 可选的费率表。按 ID 绑定直连 Images API 标准费率，单位为美元 / 百万 token，最多三位小数 |
 | `images.models[].price` | 可选的费率 ID。模型必须显式引用，未配置时费用未知 |
-| `usage[]` | 接口 5 新增。每个 DSH 原生服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
+| `media[]` | 接口 6 新增。按供应商入口声明模型、操作和计费类型。只允许 OpenAI 语音转写或 MiniMax 看图、生图、视频、语音、搜索 |
+| `entries[].models[].api` | 接口 6 的 `pi-ai.v1` 入口逐模型声明 Chat Completions、Responses、Anthropic Messages 或 Google Generative AI 协议。只在有依据时指定输出上限 |
+| `usage[]` | 接口 5 新增。每个受支持的原生或插件服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
 
-当前接口等级为 5，仍可读取等级 1 至 4 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 6，仍可读取等级 1 至 5 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+
+### 接口 6 的数据来源
+
+OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 使用授权目录，排除非聊天项目。其 `deepseek-v4.1-flash-1214` 沿用 Vulcan Code 验证的 128000 输出上限，目录标注值为 32000。MiniMax、StepFun、NODEAI 以已有协议适配和可核实的模型参数为准。
+
+接口 6 增加 Step Plan、CommandCode、OpenDesign Account、NODEAI 和 Tavily 用量。OpenDesign 的管理授权与推理授权隔离。供应商的认证、固定域名、多步查询和响应解析在主插件实现。Tavily 的读取路径限定为 `/usage`。新增媒体模型默认关闭，用户自行选择原生语音与搜索服务。
 
 ### 用量卡和会话底栏
 
@@ -57,7 +65,7 @@ OpenAI 1.3.0 起使用等级 4。对话模型必须提供 `maxOutputTokens`。Ch
 
 费率的 `asOf` 使用核对日期，`textInput`、`imageInput`、`imageOutput` 分别对应文本输入、图片输入和图片输出。仅按实际返回的 token 明细估算单次费用。缺少必要用量或费率时不得当作免费。2026-12-26 核对了 [官方标准价格](https://developers.openai.com/api/docs/pricing#images)、[GPT Image 2.5 价格](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) 和 [图片调用计费说明](https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing)。调价时修改费率和日期，必要时拆分费率 ID，再升级清单并签名。不要将 Batch 折扣或 Responses 工具的缓存优惠套用于此接口。
 
-对话入口使用 `openai-responses.v1`。`gpt-image-*` 只进入图片清单，变更记录按 `images/<模型 ID>` 显示。图片操作可选生成和编辑，输出支持 PNG、JPEG 和 WebP。`maxImages` 表示编辑时可传入的参考图上限，范围为 1 至 16。仅支持生成时填 0，并关闭遮罩和标注层。下架全部图片模型可保留空列表。
+OpenAI 对话入口使用 `openai-responses.v1`。`gpt-image-*` 只进入图片清单，变更记录按 `images/<模型 ID>` 显示。图片操作可选生成和编辑，输出支持 PNG、JPEG 和 WebP。`maxImages` 表示编辑时可传入的参考图上限，范围为 1 至 16。仅支持生成时填 0，并关闭遮罩和标注层。下架全部图片模型可保留空列表。
 
 新增协议或独立适配器需要发布支持它的主插件。关联原生对话入口时，由用户显式操作补充模型。清单不接受密钥、URL、任意请求参数、设置路径或代码。
 

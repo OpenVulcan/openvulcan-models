@@ -8,7 +8,8 @@ const imagesVersion = 2
 const pricingVersion = 3
 const inferenceVersion = 4
 const usageVersion = 5
-export const toolVersion = usageVersion
+const serviceVersion = 6
+export const toolVersion = serviceVersion
 export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
@@ -29,7 +30,10 @@ export interface Index {
 const responseFeatures = ['supportsStrictMode', 'supportsOpenAIGrammarTools', 'supportsAdditionalTools',
   'supportsToolSearch', 'supportsMidConvoSystemMessages', 'supportsExplicitPromptCacheMode'] as const
 
+const protocols = ['openai-completions', 'openai-responses', 'anthropic-messages', 'google-generative-ai'] as const
+export type ModelApi = (typeof protocols)[number]
 export interface ModelSpec {
+  api?: ModelApi
   id: string
   name: string
   input: ('text' | 'image')[]
@@ -42,7 +46,7 @@ export interface ModelSpec {
 export interface Entry {
   id: string
   binding: { kind: 'native' | 'plugin'; providerId: string }
-  protocol: 'openai-responses.v1'
+  protocol: 'openai-responses.v1' | 'pi-ai.v1'
   models: ModelSpec[]
 }
 export interface ImagePrice {
@@ -68,6 +72,11 @@ export interface ImageModel {
 // within its API namespace, never select an origin, credentials or executable code.
 // 只允许原生线路授权。清单可调整同一 API 下的读取路径，不可指定域名、凭据或代码。
 const usageRoutes = {
+  'commandcode.v1': ['commandcode', '/alpha/', 'commandcode'],
+  'stepfun.v1': ['stepfun', '/step_plan/v1/', 'stepfun-plan-cn', 'stepfun-plan-global'],
+  'nodeai.v1': ['nodeai', '/v1/', 'nodeai', 'nodeai-anthropic'],
+  'tavily.v1': ['tavily', '/', 'tavily'],
+  'open-design.v1': ['open-design', '/api/v1/', 'open-design-account'],
   'codex.v1': ['openai', '/backend-api/wham/', 'openai-codex'],
   'minimax.v1': ['minimax', '/v1/token_plan/', 'minimax', 'minimax-cn'],
   'go.v1': ['opencode', '/console/api/go/', 'opencode-go'],
@@ -86,7 +95,18 @@ export interface UsageSpec {
   bucket?: string
   refreshSeconds: number
 }
+export interface MediaEntry {
+  providerId: string
+  models: {
+    id: string
+    name: string
+    action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'transcribe'
+    billing: 'plan' | 'api'
+  }[]
+}
+
 export interface Provider {
+  media?: MediaEntry[]
   schemaVersion: 1
   provider: string
   name: string
@@ -221,16 +241,43 @@ export function validateImages(data: Provider) {
 // A complete plan descriptor is usable without any host catalog entry. Keep the
 // protocol options closed: signed data cannot set endpoints, headers or credentials.
 // 完整套餐声明无需宿主内置条目。协议选项仅限能力标志，不能写入地址、请求头或凭据。
+function validateMedia(data: Provider) {
+  if (data.media === undefined) return
+  ensure(data.tool.min >= serviceVersion && Array.isArray(data.media) && data.media.length && data.media.length <= 16)
+  const routes = new Set<string>()
+  for (const route of data.media) {
+    only(route, ['providerId', 'models'])
+    const openai = data.provider === 'openai' && route.providerId === 'openai'
+    ensure(openai || (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
+    ensure(!routes.has(route.providerId) && Array.isArray(route.models) && route.models.length <= 256)
+    routes.add(route.providerId)
+    const seen = new Set<string>()
+    for (const m of route.models) {
+      only(m, ['id', 'name', 'action', 'billing'])
+      const key = m.action + '/' + m.id
+      ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
+        !seen.has(key) && title(m.name, 100))
+      ensure(openai ? m.action === 'transcribe' : ['image_gen', 'video_gen', 'speech', 'vision', 'search'].includes(m.action))
+      ensure(m.billing === (m.action === 'vision' || m.action === 'search' ? 'plan' : 'api'))
+      seen.add(key)
+    }
+  }
+}
+
 export function validateInference(data: Provider) {
+  validateMedia(data)
   for (const entry of data.entries) {
+    const service = entry.protocol === 'pi-ai.v1'
+    if (service) ensure(data.tool.min >= serviceVersion && data.provider !== 'openai')
     const plan = data.provider === 'openai' && entry.id === 'chatgpt-plan'
     for (const model of entry.models) {
       const { maxOutputTokens, responsesFeatures, reasoningEfforts } = model
+      ensure(service ? model.api !== undefined && protocols.includes(model.api) : model.api === undefined)
       const current = data.tool.min >= inferenceVersion
       if (!current) {
         ensure(maxOutputTokens === undefined && responsesFeatures === undefined)
       } else {
-        ensure(maxOutputTokens !== undefined && positive(maxOutputTokens) && maxOutputTokens <= model.maxContextWindow)
+        ensure(maxOutputTokens === undefined ? service : positive(maxOutputTokens) && maxOutputTokens <= model.maxContextWindow)
         if (plan) {
           ensure(Array.isArray(responsesFeatures) && responsesFeatures.every(f => responseFeatures.includes(f))
             && new Set(responsesFeatures).size === responsesFeatures.length)
@@ -253,13 +300,17 @@ export function validateUsage(data: Provider) {
     only(rule, ['providerId', 'protocol', 'path', 'card', 'bar', 'bucket', 'refreshSeconds'])
     ensure(typeof rule.protocol === 'string' && Object.hasOwn(usageRoutes, rule.protocol))
     const [owner, prefix, ...allowed] = usageRoutes[rule.protocol]
-    const balance = ['deepseek.v1', 'openrouter.v1', 'mimo-balance.v1'].includes(rule.protocol)
+    if (['commandcode.v1', 'stepfun.v1', 'nodeai.v1', 'tavily.v1', 'open-design.v1'].includes(rule.protocol)) {
+      ensure(data.tool.min >= serviceVersion)
+    }
+    const balance = ['deepseek.v1', 'openrouter.v1', 'mimo-balance.v1', 'nodeai.v1'].includes(rule.protocol)
     ensure(data.provider === owner && allowed.some(id => id === rule.providerId) && !ids.has(rule.providerId)
       && typeof rule.path === 'string' && rule.path.length <= 128 && rule.path.startsWith(prefix)
       && /^(?:\/[a-zA-Z0-9_-]+)+$/.test(rule.path)
+      && (rule.protocol !== 'tavily.v1' || rule.path === '/usage')
       && rule.card === (balance ? 'balance' : 'windows')
       && (rule.bucket === undefined || (!balance && title(rule.bucket, 80)))
-      && (balance ? ['balance', 'off'] : ['primary', 'tightest', 'model', 'off']).includes(rule.bar)
+      && (rule.protocol === 'commandcode.v1' || balance ? ['balance', 'off'] : ['primary', 'tightest', 'model', 'off']).includes(rule.bar)
       && Number.isInteger(rule.refreshSeconds) && rule.refreshSeconds >= 60 && rule.refreshSeconds <= 86400)
     ids.add(rule.providerId)
   }
@@ -269,7 +320,7 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
   ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
     && createHash('sha256').update(document).digest('hex') === meta.sha256)
   const data: Provider = JSON.parse(document)
-  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage'])
+  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage', 'media'])
   ensure(data.schemaVersion === 1 && data.provider === id && data.name === meta.name && data.version === meta.version
     && JSON.stringify(data.tool) === JSON.stringify(meta.tool) && Array.isArray(data.entries)
     && data.entries.length <= 64)
@@ -279,15 +330,15 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
   for (const entry of data.entries) {
     only(entry, ['id', 'protocol', 'binding', 'models'])
     only(entry.binding, ['kind', 'providerId'])
-    ensure(identifier(entry.id) && !entries.has(entry.id) && entry.protocol === 'openai-responses.v1'
+    ensure(identifier(entry.id) && !entries.has(entry.id) && ['openai-responses.v1', 'pi-ai.v1'].includes(entry.protocol)
       && ['plugin', 'native'].includes(entry.binding.kind) && identifier(entry.binding.providerId)
       && !targets.has(entry.binding.providerId) && Array.isArray(entry.models) && entry.models.length <= 1024)
     entries.add(entry.id)
     targets.add(entry.binding.providerId)
     const seen = new Set<string>()
     for (const model of entry.models) {
-      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts', 'maxOutputTokens', 'responsesFeatures'])
-      ensure(typeof model.id === 'string' && /^[a-z0-9][a-z0-9._/-]{0,127}$/.test(model.id) && !seen.has(model.id)
+      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts', 'maxOutputTokens', 'responsesFeatures', 'api'])
+      ensure(typeof model.id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$/.test(model.id) && !model.id.startsWith('gpt-image-') && !seen.has(model.id)
         && title(model.name, 100) && positive(model.contextWindow) && positive(model.maxContextWindow)
         && model.contextWindow <= model.maxContextWindow && Array.isArray(model.input) && model.input.includes('text')
         && model.input.every(m => m === 'text' || m === 'image') && new Set(model.input).size === model.input.length)
@@ -308,6 +359,9 @@ export function changes(previous: Provider | undefined, next: Provider): Change 
       for (const model of entry.models) versions.set(entry.id + '/' + model.id, JSON.stringify([entry.binding, model]))
     }
     for (const rule of p?.usage ?? []) versions.set('usage/' + rule.providerId, JSON.stringify(rule))
+    for (const route of p?.media ?? []) {
+      for (const m of route.models) versions.set(route.providerId + '/media/' + m.action + '/' + m.id, JSON.stringify(m))
+    }
     const images = p?.images
     if (images) {
       for (const model of images.models) {
