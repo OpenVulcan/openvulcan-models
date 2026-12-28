@@ -19,7 +19,7 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 8 使用 `$DSH_HOME/cache/openvulcan/models/v8`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 9 使用 `$DSH_HOME/cache/openvulcan/models/v9`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -40,6 +40,12 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 
 当前接口等级为 7，仍可读取等级 1 至 6 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
 
+### 接口 9 的百炼 Token Plan
+
+按[团队版](https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview)与[个人版](https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview)分别核对中国、国际四个原生入口。模型参数参考 DSH 的 pi-ai 目录和[千问 4 规格](https://help.aliyun.com/zh/model-studio/qwen4-35b-a3b)。每个入口单独声明[图像](https://help.aliyun.com/zh/model-studio/token-plan-image-generation)、[视频](https://help.aliyun.com/zh/model-studio/token-plan-video-generation)、[语音识别](https://help.aliyun.com/zh/model-studio/token-plan-speech-recognition)和[语音合成](https://help.aliyun.com/zh/model-studio/token-plan-speech-synthesis)。仅团队版提供 Qwen Image 2.0 系列。地址和凭据由插件按区域绑定，清单只声明受支持的模型和能力。
+
+四个入口都只列出可直接指定的对话模型，个人版 16 个，团队版 24 个。自动路由 `auto` 不收录。
+
 ### 接口 7 的网页能力
 
 Tavily 使用同一账号，分别声明 [Search](https://docs.tavily.com/documentation/api-reference/endpoint/search)（操作 `search`，ID `search`）与 [Extract](https://docs.tavily.com/documentation/api-reference/endpoint/extract)（操作 `fetch`，ID `extract`），计费类型为 `api`。接口 7 的宿主负责固定目标地址与返回结构，清单不能改写 URL、请求头或鉴权。两项默认关闭，分别在 DSH 原生的网页搜索和获取菜单选择账号。
@@ -47,6 +53,8 @@ Tavily 使用同一账号，分别声明 [Search](https://docs.tavily.com/docume
 ### 接口 6 的数据来源
 
 OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 使用授权目录，排除非聊天项目。其 `deepseek-v4.1-flash-1214` 沿用 Vulcan Code 验证的 128000 输出上限，目录标注值为 32000。MiniMax、StepFun 以已有协议适配和可核实的模型参数为准。
+
+目录 `2026.12.28.5` 将 MiniMax 更新到 `1.1.1`。中国和国际订阅入口不再补充 `MiniMax-M3`，保留 M3.1 Flash。宿主按量 API 的 M3 不受影响。
 
 接口 8 增加 StepAudio。按 StepFun 入口分别核对[中国 API](https://platform.stepfun.com/docs/zh/guides/models/audio)、[国际 API](https://platform.stepfun.ai/docs/en/api-reference/audio/asr-sse)、[中国套餐](https://platform.stepfun.com/docs/zh/step-plan/integrations/audio-api)与[国际套餐](https://platform.stepfun.ai/docs/en/step-plan/overview)。语音合成、转写和音频理解只能绑定清单中同名的插件入口。DeepSeek V4.1 Flash 使用 Chat Completions 的图文输入和官方思考档位，套餐月度上限以 [Step Plan 说明](https://platform.stepfun.com/docs/zh/step-plan/overview)为准。
 
@@ -73,7 +81,7 @@ OpenAI 1.3.0 起使用等级 4。对话模型必须提供 `maxOutputTokens`。Ch
 
 OpenAI 对话入口使用 `openai-responses.v1`。`gpt-image-*` 只进入图片清单，变更记录按 `images/<模型 ID>` 显示。图片操作可选生成和编辑，输出支持 PNG、JPEG 和 WebP。`maxImages` 表示编辑时可传入的参考图上限，范围为 1 至 16。仅支持生成时填 0，并关闭遮罩和标注层。下架全部图片模型可保留空列表。
 
-新增协议或独立适配器需要发布支持它的主插件。关联原生对话入口时，由用户显式操作补充模型。清单不接受密钥、URL、任意请求参数、设置路径或代码。
+新增协议或独立适配器需要发布支持它的主插件。兼容的维护入口会自动补齐新增的对话模型，保留用户的关闭选择。手动管理模型请前往「供应商与模型」。清单不接受密钥、URL、任意请求参数、设置路径或代码。
 
 ## 维护与发布
 

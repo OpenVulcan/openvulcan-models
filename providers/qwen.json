@@ -1,0 +1,1137 @@
+{
+  "schemaVersion": 1,
+  "provider": "qwen",
+  "name": "Qwen Token Plan",
+  "version": "1.0.2",
+  "tool": {
+    "min": 9
+  },
+  "entries": [
+    {
+      "id": "qwen-token-plan",
+      "binding": {
+        "kind": "native",
+        "providerId": "qwen-token-plan"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.7-max",
+          "name": "Qwen3.7 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.7-plus",
+          "name": "Qwen3.7 Plus",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.6-plus",
+          "name": "Qwen3.6 Plus",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.6-flash",
+          "name": "Qwen3.6 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro-0813",
+          "name": "DeepSeek V4 Pro 0813",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-flash-0731",
+          "name": "DeepSeek V4 Flash 0731",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 1048576,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "high", "max"]
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "name": "Kimi K2.7 Code",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 16384,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "kimi-k2.6",
+          "name": "Kimi K2.6",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "kimi-k2.5",
+          "name": "Kimi K2.5",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 98304,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM-5.3",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.2",
+          "name": "GLM-5.2",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["high", "max"]
+        },
+        {
+          "id": "glm-5.1",
+          "name": "GLM-5.1",
+          "api": "openai-completions",
+          "contextWindow": 202752,
+          "maxContextWindow": 202752,
+          "maxOutputTokens": 128000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high", "max"]
+        },
+        {
+          "id": "glm-5",
+          "name": "GLM-5",
+          "api": "openai-completions",
+          "contextWindow": 202752,
+          "maxContextWindow": 202752,
+          "maxOutputTokens": 16384,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "name": "MiniMax M2.5",
+          "api": "openai-completions",
+          "contextWindow": 196608,
+          "maxContextWindow": 196608,
+          "maxOutputTokens": 32768,
+          "input": ["text"],
+          "reasoningEfforts": []
+        }
+      ]
+    },
+    {
+      "id": "qwen-token-plan-cn",
+      "binding": {
+        "kind": "native",
+        "providerId": "qwen-token-plan-cn"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.7-max",
+          "name": "Qwen3.7 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.7-plus",
+          "name": "Qwen3.7 Plus",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.6-plus",
+          "name": "Qwen3.6 Plus",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.6-flash",
+          "name": "Qwen3.6 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro-0813",
+          "name": "DeepSeek V4 Pro 0813",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-flash-0731",
+          "name": "DeepSeek V4 Flash 0731",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 1048576,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "high", "max"]
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "name": "Kimi K2.7 Code",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 16384,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "kimi-k2.6",
+          "name": "Kimi K2.6",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "kimi-k2.5",
+          "name": "Kimi K2.5",
+          "api": "openai-completions",
+          "contextWindow": 262144,
+          "maxContextWindow": 262144,
+          "maxOutputTokens": 98304,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM-5.3",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.2",
+          "name": "GLM-5.2",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["high", "max"]
+        },
+        {
+          "id": "glm-5.1",
+          "name": "GLM-5.1",
+          "api": "openai-completions",
+          "contextWindow": 202752,
+          "maxContextWindow": 202752,
+          "maxOutputTokens": 128000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high", "max"]
+        },
+        {
+          "id": "glm-5",
+          "name": "GLM-5",
+          "api": "openai-completions",
+          "contextWindow": 202752,
+          "maxContextWindow": 202752,
+          "maxOutputTokens": 16384,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "name": "MiniMax M2.5",
+          "api": "openai-completions",
+          "contextWindow": 196608,
+          "maxContextWindow": 196608,
+          "maxOutputTokens": 32768,
+          "input": ["text"],
+          "reasoningEfforts": []
+        }
+      ]
+    },
+    {
+      "id": "qwen-token-plan-individual",
+      "binding": {
+        "kind": "native",
+        "providerId": "qwen-token-plan-individual"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.7-max",
+          "name": "Qwen3.7 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.7-plus",
+          "name": "Qwen3.7 Plus",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.6-flash",
+          "name": "Qwen3.6 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro-0813",
+          "name": "DeepSeek V4 Pro 0813",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-flash-0731",
+          "name": "DeepSeek V4 Flash 0731",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM-5.3",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.2",
+          "name": "GLM-5.2",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["high", "max"]
+        }
+      ]
+    },
+    {
+      "id": "qwen-token-plan-individual-cn",
+      "binding": {
+        "kind": "native",
+        "providerId": "qwen-token-plan-individual-cn"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "medium", "xhigh"]
+        },
+        {
+          "id": "qwen3.7-max",
+          "name": "Qwen3.7 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.7-plus",
+          "name": "Qwen3.7 Plus",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "qwen3.6-flash",
+          "name": "Qwen3.6 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "high"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-pro-0813",
+          "name": "DeepSeek V4 Pro 0813",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "deepseek-v4-flash-0731",
+          "name": "DeepSeek V4 Flash 0731",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 384000,
+          "input": ["text"],
+          "reasoningEfforts": ["none", "low", "high", "max"]
+        },
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "maxOutputTokens": 131072,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM-5.3",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "glm-5.2",
+          "name": "GLM-5.2",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": ["text"],
+          "reasoningEfforts": ["high", "max"]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "providerId": "qwen-token-plan",
+      "models": [
+        {
+          "id": "qwen-image-3.0-pro",
+          "name": "Qwen Image 3.0 Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-image-2.0",
+          "name": "Qwen Image 2.0",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-image-2.0-pro",
+          "name": "Qwen Image 2.0 Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image",
+          "name": "Wan 2.7 Image",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image-pro",
+          "name": "Wan 2.7 Image Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan3.0-video",
+          "name": "Wan 3.0 Video",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-t2v",
+          "name": "HappyHorse 1.1 T2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-i2v",
+          "name": "HappyHorse 1.1 I2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-r2v",
+          "name": "HappyHorse 1.1 R2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-asr-flash",
+          "name": "Qwen Audio 3.0 ASR Flash",
+          "action": "transcribe",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-tts-plus",
+          "name": "Qwen Audio 3.0 TTS Plus",
+          "action": "speech",
+          "billing": "plan"
+        }
+      ]
+    },
+    {
+      "providerId": "qwen-token-plan-cn",
+      "models": [
+        {
+          "id": "qwen-image-3.0-pro",
+          "name": "Qwen Image 3.0 Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-image-2.0",
+          "name": "Qwen Image 2.0",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-image-2.0-pro",
+          "name": "Qwen Image 2.0 Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image",
+          "name": "Wan 2.7 Image",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image-pro",
+          "name": "Wan 2.7 Image Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan3.0-video",
+          "name": "Wan 3.0 Video",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-t2v",
+          "name": "HappyHorse 1.1 T2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-i2v",
+          "name": "HappyHorse 1.1 I2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-r2v",
+          "name": "HappyHorse 1.1 R2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-asr-flash",
+          "name": "Qwen Audio 3.0 ASR Flash",
+          "action": "transcribe",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-tts-plus",
+          "name": "Qwen Audio 3.0 TTS Plus",
+          "action": "speech",
+          "billing": "plan"
+        }
+      ]
+    },
+    {
+      "providerId": "qwen-token-plan-individual",
+      "models": [
+        {
+          "id": "qwen-image-3.0-pro",
+          "name": "Qwen Image 3.0 Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image",
+          "name": "Wan 2.7 Image",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image-pro",
+          "name": "Wan 2.7 Image Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan3.0-video",
+          "name": "Wan 3.0 Video",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-t2v",
+          "name": "HappyHorse 1.1 T2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-i2v",
+          "name": "HappyHorse 1.1 I2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-r2v",
+          "name": "HappyHorse 1.1 R2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-asr-flash",
+          "name": "Qwen Audio 3.0 ASR Flash",
+          "action": "transcribe",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-tts-plus",
+          "name": "Qwen Audio 3.0 TTS Plus",
+          "action": "speech",
+          "billing": "plan"
+        }
+      ]
+    },
+    {
+      "providerId": "qwen-token-plan-individual-cn",
+      "models": [
+        {
+          "id": "qwen-image-3.0-pro",
+          "name": "Qwen Image 3.0 Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image",
+          "name": "Wan 2.7 Image",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan2.7-image-pro",
+          "name": "Wan 2.7 Image Pro",
+          "action": "image_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "wan3.0-video",
+          "name": "Wan 3.0 Video",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-t2v",
+          "name": "HappyHorse 1.1 T2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-i2v",
+          "name": "HappyHorse 1.1 I2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "happyhorse-1.1-r2v",
+          "name": "HappyHorse 1.1 R2V",
+          "action": "video_gen",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-asr-flash",
+          "name": "Qwen Audio 3.0 ASR Flash",
+          "action": "transcribe",
+          "billing": "plan"
+        },
+        {
+          "id": "qwen-audio-3.0-tts-plus",
+          "name": "Qwen Audio 3.0 TTS Plus",
+          "action": "speech",
+          "billing": "plan"
+        }
+      ]
+    }
+  ]
+}

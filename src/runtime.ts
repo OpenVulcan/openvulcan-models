@@ -11,7 +11,8 @@ const usageVersion = 5
 const serviceVersion = 6
 const webVersion = 7
 const stepAudioVersion = 8
-export const toolVersion = stepAudioVersion
+const tokenPlanVersion = 9
+export const toolVersion = tokenPlanVersion
 export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
@@ -262,6 +263,27 @@ function stepAudio(id: string, m: MediaEntry['models'][number]) {
   }
 }
 
+export function tokenPlanRegion(provider: string) {
+  if (!/^qwen-token-plan(?:-individual)?(?:-cn)?$/.test(provider)) return
+  return provider.endsWith('-cn') ? 'cn' : 'global'
+}
+
+// Keep the model allowlist paired with the built-in transports. Signed metadata cannot add URLs.
+// 套餐能力与内置请求协议一一对应，签名清单不能指定请求地址。
+function tokenPlanMedia(provider: string, model: MediaEntry['models'][number]) {
+  if (model.billing !== 'plan') return false
+  switch (model.action) {
+    case 'image_gen':
+      return ['qwen-image-3.0-pro', 'wan2.7-image', 'wan2.7-image-pro'].includes(model.id) ||
+        !provider.includes('-individual') && ['qwen-image-2.0', 'qwen-image-2.0-pro'].includes(model.id)
+    case 'video_gen':
+      return ['happywan', 'wan3.0-video', 'happyhorse-1.1-t2v', 'happyhorse-1.1-i2v', 'happyhorse-1.1-r2v'].includes(model.id)
+    case 'speech': return model.id === 'qwen-audio-3.0-tts-plus'
+    case 'transcribe': return model.id === 'qwen-audio-3.0-asr-flash'
+    default: return false
+  }
+}
+
 function validateMedia(data: Provider) {
   if (data.media === undefined) return
   ensure(data.tool.min >= serviceVersion && Array.isArray(data.media) && data.media.length && data.media.length <= 16)
@@ -273,7 +295,10 @@ function validateMedia(data: Provider) {
     const step = data.provider === 'stepfun' && data.tool.min >= stepAudioVersion &&
       /^stepfun-(plan-)?(cn|global)$/.test(route.providerId) &&
       data.entries.some(e => e.binding.kind === 'plugin' && e.binding.providerId === route.providerId)
-    ensure(openai || step || tavily || (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
+    const tokenPlan = data.provider === 'qwen' && data.tool.min >= tokenPlanVersion &&
+      tokenPlanRegion(route.providerId) && data.entries.some(e => e.protocol === 'pi-ai.v1' &&
+        e.binding.kind === 'native' && e.binding.providerId === route.providerId)
+    ensure(openai || step || tavily || tokenPlan || (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
     ensure(!routes.has(route.providerId) && Array.isArray(route.models) && route.models.length <= 256)
     routes.add(route.providerId)
     const seen = new Set<string>()
@@ -282,8 +307,8 @@ function validateMedia(data: Provider) {
       const key = m.action + '/' + m.id
       ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
         !seen.has(key) && title(m.name, 100))
-      if (step) {
-        ensure(stepAudio(route.providerId, m))
+      if (step || tokenPlan) {
+        ensure(step ? stepAudio(route.providerId, m) : tokenPlanMedia(route.providerId, m))
         seen.add(key)
         continue
       }

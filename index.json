@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.27.5",
+  "version": "2026.12.28.5",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -20,11 +20,11 @@
     },
     "minimax": {
       "name": "MiniMax",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tool": {
         "min": 6
       },
-      "sha256": "8653d0927e7ab3706bde4ec098d19c373504efc36a7ac615ead0881f24a64cf8"
+      "sha256": "d146b91610c9d3765b85eba7da62a7d881a22c0092ab0ec17ab8bfef1a7932fa"
     },
     "moonshotai": {
       "name": "Moonshot AI",
@@ -66,13 +66,21 @@
       },
       "sha256": "6a24c85e7af905b24040f392216e942b5b70d09e71141408a9555eb310370432"
     },
+    "qwen": {
+      "name": "Qwen Token Plan",
+      "version": "1.0.2",
+      "tool": {
+        "min": 9
+      },
+      "sha256": "97e1da3b2856bb5b8047c27c7edea5fd21955c6994ff6115874fa0ca45cfa17e"
+    },
     "stepfun": {
       "name": "StepFun",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tool": {
         "min": 8
       },
-      "sha256": "ab778b3c43a9a06bd6d0e0e51df82c8c168f4074e94240043e449780abb505b9"
+      "sha256": "ccf21282417a533611e1362108bc11a84de3a14d932b45d2fba6e094744b05f6"
     },
     "tavily": {
       "name": "Tavily",
@@ -91,5 +99,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "gPiE/vV7DmDqj+dlUGQkMu8Ys+N2zbt6d0amWWUkKI+UOcvpzxXE9F/caY3kZghAftJokBFqICtXxbvek4HwDw=="
+  "signature": "Dyj5skGI6bPL780H8PZUT7lxIVJU9YSvf4hnKS8EkZWlMClIJCpZleA5sC7HED+NDHgjySxNWTFbzS0ky4BTAw=="
 }

@@ -633,6 +633,31 @@ test('Tavily signed web routes require level seven and exact provider, action an
   }
 })
 
+test('Token Plan media requires its native service, confirmed plan tier, action and tool level', () => {
+  const doc = provider('qwen')
+  doc.tool.min = 9
+  const service = 'qwen-token-plan-cn'
+  const entry = { id: service, protocol: 'pi-ai.v1', binding: { kind: 'native', providerId: service }, models: [] }
+  doc.entries = [entry]
+  const image = { action: 'image_gen', billing: 'plan', id: 'qwen-image-2.0', name: 'Image' }
+  const route = { providerId: service, models: [image] }
+  doc.media = [route]
+  checkProvider(doc, doc.provider)
+  assert.deepEqual(readProvider(doc), doc)
+  const personal = 'qwen-token-plan-individual'
+  for (const change of [
+    { tool: { min: 8 } }, { media: [{ ...route, providerId: 'qwen-token-plan' }] },
+    { entries: [{ ...entry, binding: { kind: 'plugin', providerId: service } }] },
+    { entries: [{ ...entry, binding: { kind: 'native', providerId: personal } }], media: [{ ...route, providerId: personal }] },
+    ...[{ billing: 'api' }, { action: 'video_gen' }, { id: 'unverified' }, { path: 'override' }]
+      .map(patch => ({ media: [{ ...route, models: [{ ...image, ...patch }] }] })),
+  ]) {
+    const invalid = { ...doc, ...change }
+    assert.throws(() => checkProvider(invalid, doc.provider))
+    assert.throws(() => readProvider(invalid))
+  }
+})
+
 test('Step audio enforces the signed service, region, minimum tool and billing', () => {
   const service = provider('stepfun')
   service.tool.min = 8

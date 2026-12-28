@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "provider": "stepfun",
   "name": "StepFun",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "tool": {
     "min": 8
   },
@@ -73,23 +73,6 @@
             "high",
             "xhigh",
             "max"
-          ]
-        },
-        {
-          "id": "step-5-preview",
-          "name": "Step 5 Preview",
-          "api": "openai-completions",
-          "contextWindow": 1000000,
-          "maxContextWindow": 1000000,
-          "maxOutputTokens": 64000,
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoningEfforts": [
-            "low",
-            "medium",
-            "high"
           ]
         },
         {
@@ -181,23 +164,6 @@
           ]
         },
         {
-          "id": "step-5-preview",
-          "name": "Step 5 Preview",
-          "api": "openai-completions",
-          "contextWindow": 1000000,
-          "maxContextWindow": 1000000,
-          "maxOutputTokens": 64000,
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoningEfforts": [
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        {
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
           "api": "openai-completions",
@@ -286,23 +252,6 @@
           ]
         },
         {
-          "id": "step-5-preview",
-          "name": "Step 5 Preview",
-          "api": "openai-completions",
-          "contextWindow": 1000000,
-          "maxContextWindow": 1000000,
-          "maxOutputTokens": 64000,
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoningEfforts": [
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        {
           "id": "deepseek-v4.1-flash",
           "name": "DeepSeek V4.1 Flash",
           "api": "openai-completions",
@@ -388,23 +337,6 @@
             "high",
             "xhigh",
             "max"
-          ]
-        },
-        {
-          "id": "step-5-preview",
-          "name": "Step 5 Preview",
-          "api": "openai-completions",
-          "contextWindow": 1000000,
-          "maxContextWindow": 1000000,
-          "maxOutputTokens": 64000,
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoningEfforts": [
-            "low",
-            "medium",
-            "high"
           ]
         },
         {
