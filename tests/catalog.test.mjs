@@ -99,13 +99,13 @@ test('usage-only bindings can change the card and refresh schedule without a hos
     assert.throws(() => checkProvider({ ...source, ...extra }, source.provider))
   }
 })
-const latest = 'https://registry.npmjs.org/@openvulcan%2fmodels/latest'
+const latest = 'https://registry.npmjs.org/openvulcan-models/latest'
 const endpoint = (id, version) => 'https://registry.npmjs.org/@openvulcan%2fmodels-' + id + '/' + version
 
 function registry({ index, documents }) {
   const calls = []
   const packages = new Map([[latest, {
-    name: '@openvulcan/models', version: npmVersion(index.version), openvulcanCatalog: JSON.stringify(index),
+    name: 'openvulcan-models', version: npmVersion(index.version), openvulcanCatalog: JSON.stringify(index),
   }]])
   for (const [id, document] of Object.entries(documents)) {
     const { version } = index.providers[id]
@@ -380,7 +380,10 @@ test('published npm metadata and JSON snapshots both install independently and r
   const npm = registry(next)
   npm.packages.clear()
   const url = endpoint(extra.provider, extra.version)
-  npm.packages.set(latest, read('models/package.json'))
+  const primary = read('models/package.json')
+  assert.equal(primary.name, 'openvulcan-models')
+  assert.deepEqual(read('compat/package.json'), { ...primary, name: '@openvulcan/models' })
+  npm.packages.set(latest, primary)
   npm.packages.set(url, read('models-example-api/package.json'))
   const catalog = new Catalog(root, publicKey, initial.index, initial.documents, undefined, npm.request)
   await Promise.all([catalog.sync(), catalog.sync(extra.provider)])

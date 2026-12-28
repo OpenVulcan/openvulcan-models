@@ -7,7 +7,7 @@ import { Catalog } from './runtime.mjs'
 const [command = 'list', id, ...extra] = process.argv.slice(2)
 if (!['list', 'check', 'update', 'download', 'import'].includes(command) || extra.length
     || (id && ['list', 'check'].includes(command)) || (!id && ['download', 'import'].includes(command))) {
-  throw new Error('Usage: npx @openvulcan/models@latest list | check | update [provider] | download <provider> | import <file>')
+  throw new Error('Usage: npx openvulcan-models@latest list | check | update [provider] | download <provider> | import <file>')
 }
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 const index = JSON.parse(read('index.json'))

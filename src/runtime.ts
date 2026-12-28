@@ -15,7 +15,11 @@ const tokenPlanVersion = 9
 const tokenRhythmVersion = 10
 export const toolVersion = tokenRhythmVersion
 export const rateScale = 1000
-export const packageName = '@openvulcan/models'
+export const packageName = 'openvulcan-models'
+export const compatibilityName = '@openvulcan/models'
+// Provider packages keep their own versions and scoped identities.
+// 供应商数据包独立版本化，新旧客户端共用同一份签名数据。
+export const providerPackage = (id: string) => compatibilityName + '-' + id
 export const providerLimit = 512 * 1024
 export const indexLimit = 64 * 1024
 const metadataLimit = 2 * 1024 * 1024
@@ -629,7 +633,7 @@ export class Catalog {
     ensure(identifier(id) && Object.hasOwn(index.providers, id))
     const meta = index.providers[id]!
     ensure(compatible(meta.tool))
-    const pack = await metadata(packageName + '-' + id, meta.version, this.request)
+    const pack = await metadata(providerPackage(id), meta.version, this.request)
     const document = pack.openvulcanProvider
     validateProvider(id, meta, document)
     return { index, document }
@@ -675,7 +679,7 @@ export class Catalog {
         if (!compatible(meta.tool) || installed?.version === meta.version) continue
         try {
           phase = 'offline'
-          const pack = await metadata(packageName + '-' + key, meta.version, this.request)
+          const pack = await metadata(providerPackage(key), meta.version, this.request)
           phase = 'invalid'
           const document = pack.openvulcanProvider
           const provider = validateProvider(key, meta, document)

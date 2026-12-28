@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.28.6",
+  "version": "2026.12.28.7",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -107,5 +107,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "kZFcWbj/wgHnLICHyG6yQ/e+UDABWjefbzFLj8fLg5Nx3g/uljmkaBhfA96ik0WrB7V05zUPIbWW7NTO27wvAg=="
+  "signature": "rEBXfKmZsAopEzpJH2MeWdcN1T+HQF3LIByY7ndGRCwG5gW5s0CVDL50lgfnxe0BcH/IT6HoKjl7Snibp7YUDw=="
 }

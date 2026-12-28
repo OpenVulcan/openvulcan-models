@@ -6,15 +6,17 @@ OpenVulcan 的供应商清单插件与模型目录。每家供应商维护一个
 
 打开 OpenVulcan 的「模型目录」可下载已安装清单的更新、安装新增的供应商或导入签名 JSON。主插件仅下载 npm 版本元数据中的清单，不运行下载包里的代码。OpenAI 清单分别提供 ChatGPT 套餐对话模型和官方 API 图片模型。账号可用性、实时窗口和宿主协议支持仍由主插件核对。
 
+主包为 `openvulcan-models`，兼容包 `@openvulcan/models` 保持同版。两者共用签名目录、缓存和 `@openvulcan/models-<id>` 供应商包。
+
 也可使用 Node.js 24 及以上版本，在与 DSH 相同的用户环境执行以下命令。运行 npx 会执行所指的 npm 工具包，请确认包名与来源。
 
 ```sh
-npx @openvulcan/models@latest list
-npx @openvulcan/models@latest check
-npx @openvulcan/models@latest update
-npx @openvulcan/models@latest update openai
-npx @openvulcan/models@latest download openai
-npx @openvulcan/models@latest import ./openai-1.2.0.json
+npx openvulcan-models@latest list
+npx openvulcan-models@latest check
+npx openvulcan-models@latest update
+npx openvulcan-models@latest update openai
+npx openvulcan-models@latest download openai
+npx openvulcan-models@latest import ./openai-1.2.0.json
 ```
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
@@ -97,9 +99,10 @@ OpenAI 对话入口使用 `openai-responses.v1`。`gpt-image-*` 只进入图片�
 ```sh
 npm publish ./openvulcan-models-openai-1.2.0.tgz --access public
 npm publish ./openvulcan-models-2026.1226.4.tgz --access public
+npm publish ./compat/openvulcan-models-2026.1226.4.tgz --access public
 ```
 
-npm 接收包后可能仍在处理。确认 `latest` 指向正式目录版本后，在空的临时 `DSH_HOME` 中运行 `npx @openvulcan/models@latest update openai`，检查目录版本、供应商版本和签名校验结果。目录或指定供应商版本返回 404 时，`issue` 分别为 `catalogMissing` 或 `providerMissing`。401 和 403 对应 `registryDenied`，网络或服务不可用对应 `offline`。更新失败会保留已通过校验的本地清单。
+npm 接收包后可能仍在处理。确认 `latest` 指向正式目录版本后，在空的临时 `DSH_HOME` 中运行 `npx openvulcan-models@latest update openai`，检查目录版本、供应商版本和签名校验结果。目录或指定供应商版本返回 404 时，`issue` 分别为 `catalogMissing` 或 `providerMissing`。401 和 403 对应 `registryDenied`，网络或服务不可用对应 `offline`。更新失败会保留已通过校验的本地清单。
 
 可加 `--dry-run` 做本地预检。签名文件 `openai-1.2.0.json` 可单独交付给离线用户。
 
