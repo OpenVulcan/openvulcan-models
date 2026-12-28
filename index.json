@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.28.5",
+  "version": "2026.12.28.6",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -90,6 +90,14 @@
       },
       "sha256": "f3cabfe5cd4c6c1d4244ca346322360073ef4d43bc79638f1d24dbaffc380cd6"
     },
+    "tokenrhythm": {
+      "name": "Token Rhythm · 基元律动",
+      "version": "1.0.0",
+      "tool": {
+        "min": 10
+      },
+      "sha256": "a52a4c686be665ec2167fe7c28d570d944dae722c1b2b20f089ced04809424f3"
+    },
     "xiaomi": {
       "name": "Xiaomi MiMo",
       "version": "1.1.0",
@@ -99,5 +107,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "Dyj5skGI6bPL780H8PZUT7lxIVJU9YSvf4hnKS8EkZWlMClIJCpZleA5sC7HED+NDHgjySxNWTFbzS0ky4BTAw=="
+  "signature": "kZFcWbj/wgHnLICHyG6yQ/e+UDABWjefbzFLj8fLg5Nx3g/uljmkaBhfA96ik0WrB7V05zUPIbWW7NTO27wvAg=="
 }

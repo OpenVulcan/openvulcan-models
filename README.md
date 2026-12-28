@@ -19,7 +19,7 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 9 使用 `$DSH_HOME/cache/openvulcan/models/v9`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 10 使用 `$DSH_HOME/cache/openvulcan/models/v10`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -38,7 +38,11 @@ npx @openvulcan/models@latest import ./openai-1.2.0.json
 | `entries[].models[].api` | 接口 6 的 `pi-ai.v1` 入口逐模型声明 Chat Completions、Responses、Anthropic Messages 或 Google Generative AI 协议。只在有依据时指定输出上限 |
 | `usage[]` | 接口 5 新增。每个受支持的原生或插件服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
 
-当前接口等级为 7，仍可读取等级 1 至 6 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 10，仍可读取等级 1 至 9 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+
+### 接口 10 的基元律动
+
+基元律动（Token Rhythm）使用独立 API Key。按[公开目录](https://tokenrhythm.studio/api/models)中的 `type` 和 OpenAI 协议能力筛选可用的流式工具对话模型，保留测试标记、上下文、已公布的输出上限、图片输入和推理档位。更新时按[接口文档](https://tokenrhythm.studio/docs/api-integration)分别核对文生图、文生视频请求与异步查询。决策和向量模型使用独立协议，不进入对话清单。
 
 ### 接口 9 的百炼 Token Plan
 

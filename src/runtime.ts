@@ -12,7 +12,8 @@ const serviceVersion = 6
 const webVersion = 7
 const stepAudioVersion = 8
 const tokenPlanVersion = 9
-export const toolVersion = tokenPlanVersion
+const tokenRhythmVersion = 10
+export const toolVersion = tokenRhythmVersion
 export const rateScale = 1000
 export const packageName = '@openvulcan/models'
 export const providerLimit = 512 * 1024
@@ -298,7 +299,11 @@ function validateMedia(data: Provider) {
     const tokenPlan = data.provider === 'qwen' && data.tool.min >= tokenPlanVersion &&
       tokenPlanRegion(route.providerId) && data.entries.some(e => e.protocol === 'pi-ai.v1' &&
         e.binding.kind === 'native' && e.binding.providerId === route.providerId)
-    ensure(openai || step || tavily || tokenPlan || (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
+    const tokenRhythm = data.provider === 'tokenrhythm' && data.tool.min >= tokenRhythmVersion &&
+      route.providerId === data.provider && data.entries.some(e => e.protocol === 'pi-ai.v1' &&
+        e.binding.kind === 'plugin' && e.binding.providerId === route.providerId)
+    ensure(openai || step || tavily || tokenPlan || tokenRhythm ||
+      (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
     ensure(!routes.has(route.providerId) && Array.isArray(route.models) && route.models.length <= 256)
     routes.add(route.providerId)
     const seen = new Set<string>()
@@ -309,6 +314,13 @@ function validateMedia(data: Provider) {
         !seen.has(key) && title(m.name, 100))
       if (step || tokenPlan) {
         ensure(step ? stepAudio(route.providerId, m) : tokenPlanMedia(route.providerId, m))
+        seen.add(key)
+        continue
+      }
+      if (tokenRhythm) {
+        ensure(m.billing === 'api' && (
+          (m.action === 'image_gen' && ['qwen-image-2.0', 'wan2.7-image'].includes(m.id)) ||
+          (m.action === 'video_gen' && ['wan3.0-video', 'happywan', 'happywan-prime'].includes(m.id))))
         seen.add(key)
         continue
       }
@@ -327,6 +339,11 @@ function validateMedia(data: Provider) {
 
 export function validateInference(data: Provider) {
   validateMedia(data)
+  if (data.provider === 'tokenrhythm') {
+    ensure(data.tool.min >= tokenRhythmVersion && data.entries.length === 1 &&
+      data.entries.every(e => e.binding.kind === 'plugin' && e.binding.providerId === data.provider &&
+        e.protocol === 'pi-ai.v1' && e.models.every(m => m.api === 'openai-completions')))
+  }
   for (const entry of data.entries) {
     const service = entry.protocol === 'pi-ai.v1'
     if (service) ensure(data.tool.min >= serviceVersion && data.provider !== 'openai')

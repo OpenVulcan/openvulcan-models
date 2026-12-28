@@ -633,6 +633,27 @@ test('Tavily signed web routes require level seven and exact provider, action an
   }
 })
 
+test('Token Rhythm uses its own chat gateway and fixed API media adapters only', () => {
+  const id = 'tokenrhythm'
+  const chat = { ...model('chat'), api: 'openai-completions' }
+  const entry = { id, protocol: 'pi-ai.v1', binding: { kind: 'plugin', providerId: id }, models: [chat] }
+  const video = { id: 'happywan', name: 'Video', action: 'video_gen', billing: 'api' }
+  const route = { providerId: id, models: [video] }
+  const doc = { ...provider(id), tool: { min: 10 }, entries: [entry], media: [route] }
+  checkProvider(doc, id)
+  assert.deepEqual(readProvider(doc), doc)
+  for (const change of [
+    { tool: { min: 9 } }, { media: [{ ...route, providerId: 'qwen' }] },
+    { entries: [{ ...entry, binding: { kind: 'native', providerId: id } }] },
+    { entries: [{ ...entry, models: [{ ...chat, api: 'anthropic-messages' }] }] },
+    ...[{ billing: 'plan' }, { action: 'image_gen' }, { id: 'other' }, { path: 'override' }]
+      .map(patch => ({ media: [{ ...route, models: [{ ...video, ...patch }] }] })),
+  ]) {
+    assert.throws(() => checkProvider({ ...doc, ...change }, id))
+    assert.throws(() => readProvider({ ...doc, ...change }))
+  }
+})
+
 test('Token Plan media requires its native service, confirmed plan tier, action and tool level', () => {
   const doc = provider('qwen')
   doc.tool.min = 9
