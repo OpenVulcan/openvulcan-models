@@ -636,6 +636,32 @@ test('Tavily signed web routes require level seven and exact provider, action an
   }
 })
 
+test('Model Studio keeps dedicated models separate from chat and fixes operations and protocols', () => {
+  const id = 'modelstudio'
+  const chat = { ...model('chat'), api: 'openai-completions' }
+  const entry = { id, protocol: 'pi-ai.v1', binding: { kind: 'plugin', providerId: id }, models: [chat] }
+  const shape = { id: 'Tripo/Tripo-P1.0', name: 'Shape', action: 'model_3d', billing: 'api' }
+  const vector = { kind: 'embedding', id: 'text-embedding-v4', name: 'Vector' }
+  const route = { providerId: id, models: [shape] }
+  const doc = { ...provider(id), tool: { min: 11 }, entries: [entry], media: [route], utilities: [vector] }
+  checkProvider(doc, id)
+  assert.deepEqual(readProvider(doc), doc)
+  for (const change of [
+    { tool: { min: 10 } }, { media: [{ ...route, providerId: 'qwen' }] },
+    { utilities: [vector, vector] }, { entries: [{ ...entry, binding: { kind: 'native', providerId: id } }] },
+    { entries: [{ ...entry, models: [{ ...chat, id: vector.id }] }] },
+    ...[{ billing: 'plan' }, { action: 'music_gen' }, { action: [shape.action] }, { id: 'Tripo/other' }, { path: '/override' }]
+      .map(patch => ({ media: [{ ...route, models: [{ ...shape, ...patch }] }] })),
+    ...[{ kind: 'rerank' }, { kind: [vector.kind] }, { id: 'unknown' }, { url: 'https://example.com' }]
+      .map(patch => ({ utilities: [{ ...vector, ...patch }] })),
+  ]) {
+    assert.throws(() => checkProvider({ ...doc, ...change }, id))
+    assert.throws(() => readProvider({ ...doc, ...change }))
+  }
+  const foreign = { ...provider('other'), utilities: [vector] }
+  assert.throws(() => readProvider(foreign))
+})
+
 test('Token Rhythm uses its own chat gateway and fixed API media adapters only', () => {
   const id = 'tokenrhythm'
   const chat = { ...model('chat'), api: 'openai-completions' }

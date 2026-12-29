@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.28.7",
+  "version": "2026.12.29.2",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -25,6 +25,14 @@
         "min": 6
       },
       "sha256": "d146b91610c9d3765b85eba7da62a7d881a22c0092ab0ec17ab8bfef1a7932fa"
+    },
+    "modelstudio": {
+      "name": "Alibaba Cloud Model Studio",
+      "version": "1.0.1",
+      "tool": {
+        "min": 11
+      },
+      "sha256": "298a68063725c44f0c9528d8759c3e2927b5d836bb633fac50f37055d0760162"
     },
     "moonshotai": {
       "name": "Moonshot AI",
@@ -107,5 +115,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "rEBXfKmZsAopEzpJH2MeWdcN1T+HQF3LIByY7ndGRCwG5gW5s0CVDL50lgfnxe0BcH/IT6HoKjl7Snibp7YUDw=="
+  "signature": "GgIeTPfB0XuDU/FzSP035RqsN8d0gNW5ATk4WSbDIMdUnz/1e8O6iREtfLyt1zFhjabhwXp9vsfNDW5pTvC4CQ=="
 }

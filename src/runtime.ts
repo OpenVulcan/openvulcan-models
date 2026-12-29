@@ -13,7 +13,8 @@ const webVersion = 7
 const stepAudioVersion = 8
 const tokenPlanVersion = 9
 const tokenRhythmVersion = 10
-export const toolVersion = tokenRhythmVersion
+const studioVersion = 11
+export const toolVersion = studioVersion
 export const rateScale = 1000
 export const packageName = 'openvulcan-models'
 export const compatibilityName = '@openvulcan/models'
@@ -107,13 +108,33 @@ export interface MediaEntry {
   models: {
     id: string
     name: string
-    action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'fetch' | 'transcribe' | 'audio_read'
+    action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'fetch' | 'transcribe' | 'audio_read' | 'audio_gen' | 'music_gen' | 'model_3d'
     billing: 'plan' | 'api'
   }[]
 }
 
+const studioUtilities = {
+  embedding: ['qwen3.7-text-embedding', 'qwen3.7-text-embedding-flash', 'text-embedding-v4'],
+  rerank: ['qwen3.7-text-rerank', 'qwen3-rerank'],
+  decision: ['decision-model'],
+}
+export type UtilityKind = keyof typeof studioUtilities
+export interface UtilitySpec { id: string; name: string; kind: UtilityKind }
+
+const studioMedia: Partial<Record<MediaEntry['models'][number]['action'], string[]>> = {
+  image_gen: ['qwen-image-3.0-pro', 'wan2.7-image', 'wan2.7-image-pro'],
+  video_gen: ['happywan', 'happywan-prime', 'happyhorse-1.1-t2v', 'happyhorse-1.1-i2v', 'happyhorse-1.1-r2v', 'wan3.0-video', 'wan3.0-video-prime'],
+  speech: ['qwen-audio-3.1-tts-plus', 'qwen-audio-3.1-tts-flash'],
+  transcribe: ['qwen-audio-3.1-asr-flash'],
+  audio_read: ['qwen-audio-3.1-understanding'],
+  audio_gen: ['qwen-audio-3.1-tts-next'],
+  music_gen: ['happyshrimp-2.0'],
+  model_3d: ['Tripo/Tripo-P1.0', 'Tripo/Tripo-H3.1'],
+}
+
 export interface Provider {
   media?: MediaEntry[]
+  utilities?: UtilitySpec[]
   schemaVersion: 1
   provider: string
   name: string
@@ -306,7 +327,8 @@ function validateMedia(data: Provider) {
     const tokenRhythm = data.provider === 'tokenrhythm' && data.tool.min >= tokenRhythmVersion &&
       route.providerId === data.provider && data.entries.some(e => e.protocol === 'pi-ai.v1' &&
         e.binding.kind === 'plugin' && e.binding.providerId === route.providerId)
-    ensure(openai || step || tavily || tokenPlan || tokenRhythm ||
+    const studio = data.provider === 'modelstudio' && route.providerId === data.provider
+    ensure(openai || step || tavily || tokenPlan || tokenRhythm || studio ||
       (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
     ensure(!routes.has(route.providerId) && Array.isArray(route.models) && route.models.length <= 256)
     routes.add(route.providerId)
@@ -314,6 +336,13 @@ function validateMedia(data: Provider) {
     for (const m of route.models) {
       only(m, ['id', 'name', 'action', 'billing'])
       const key = m.action + '/' + m.id
+      if (studio) {
+        ensure(m.billing === 'api' && typeof m.action === 'string' && Object.hasOwn(studioMedia, m.action)
+          && studioMedia[m.action]?.includes(m.id)
+          && !seen.has(key) && title(m.name, 100))
+        seen.add(key)
+        continue
+      }
       ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
         !seen.has(key) && title(m.name, 100))
       if (step || tokenPlan) {
@@ -343,8 +372,23 @@ function validateMedia(data: Provider) {
 
 export function validateInference(data: Provider) {
   validateMedia(data)
-  if (data.provider === 'tokenrhythm') {
-    ensure(data.tool.min >= tokenRhythmVersion && data.entries.length === 1 &&
+  if (data.utilities !== undefined) {
+    ensure(data.provider === 'modelstudio' && Array.isArray(data.utilities) && data.utilities.length <= 64)
+    const seen = new Set<string>()
+    for (const model of data.utilities) {
+      only(model, ['id', 'name', 'kind'])
+      ensure(typeof model.kind === 'string' && Object.hasOwn(studioUtilities, model.kind)
+        && studioUtilities[model.kind].includes(model.id)
+        && title(model.name, 100) && !seen.has(model.id))
+      seen.add(model.id)
+    }
+  }
+  if (data.provider === 'modelstudio') {
+    const dedicated = new Set([...Object.values(studioMedia).flat(), ...Object.values(studioUtilities).flat()])
+    ensure(data.entries.every(entry => entry.models.every(model => !dedicated.has(model.id))))
+  }
+  if (data.provider === 'tokenrhythm' || data.provider === 'modelstudio') {
+    ensure(data.tool.min >= (data.provider === 'modelstudio' ? studioVersion : tokenRhythmVersion) && data.entries.length === 1 &&
       data.entries.every(e => e.binding.kind === 'plugin' && e.binding.providerId === data.provider &&
         e.protocol === 'pi-ai.v1' && e.models.every(m => m.api === 'openai-completions')))
   }
@@ -402,7 +446,7 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
   ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
     && createHash('sha256').update(document).digest('hex') === meta.sha256)
   const data: Provider = JSON.parse(document)
-  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage', 'media'])
+  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage', 'media', 'utilities'])
   ensure(data.schemaVersion === 1 && data.provider === id && data.name === meta.name && data.version === meta.version
     && JSON.stringify(data.tool) === JSON.stringify(meta.tool) && Array.isArray(data.entries)
     && data.entries.length <= 64)

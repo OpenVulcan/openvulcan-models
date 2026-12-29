@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "provider": "modelstudio",
+  "name": "Alibaba Cloud Model Studio",
+  "version": "1.0.1",
+  "tool": {
+    "min": 11
+  },
+  "entries": [
+    {
+      "id": "modelstudio",
+      "binding": {
+        "kind": "plugin",
+        "providerId": "modelstudio"
+      },
+      "protocol": "pi-ai.v1",
+      "models": [
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ]
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ]
+        },
+        {
+          "id": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "id": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "id": "qwen3.8-omni-flash",
+          "name": "Qwen3.8 Omni Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 131072,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": []
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "providerId": "modelstudio",
+      "models": [
+        {
+          "id": "qwen-image-3.0-pro",
+          "name": "Qwen Image 3.0 Pro",
+          "action": "image_gen",
+          "billing": "api"
+        },
+        {
+          "id": "wan2.7-image",
+          "name": "Wan2.7 Image",
+          "action": "image_gen",
+          "billing": "api"
+        },
+        {
+          "id": "wan2.7-image-pro",
+          "name": "Wan2.7 Image Pro",
+          "action": "image_gen",
+          "billing": "api"
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "happywan-prime",
+          "name": "HappyWan Prime",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "happyhorse-1.1-t2v",
+          "name": "HappyHorse 1.1 t2v",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "happyhorse-1.1-i2v",
+          "name": "HappyHorse 1.1 i2v",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "happyhorse-1.1-r2v",
+          "name": "HappyHorse 1.1 r2v",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "wan3.0-video",
+          "name": "Wan3.0 Video",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "wan3.0-video-prime",
+          "name": "Wan3.0 Video Prime",
+          "action": "video_gen",
+          "billing": "api"
+        },
+        {
+          "id": "qwen-audio-3.1-tts-plus",
+          "name": "Qwen Audio 3.1 TTS Plus",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "qwen-audio-3.1-tts-flash",
+          "name": "Qwen Audio 3.1 TTS Flash",
+          "action": "speech",
+          "billing": "api"
+        },
+        {
+          "id": "qwen-audio-3.1-asr-flash",
+          "name": "Qwen Audio 3.1 ASR Flash",
+          "action": "transcribe",
+          "billing": "api"
+        },
+        {
+          "id": "qwen-audio-3.1-understanding",
+          "name": "Qwen Audio 3.1 Understanding",
+          "action": "audio_read",
+          "billing": "api"
+        },
+        {
+          "id": "qwen-audio-3.1-tts-next",
+          "name": "Qwen Audio 3.1 TTS Next",
+          "action": "audio_gen",
+          "billing": "api"
+        },
+        {
+          "id": "happyshrimp-2.0",
+          "name": "HappyShrimp 2.0",
+          "action": "music_gen",
+          "billing": "api"
+        },
+        {
+          "id": "Tripo/Tripo-P1.0",
+          "name": "Tripo P1.0",
+          "action": "model_3d",
+          "billing": "api"
+        },
+        {
+          "id": "Tripo/Tripo-H3.1",
+          "name": "Tripo H3.1",
+          "action": "model_3d",
+          "billing": "api"
+        }
+      ]
+    }
+  ],
+  "utilities": [
+    {
+      "id": "qwen3.7-text-embedding",
+      "name": "Qwen3.7 Text Embedding",
+      "kind": "embedding"
+    },
+    {
+      "id": "qwen3.7-text-embedding-flash",
+      "name": "Qwen3.7 Text Embedding Flash",
+      "kind": "embedding"
+    },
+    {
+      "id": "text-embedding-v4",
+      "name": "Text Embedding v4",
+      "kind": "embedding"
+    },
+    {
+      "id": "qwen3.7-text-rerank",
+      "name": "Qwen3.7 Text Rerank",
+      "kind": "rerank"
+    },
+    {
+      "id": "qwen3-rerank",
+      "name": "Qwen3 Rerank",
+      "kind": "rerank"
+    },
+    {
+      "id": "decision-model",
+      "name": "Decision Model",
+      "kind": "decision"
+    }
+  ]
+}
