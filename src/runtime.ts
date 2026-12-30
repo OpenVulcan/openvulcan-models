@@ -14,7 +14,8 @@ const stepAudioVersion = 8
 const tokenPlanVersion = 9
 const tokenRhythmVersion = 10
 const studioVersion = 11
-export const toolVersion = studioVersion
+const stepPlanAudioVersion = 12
+export const toolVersion = stepPlanAudioVersion
 export const rateScale = 1000
 export const packageName = 'openvulcan-models'
 export const compatibilityName = '@openvulcan/models'
@@ -275,16 +276,17 @@ export function validateImages(data: Provider) {
 // 完整套餐声明无需宿主内置条目。协议选项仅限能力标志，不能写入地址、请求头或凭据。
 // The transport differs by region and plan. Never allow an API-only model on a plan key.
 // 各区域与套餐支持的语音接口不同，套餐密钥不能走按量专属模型。
-function stepAudio(id: string, m: MediaEntry['models'][number]) {
+function stepAudio(id: string, m: MediaEntry['models'][number], level: number) {
   const plan = id.startsWith('stepfun-plan-')
   const cn = id.endsWith('-cn')
   if (m.billing !== (plan ? 'plan' : 'api')) return false
+  const v3 = !plan || level >= stepPlanAudioVersion
   switch (m.action) {
-    case 'speech': return m.id === 'stepaudio-2.5-tts' || !plan &&
-      (m.id === 'stepaudio-3-tts' || cn && ['step-tts-mini', 'stepaudio-3-gen'].includes(m.id))
-    case 'audio_read': return (cn || !plan) && m.id === 'stepaudio-2.5-chat' || !plan && m.id === 'stepaudio-3-chat'
-    case 'transcribe': return m.id === 'stepaudio-2.5-asr' || !plan &&
-      (m.id === 'stepaudio-3-asr-max' || cn && ['stepaudio-3-asr', 'stepaudio-2-asr-pro', 'step-asr'].includes(m.id))
+    case 'speech': return m.id === 'stepaudio-2.5-tts' || !plan && cn && m.id === 'step-tts-mini' ||
+      v3 && (m.id === 'stepaudio-3-tts' || cn && m.id === 'stepaudio-3-gen')
+    case 'audio_read': return (cn || !plan) && m.id === 'stepaudio-2.5-chat' || v3 && m.id === 'stepaudio-3-chat'
+    case 'transcribe': return m.id === 'stepaudio-2.5-asr' || !plan && cn && ['stepaudio-2-asr-pro', 'step-asr'].includes(m.id) ||
+      v3 && (m.id === 'stepaudio-3-asr-max' || cn && m.id === 'stepaudio-3-asr')
     default: return false
   }
 }
@@ -346,7 +348,7 @@ function validateMedia(data: Provider) {
       ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
         !seen.has(key) && title(m.name, 100))
       if (step || tokenPlan) {
-        ensure(step ? stepAudio(route.providerId, m) : tokenPlanMedia(route.providerId, m))
+        ensure(step ? stepAudio(route.providerId, m, data.tool.min) : tokenPlanMedia(route.providerId, m))
         seen.add(key)
         continue
       }
@@ -484,6 +486,7 @@ export function changes(previous: Provider | undefined, next: Provider): Change 
     for (const entry of p?.entries ?? []) {
       for (const model of entry.models) versions.set(entry.id + '/' + model.id, JSON.stringify([entry.binding, model]))
     }
+    for (const m of p?.utilities ?? []) versions.set('utilities/' + m.kind + '/' + m.id, JSON.stringify(m))
     for (const rule of p?.usage ?? []) versions.set('usage/' + rule.providerId, JSON.stringify(rule))
     for (const route of p?.media ?? []) {
       for (const m of route.models) versions.set(route.providerId + '/media/' + m.action + '/' + m.id, JSON.stringify(m))

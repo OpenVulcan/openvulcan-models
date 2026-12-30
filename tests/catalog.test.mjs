@@ -646,6 +646,11 @@ test('Model Studio keeps dedicated models separate from chat and fixes operation
   const doc = { ...provider(id), tool: { min: 11 }, entries: [entry], media: [route], utilities: [vector] }
   checkProvider(doc, id)
   assert.deepEqual(readProvider(doc), doc)
+  const empty = { ...doc, utilities: [] }
+  const key = 'utilities/embedding/' + vector.id
+  assert.deepEqual(changes(empty, doc), { added: [key], removed: [], changed: [] })
+  assert.deepEqual(changes(doc, empty).removed, [key])
+  assert.deepEqual(changes(doc, { ...doc, utilities: [{ ...vector, name: 'New' }] }).changed, [key])
   for (const change of [
     { tool: { min: 10 } }, { media: [{ ...route, providerId: 'qwen' }] },
     { utilities: [vector, vector] }, { entries: [{ ...entry, binding: { kind: 'native', providerId: id } }] },
@@ -720,6 +725,10 @@ test('Step audio enforces the signed service, region, minimum tool and billing',
   service.media = [route]
   checkProvider(service, service.provider)
   assert.deepEqual(readProvider(service), service)
+  const plan = { ...service, tool: { min: 12 }, media: [{ ...route, models: [{ ...audio, id: 'stepaudio-3-chat' }] }] }
+  checkProvider(plan, plan.provider)
+  assert.deepEqual(readProvider(plan), plan)
+  assert(!compatible(plan.tool, 11))
   for (const change of [{ tool: { min: 7 } }, { media: [{ ...route, providerId: 'stepfun-cn' }] },
     ...[{ billing: 'api' }, { action: 'speech' }, { id: 'stepaudio-3-chat' }, { path: '/untrusted' }]
       .map(patch => ({ media: [{ ...route, models: [{ ...audio, ...patch }] }] }))]) {
