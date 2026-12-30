@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "provider": "stepfun",
   "name": "StepFun",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "tool": {
-    "min": 8
+    "min": 12
   },
   "entries": [
     {
@@ -495,6 +495,36 @@
       "providerId": "stepfun-plan-cn",
       "models": [
         {
+          "id": "stepaudio-3-chat",
+          "name": "StepAudio 3 Chat",
+          "action": "audio_read",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-3-tts",
+          "name": "StepAudio 3 TTS",
+          "action": "speech",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-3-gen",
+          "name": "StepAudio 3 Gen",
+          "action": "speech",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-3-asr-max",
+          "name": "StepAudio 3 ASR Max",
+          "action": "transcribe",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-3-asr",
+          "name": "StepAudio 3 ASR",
+          "action": "transcribe",
+          "billing": "plan"
+        },
+        {
           "id": "stepaudio-2.5-chat",
           "name": "StepAudio 2.5 Chat",
           "action": "audio_read",
@@ -517,6 +547,24 @@
     {
       "providerId": "stepfun-plan-global",
       "models": [
+        {
+          "id": "stepaudio-3-chat",
+          "name": "StepAudio 3 Chat",
+          "action": "audio_read",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-3-tts",
+          "name": "StepAudio 3 TTS",
+          "action": "speech",
+          "billing": "plan"
+        },
+        {
+          "id": "stepaudio-3-asr-max",
+          "name": "StepAudio 3 ASR Max",
+          "action": "transcribe",
+          "billing": "plan"
+        },
         {
           "id": "stepaudio-2.5-tts",
           "name": "StepAudio 2.5 TTS",

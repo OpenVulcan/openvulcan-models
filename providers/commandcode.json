@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "provider": "commandcode",
   "name": "CommandCode",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tool": {
     "min": 6
   },
@@ -341,6 +341,15 @@
         {
           "id": "deepseek/deepseek-v4.1-flash-ultrafast",
           "name": "DeepSeek V4.1 Flash Ultrafast",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
+          "input": ["text"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "moonshotai/Kimi-K3.2-Flash",
+          "name": "Kimi K3.2 Flash",
           "api": "openai-completions",
           "contextWindow": 1048576,
           "maxContextWindow": 1048576,

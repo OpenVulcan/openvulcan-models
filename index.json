@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.29.2",
+  "version": "2026.12.30.1",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tool": {
         "min": 6
       },
-      "sha256": "f0743fefbb45dc64cb2b40be0877e4008418d0b886ccb917002538737482e3b0"
+      "sha256": "3d243c831ba90b45a6c95c4bdec34d4ce7ff8284ab27beddc70342eccec6f3a8"
     },
     "deepseek": {
       "name": "DeepSeek",
@@ -20,11 +20,11 @@
     },
     "minimax": {
       "name": "MiniMax",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "tool": {
         "min": 6
       },
-      "sha256": "d146b91610c9d3765b85eba7da62a7d881a22c0092ab0ec17ab8bfef1a7932fa"
+      "sha256": "677bc850df226fb94d2046bd0954f2cd156dadb037e1dbbb5f0dd4b2f1a6d1c3"
     },
     "modelstudio": {
       "name": "Alibaba Cloud Model Studio",
@@ -36,11 +36,11 @@
     },
     "moonshotai": {
       "name": "Moonshot AI",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tool": {
         "min": 6
       },
-      "sha256": "72d554609168bbf7f6e7db9dd820d729f9712711ce8793094ffe0928265b17e5"
+      "sha256": "61eecfe2a3b36acc3dd56542eb86a4ff58edba611b90e4b714c0e1f1046108fd"
     },
     "open-design": {
       "name": "OpenDesign",
@@ -84,11 +84,11 @@
     },
     "stepfun": {
       "name": "StepFun",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "tool": {
-        "min": 8
+        "min": 12
       },
-      "sha256": "ccf21282417a533611e1362108bc11a84de3a14d932b45d2fba6e094744b05f6"
+      "sha256": "ed5d367660535612b9b2ff1075eea802436b4b27b75c02069eccd60bc0554cdb"
     },
     "tavily": {
       "name": "Tavily",
@@ -115,5 +115,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "GgIeTPfB0XuDU/FzSP035RqsN8d0gNW5ATk4WSbDIMdUnz/1e8O6iREtfLyt1zFhjabhwXp9vsfNDW5pTvC4CQ=="
+  "signature": "oE4oN6N/pE7229bijOQqpNlkvLliwZ2NKMSeeiwqpwYJzUORh4QZgwvKtKji5f+JeKGLe17ZW9NQMcjKy6Q/Dw=="
 }

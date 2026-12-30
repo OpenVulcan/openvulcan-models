@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "provider": "moonshotai",
   "name": "Moonshot AI",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "tool": {
     "min": 6
   },
@@ -32,6 +32,15 @@
           "contextWindow": 262144,
           "maxContextWindow": 262144,
           "maxOutputTokens": 262144,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "k3.2-flash",
+          "name": "Kimi K3.2 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048576,
+          "maxContextWindow": 1048576,
           "input": ["text", "image"],
           "reasoningEfforts": ["low", "high", "max"]
         },

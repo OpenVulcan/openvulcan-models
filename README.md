@@ -21,7 +21,7 @@ npx openvulcan-models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 11 使用 `$DSH_HOME/cache/openvulcan/models/v11`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 12 使用 `$DSH_HOME/cache/openvulcan/models/v12`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -40,7 +40,13 @@ npx openvulcan-models@latest import ./openai-1.2.0.json
 | `entries[].models[].api` | 接口 6 的 `pi-ai.v1` 入口逐模型声明 Chat Completions、Responses、Anthropic Messages 或 Google Generative AI 协议。只在有依据时指定输出上限 |
 | `usage[]` | 接口 5 新增。每个受支持的原生或插件服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
 
-当前接口等级为 11，仍可读取等级 1 至 10 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 12，仍可读取等级 1 至 11 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+
+### 接口 12 的 Step Plan 语音
+
+[中国套餐](https://platform.stepfun.com/docs/zh/announcements/step-plan-stepaudio-3)与[国际套餐](https://platform.stepfun.ai/docs/en/announcements/step-plan-stepaudio-3)通过各自的套餐地址调用 StepAudio 3 Chat、TTS 和 ASR Max。中国入口还支持 Gen 和[流式转写 ASR](https://platform.stepfun.com/docs/zh/api-reference/audio/asr-sse)。旧客户端保持原清单，不切换为按量调用。
+
+MiniMax 语音按 HD 和 Turbo 分列。原先选择未指定档位的语音模型时，需重新指定档位。Kimi Code 和 Command Code 各自使用本入口的 K3.2 Flash 标识。Command Code 旧账号的 K2.6 暂时保留，公开清单缺项不足以判定已下线。
 
 ### 接口 11 的阿里云百炼 Model Studio
 
