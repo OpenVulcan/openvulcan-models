@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.31.1",
+  "version": "2026.12.31.3",
   "providers": {
     "commandcode": {
       "name": "CommandCode",
@@ -44,11 +44,11 @@
     },
     "open-design": {
       "name": "OpenDesign",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "tool": {
-        "min": 13
+        "min": 14
       },
-      "sha256": "8ad95e2ddaec76d2201ace229622f8e2aee8235298a37f71406ef78d1856df0e"
+      "sha256": "87a46f44f1f6a3a59a80783af1840d8018a0a71ab63012b2f1c0d8db60450bf7"
     },
     "openai": {
       "name": "OpenAI",
@@ -115,5 +115,5 @@
       "sha256": "4a1d4806b5071dca6d6afe325b63973e207ef2e3f3216bbd44fc780940e9b43a"
     }
   },
-  "signature": "OxX0Sqy61ufZaL97fo98tWSuIFTyE+Ync2b9u2lUmWZog2FxIwR9vZvmpMJ3qZCGayB0AzLTQaQs3mCQ1VlMBg=="
+  "signature": "SybmHGWDMYw4bKdhNMffLalu2PeBpmPfWWa60ZljcnaZoWJ1OImEWFl3C8652m0gO6CcdPsKDMjvpjR1gUzhCg=="
 }

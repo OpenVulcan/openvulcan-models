@@ -16,7 +16,8 @@ const tokenRhythmVersion = 10
 const studioVersion = 11
 const stepPlanAudioVersion = 12
 const designVersion = 13
-export const toolVersion = designVersion
+const capabilitiesVersion = 14
+export const toolVersion = capabilitiesVersion
 export const rateScale = 1000
 export const packageName = 'openvulcan-models'
 export const compatibilityName = '@openvulcan/models'
@@ -43,7 +44,41 @@ const responseFeatures = ['supportsStrictMode', 'supportsOpenAIGrammarTools', 's
 
 const protocols = ['openai-completions', 'openai-responses', 'anthropic-messages', 'google-generative-ai'] as const
 export type ModelApi = (typeof protocols)[number]
+const formatsByKind = {
+  image: ['png', 'jpeg', 'webp'], audio: ['wav', 'mp3'], file: ['pdf'], video: ['mp4'],
+}
+export type InputKind = keyof typeof formatsByKind
+export interface InputCheck {
+  api: ModelApi
+  format: string
+  tested: string
+  method: string
+  status: 'passed' | 'upstream_error' | 'http_error' | 'no_content'
+  http?: number
+}
+export interface InputCapability {
+  kind: InputKind
+  formats: string[]
+  checks?: InputCheck[]
+}
+export interface ModelCapabilities {
+  inputs?: InputCapability[]
+  thinking?: 'adaptive' | 'budget'
+}
+export interface PlanLimit { plans: string[]; resolution: string; seconds?: number }
+export interface PlanPolicy {
+  credits?: { shared: boolean; base: string; baseOnly: string[]; overflow: 'premium' | 'stop'; premiumDirect: string[] }
+  offers?: { id: string; limits: PlanLimit[] }[]
+}
+export interface GenerationSpec {
+  resolutions: string[]
+  ratios: string[]
+  duration?: [number, number]
+  firstFrame?: 'advertised' | 'allowMissingRole'
+  offer?: string
+}
 export interface ModelSpec {
+  capabilities?: ModelCapabilities
   api?: ModelApi
   id: string
   name: string
@@ -111,7 +146,8 @@ export interface MediaEntry {
     id: string
     name: string
     action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'fetch' | 'transcribe' | 'audio_read' | 'audio_gen' | 'music_gen' | 'model_3d'
-    billing: 'plan' | 'api'
+    billing: 'plan' | 'api' | 'both'
+    generation?: GenerationSpec
     design?: {
       resolutions: string[]
       ratios: string[]
@@ -141,6 +177,7 @@ const studioMedia: Partial<Record<MediaEntry['models'][number]['action'], string
 }
 
 export interface Provider {
+  plans?: PlanPolicy
   media?: MediaEntry[]
   utilities?: UtilitySpec[]
   schemaVersion: 1
@@ -319,11 +356,106 @@ function tokenPlanMedia(provider: string, model: MediaEntry['models'][number]) {
   }
 }
 
-function validateDesignMedia(model: MediaEntry['models'][number]) {
-  const spec = model.design
+// Retest the same format on the same protocol to lift a hold. A valid challenge
+// may cover several declared formats but never substitutes for an account grant.
+// 失败记录必须按相同格式和协议复测。通过的口令可覆盖声明的格式，不能替代账号授权。
+export function inputEvidence(model: ModelSpec | undefined, kind: InputKind) {
+  const input = model?.capabilities?.inputs?.find(i => i.kind === kind)
+  if (!input) return
+  const api = model?.api ?? 'openai-responses'
+  const latest = new Map<string, InputCheck>()
+  for (const check of input.checks ?? []) {
+    if (check.api === api && check.tested > (latest.get(check.format)?.tested ?? '')) latest.set(check.format, check)
+  }
+  const failed = [...latest.values()].find(c => c.status !== 'passed')
+  return { formats: input.formats, failed, verified: latest.size > 0 && !failed }
+}
+
+function validateCapabilities(model: ModelSpec, level: number) {
+  const caps = model.capabilities
+  if (caps === undefined) return
+  ensure(level >= capabilitiesVersion)
+  only(caps, ['inputs', 'thinking'])
+  if (caps.thinking !== undefined) ensure(model.api === 'anthropic-messages' &&
+    (caps.thinking === 'adaptive' || caps.thinking === 'budget'))
+  if (caps.inputs === undefined) {
+    ensure(caps.thinking !== undefined)
+    return
+  }
+  ensure(Array.isArray(caps.inputs) && caps.inputs.length > 0 && caps.inputs.length <= Object.keys(formatsByKind).length)
+  const kinds = new Set<string>()
+  for (const input of caps.inputs) {
+    only(input, ['kind', 'formats', 'checks'])
+    ensure(typeof input.kind === 'string' && Object.hasOwn(formatsByKind, input.kind) && !kinds.has(input.kind))
+    if (input.kind === 'image') ensure(model.input.includes('image'))
+    kinds.add(input.kind)
+    ensure(Array.isArray(input.formats) && input.formats.length > 0 &&
+      input.formats.every(f => formatsByKind[input.kind].includes(f)) && new Set(input.formats).size === input.formats.length)
+    if (input.checks === undefined) continue
+    ensure(Array.isArray(input.checks) && input.checks.length > 0 && input.checks.length <= 64)
+    const seen = new Set<string>()
+    for (const c of input.checks) {
+      only(c, ['api', 'format', 'tested', 'method', 'status', 'http'])
+      ensure(protocols.includes(c.api) && input.formats.includes(c.format) && identifier(c.method) &&
+        typeof c.tested === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.tested) &&
+        Number.isFinite(Date.parse(c.tested)) && new Date(c.tested).toISOString().startsWith(c.tested))
+      if (c.status === 'upstream_error' || c.status === 'http_error') {
+        ensure(c.http !== undefined && positive(c.http) && c.http >= 400 && c.http <= 599)
+      } else {
+        ensure((c.status === 'passed' || c.status === 'no_content') &&
+          (c.http === undefined || positive(c.http) && c.http >= 200 && c.http <= 299))
+      }
+      const key = [c.api, c.tested, c.format].join('/')
+      ensure(!seen.has(key))
+      seen.add(key)
+    }
+  }
+}
+
+function labels(values: string[]) {
+  return Array.isArray(values) && values.length <= 64 && values.every(v => title(v, 64)) && new Set(values).size === values.length
+}
+function validatePlans(data: Provider) {
+  const plans = data.plans
+  if (plans === undefined) return
+  ensure(data.tool.min >= capabilitiesVersion)
+  only(plans, ['credits', 'offers'])
+  const { credits, offers } = plans
+  if (credits !== undefined) {
+    only(credits, ['shared', 'base', 'baseOnly', 'overflow', 'premiumDirect'])
+    ensure(typeof credits.shared === 'boolean' && title(credits.base, 64) && labels(credits.baseOnly) &&
+      (credits.overflow === 'premium' || credits.overflow === 'stop') && labels(credits.premiumDirect))
+  }
+  if (offers === undefined) {
+    ensure(credits !== undefined)
+    return
+  }
+  ensure(Array.isArray(offers) && offers.length > 0 && offers.length <= 128)
+  const seen = new Set<string>()
+  for (const offer of offers) {
+    only(offer, ['id', 'limits'])
+    ensure(identifier(offer.id) && !seen.has(offer.id) && Array.isArray(offer.limits) &&
+      offer.limits.length > 0 && offer.limits.length <= 64)
+    seen.add(offer.id)
+    const names = new Set<string>()
+    for (const limit of offer.limits) {
+      only(limit, ['plans', 'resolution', 'seconds'])
+      ensure(labels(limit.plans) && limit.plans.length > 0 && title(limit.resolution, 16) &&
+        (limit.seconds === undefined || positive(limit.seconds) && limit.seconds <= 3600))
+      for (const name of limit.plans) {
+        ensure(!names.has(name))
+        names.add(name)
+      }
+    }
+  }
+}
+
+function validateGeneration(data: Provider, model: MediaEntry['models'][number]) {
+  const legacy = data.tool.min < capabilitiesVersion
+  const spec = legacy ? model.design : model.generation
   const image = model.action === 'image_gen'
-  ensure(spec && model.billing === 'api' && (image || model.action === 'video_gen'))
-  only(spec, ['resolutions', 'ratios', 'duration', 'promotion'])
+  ensure(spec && (image || model.action === 'video_gen'))
+  only(spec, ['resolutions', 'ratios', 'duration', ...(legacy ? ['promotion'] : ['offer', 'firstFrame'])])
   const sizes = image ? ['1K', '1.5K', '2K', '4K', '8K'] : ['480p', '720p', '1080p', '4k']
   ensure(Array.isArray(spec.resolutions) && spec.resolutions.length > 0 &&
     spec.resolutions.every(r => sizes.includes(r)) && new Set(spec.resolutions).size === spec.resolutions.length)
@@ -333,9 +465,18 @@ function validateDesignMedia(model: MediaEntry['models'][number]) {
   const range = spec.duration
   ensure(image ? range === undefined : Array.isArray(range) && range.length === 2 &&
     positive(range[0]) && positive(range[1]) && range[0] <= range[1] && range[1] <= 120)
-  if (spec.promotion !== undefined) {
-    ensure(image ? spec.promotion === 'image' && ['nano-banana-3', 'seedream-5.0', 'seedream-5.5'].includes(model.id)
-      : spec.promotion === 'magi' && model.id === 'magi-2' || spec.promotion === 'happywan' && model.id === 'happywan')
+  if (legacy) {
+    // Version 13 uses a provider-specific enum. Only its wire shape is read.
+    // 第 13 版保留旧枚举的格式校验，不再由客户端解释优惠规则。
+    const promotion = model.design?.promotion
+    if (promotion !== undefined) ensure(image ? promotion === 'image' : promotion === 'magi' || promotion === 'happywan')
+    return
+  }
+  const { firstFrame, offer } = model.generation!
+  ensure(firstFrame === undefined || !image && (firstFrame === 'advertised' || firstFrame === 'allowMissingRole'))
+  if (offer !== undefined) {
+    const match = data.plans?.offers?.find(o => o.id === offer)
+    ensure(match && match.limits.every(l => sizes.includes(l.resolution) && (!image || l.seconds === undefined)))
   }
 }
 
@@ -364,7 +505,8 @@ function validateMedia(data: Provider) {
     routes.add(route.providerId)
     const seen = new Set<string>()
     for (const m of route.models) {
-      only(m, ['id', 'name', 'action', 'billing', ...(design ? ['design'] : [])])
+      only(m, ['id', 'name', 'action', 'billing', ...(data.tool.min >= capabilitiesVersion ? ['generation'] : design ? ['design'] : [])])
+      if (m.generation !== undefined || design) validateGeneration(data, m)
       const key = m.action + '/' + m.id
       if (studio) {
         ensure(m.billing === 'api' && typeof m.action === 'string' && Object.hasOwn(studioMedia, m.action)
@@ -376,7 +518,7 @@ function validateMedia(data: Provider) {
       ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
         !seen.has(key) && title(m.name, 100))
       if (design) {
-        validateDesignMedia(m)
+        ensure(m.billing === 'api' || data.tool.min >= capabilitiesVersion && (m.billing === 'plan' || m.billing === 'both'))
         ensure(!data.entries.some(e => e.models.some(chat => chat.id === m.id)))
         seen.add(key)
         continue
@@ -407,6 +549,7 @@ function validateMedia(data: Provider) {
 }
 
 export function validateInference(data: Provider) {
+  validatePlans(data)
   validateMedia(data)
   if (data.utilities !== undefined) {
     ensure(data.provider === 'modelstudio' && Array.isArray(data.utilities) && data.utilities.length <= 64)
@@ -426,8 +569,10 @@ export function validateInference(data: Provider) {
   if (data.provider === 'open-design' && data.tool.min >= designVersion) {
     ensure(data.entries.length === 1 && data.entries.every(entry => entry.protocol === 'pi-ai.v1' &&
       entry.binding.kind === 'plugin' && entry.binding.providerId === data.provider && entry.models.every(model =>
-        model.api === (model.id.startsWith('claude-') ? 'anthropic-messages'
-          : model.id.startsWith('gpt-') ? 'openai-responses' : 'openai-completions'))))
+        data.tool.min >= capabilitiesVersion
+          ? model.api === 'anthropic-messages' || model.api === 'openai-responses' || model.api === 'openai-completions'
+          : model.api === (model.id.startsWith('claude-') ? 'anthropic-messages'
+            : model.id.startsWith('gpt-') ? 'openai-responses' : 'openai-completions'))))
   }
   if (data.provider === 'tokenrhythm' || data.provider === 'modelstudio') {
     ensure(data.tool.min >= (data.provider === 'modelstudio' ? studioVersion : tokenRhythmVersion) && data.entries.length === 1 &&
@@ -441,6 +586,7 @@ export function validateInference(data: Provider) {
     for (const model of entry.models) {
       const { maxOutputTokens, responsesFeatures, reasoningEfforts } = model
       ensure(service ? model.api !== undefined && protocols.includes(model.api) : model.api === undefined)
+      validateCapabilities(model, data.tool.min)
       const current = data.tool.min >= inferenceVersion
       if (!current) {
         ensure(maxOutputTokens === undefined && responsesFeatures === undefined)
@@ -488,7 +634,7 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
   ensure(compatible(meta.tool) && typeof document === 'string' && Buffer.byteLength(document) <= providerLimit
     && createHash('sha256').update(document).digest('hex') === meta.sha256)
   const data: Provider = JSON.parse(document)
-  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage', 'media', 'utilities'])
+  only(data, ['schemaVersion', 'provider', 'name', 'version', 'tool', 'entries', 'images', 'usage', 'media', 'utilities', 'plans'])
   ensure(data.schemaVersion === 1 && data.provider === id && data.name === meta.name && data.version === meta.version
     && JSON.stringify(data.tool) === JSON.stringify(meta.tool) && Array.isArray(data.entries)
     && data.entries.length <= 64)
@@ -505,7 +651,7 @@ export function validateProvider(id: string, meta: Descriptor, document: string)
     targets.add(entry.binding.providerId)
     const seen = new Set<string>()
     for (const model of entry.models) {
-      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts', 'maxOutputTokens', 'responsesFeatures', 'api'])
+      only(model, ['id', 'name', 'contextWindow', 'maxContextWindow', 'input', 'reasoningEfforts', 'maxOutputTokens', 'responsesFeatures', 'api', 'capabilities'])
       ensure(typeof model.id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$/.test(model.id) && !model.id.startsWith('gpt-image-') && !seen.has(model.id)
         && title(model.name, 100) && positive(model.contextWindow) && positive(model.maxContextWindow)
         && model.contextWindow <= model.maxContextWindow && Array.isArray(model.input) && model.input.includes('text')
@@ -528,6 +674,7 @@ export function changes(previous: Provider | undefined, next: Provider): Change 
     }
     for (const m of p?.utilities ?? []) versions.set('utilities/' + m.kind + '/' + m.id, JSON.stringify(m))
     for (const rule of p?.usage ?? []) versions.set('usage/' + rule.providerId, JSON.stringify(rule))
+    if (p?.plans) versions.set('plans', JSON.stringify(p.plans))
     for (const route of p?.media ?? []) {
       for (const m of route.models) versions.set(route.providerId + '/media/' + m.action + '/' + m.id, JSON.stringify(m))
     }

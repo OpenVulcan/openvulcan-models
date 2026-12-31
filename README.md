@@ -21,7 +21,7 @@ npx openvulcan-models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 13 使用 `$DSH_HOME/cache/openvulcan/models/v13`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 14 使用 `$DSH_HOME/cache/openvulcan/models/v14`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -40,13 +40,31 @@ npx openvulcan-models@latest import ./openai-1.2.0.json
 | `entries[].models[].api` | 接口 6 的 `pi-ai.v1` 入口逐模型声明 Chat Completions、Responses、Anthropic Messages 或 Google Generative AI 协议。只在有依据时指定输出上限 |
 | `usage[]` | 接口 5 新增。每个受支持的原生或插件服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
 
-当前接口等级为 13，仍可读取等级 1 至 12 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 14，仍可读取等级 1 至 13 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
 
-### 接口 13 的 OpenDesign
+### 接口 14 的模型能力、验证记录与套餐
 
-OpenDesign API 和 Account 共用签名清单。每个账号用自己的推理凭据查询 `GET https://amr-link.open-design.ai/v1/models`，只开放对应类型且已启用的模型。不要加 `?all=true`，也不要用 Key 名称、套餐名或余额推断权限。对话按模型声明路由，Claude 走 Anthropic Messages，GPT 走 OpenAI Responses，其余走 Chat Completions。手动添加的模型同样受账号权限限制。
+所有供应商共用以下字段。使用时将 `tool.min` 设为 14。以 [OpenDesign 清单](providers/open-design.json) 为例，更新时编辑供应商 JSON，按常规流程升版签名。凭据、请求地址、协议适配和账号授权判断保留在宿主侧。
 
-图片与视频单独列入 `media`，默认不对 AI 开启。`design` 中的分辨率、宽高比和视频时长来自官方 API 规格，例如 [Nano Banana 3](https://router.open-design.ai/zh/models/nano-banana-3/)、[Seedream 5.5](https://router.open-design.ai/zh/models/seedream-5-5/)、[HappyWan](https://router.open-design.ai/zh/models/happywan/) 和 [MAGI-2](https://router.open-design.ai/zh/models/magi-2/)。`promotion` 只标识适用的活动规则。[套餐活动](https://open-design.ai/zh/model-credits/)有独立的有效期和规格上限，超出可能消耗旗舰额度。账号可调用某个模型不代表免费。
+| 字段 | 用途 |
+| --- | --- |
+| `entries[].models[].capabilities.thinking` | Anthropic Messages 默认采用 `adaptive` 或 `budget`，手动设置优先 |
+| `capabilities.inputs[]` | 用 `kind` 和 `formats` 指明图片、音频、文件或视频输入及允许的格式 |
+| `inputs[].checks[]` | 保存实测协议、格式、日期、方法、结果和上游错误状态码。方法包括有序数字、语音口令和图形识别 |
+| `media[].models[].billing` | 套餐、按量或两者均可。最终以当前入口和凭据为准 |
+| `media[].models[].generation` | 生成规格包括分辨率、比例、时长和首帧策略。图片生成与编辑使用账号实时返回的规格组合，视频取清单和账号的交集 |
+| `plans.credits` | 描述共享额度、仅含基础额度的套餐、用尽后的扣费方式及直接消耗高级额度的模型系列 |
+| `generation.offer` → `plans.offers[].id` | 复用各档活动规格。活动上限独立于模型技术限制，不能授权调用或保证免费 |
+
+同一模型按输入类型和协议检查。每种格式取最近一次记录，任一格式失败都会暂停该线路的对应能力，须在相同协议和格式复测通过才能恢复。没有实测结果的音频线路必须有账号授权，且只作标有「未验证」的外部候选。直传还要求通过实测并由用户在对应账号和模型上开启。
+
+视频首帧策略 `advertised` 需要账号明确列出首帧角色。`allowMissingRole` 仅在账号支持图片输入且缺少角色字段时补充许可，不能覆盖明确拒绝。省略策略时不提供首帧。
+
+### OpenDesign 入口
+
+OpenDesign API 和 Account 共用签名清单。每个账号用自己的推理凭据查询 `GET https://amr-link.open-design.ai/v1/models`，只开放对应类型且已启用的模型。不要加 `?all=true`，也不要用 Key 名称、套餐名或余额推断权限。对话按模型的 `api` 声明路由。当前 Claude 走 Anthropic Messages，GPT 走 OpenAI Responses，其余走 Chat Completions。手动添加的模型同样受账号权限限制。
+
+图片与视频单独列入 `media`，默认不对 AI 开启。`generation` 中的分辨率、宽高比和视频时长来自官方 API 规格，例如 [Nano Banana 3](https://router.open-design.ai/zh/models/nano-banana-3/)、[Seedream 5.5](https://router.open-design.ai/zh/models/seedream-5-5/)、[HappyWan](https://router.open-design.ai/zh/models/happywan/) 和 [MAGI-2](https://router.open-design.ai/zh/models/magi-2/)。[套餐活动](https://open-design.ai/zh/model-credits/)有独立的有效期和规格上限，超出可能消耗旗舰额度。账号可调用某个模型不代表免费。
 
 ### 接口 12 的 Step Plan 语音
 

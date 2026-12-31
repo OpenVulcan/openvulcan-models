@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkIndex, checkProvider, encode, newer, signedIndex, sources, versionParts } from '../scripts/release.mjs'
-import { Catalog, changes, checkUpgrade, compatible, npmVersion, toolVersion, validateIndex, validateProvider } from '../src/runtime.ts'
+import { Catalog, changes, checkUpgrade, compatible, inputEvidence, npmVersion, toolVersion, validateIndex, validateProvider } from '../src/runtime.ts'
 
 const keys = generateKeyPairSync('ed25519')
 const publicKey = keys.publicKey.export({ type: 'spki', format: 'pem' })
@@ -754,9 +754,72 @@ test('OpenDesign gates signed mixed-protocol chat and typed media on entitlement
     { entries: [{ ...entry, models: [{ ...chat, id: 'gpt-example' }] }] },
     { media: [{ ...route, providerId: 'open-design-account' }] },
     ...[{ path: 'other' }, { design: undefined }, { action: 'image_gen' },
-      ...[{ resolutions: ['1K'] }, { ratios: ['anything'] }, { duration: [5, 2] }, { promotion: 'magi' },
+      ...[{ resolutions: ['1K'] }, { ratios: ['anything'] }, { duration: [5, 2] }, { promotion: 'image' },
         { url: 'https://example.invalid' }].map(p => ({ design: { ...design, ...p } }))]
       .map(p => ({ media: [{ ...route, models: [{ ...video, ...p }] }] })),
+  ]) {
+    assert.throws(() => checkProvider({ ...doc, ...patch }, id))
+    assert.throws(() => readProvider({ ...doc, ...patch }))
+  }
+})
+
+test('API 14 validates provider-neutral input evidence, route retests and thinking policies', () => {
+  const api = 'openai-completions'
+  const check = { api, tested: '2026-11-01', format: 'wav', method: 'spoken-challenge', status: 'upstream_error', http: 400 }
+  const pass = { api, tested: '2026-11-02', format: 'wav', method: check.method, status: 'passed' }
+  const audio = { kind: 'audio', formats: ['wav', 'mp3'], checks: [check] }
+  const entry = { id: 'api', protocol: 'pi-ai.v1', binding: { kind: 'plugin', providerId: 'example' } }
+  const doc = { ...provider('example'), tool: { min: 14 }, entries: [{ ...entry, models: [
+    { ...model('example-a'), api, capabilities: { inputs: [audio] } },
+    { ...model('example-b'), api: 'anthropic-messages', capabilities: { thinking: 'adaptive' } },
+  ] }] }
+  checkProvider(doc, doc.provider)
+  assert.deepEqual(readProvider(doc), doc)
+  assert(!compatible(doc.tool, 13))
+  const sample = doc.entries[0].models.find(m => m.api === api)
+  assert.equal(inputEvidence(sample, 'audio').failed.http, 400)
+  audio.checks.push({ ...pass, api: 'openai-responses' }, { ...pass, format: 'mp3' })
+  assert.equal(inputEvidence(sample, 'audio').verified, false)
+  const previous = structuredClone(doc)
+  audio.checks.unshift(pass)
+  assert(inputEvidence(sample, 'audio').verified)
+  assert.deepEqual(changes(previous, doc).changed, ['api/example-a'])
+  for (const invalid of [
+    { tool: { min: 13 } },
+    ...[{ thinking: 'adaptive' }, { inputs: [] }, { inputs: [audio, audio] }, { path: '/api' },
+      ...[{ formats: ['mp4'] }, { kind: 'image', formats: ['png'], checks: undefined }, { checks: [pass, pass] },
+        ...[{ api: 'unknown' }, { format: 'pdf' }, { tested: '2026-02-30' }, { http: 400 }, { method: 'a/b' },
+          { status: 'upstream_error' }, { status: 'unknown' }, { url: 'https://example.invalid' }]
+          .map(patch => ({ checks: [{ ...pass, ...patch }] }))].map(patch => ({ inputs: [{ ...audio, ...patch }] }))]
+      .map(capabilities => ({ entries: [{ ...entry, models: [{ ...sample, capabilities }] }] })),
+  ]) {
+    const data = { ...doc, ...invalid }
+    assert.throws(() => checkProvider(data, doc.provider))
+    assert.throws(() => readProvider(data))
+  }
+})
+
+test('API 14 generation and plan metadata validate on a second provider without changing its route', () => {
+  const id = 'minimax'
+  const limit = { plans: ['Team'], resolution: '720p', seconds: 10 }
+  const offer = { id: 'trial', limits: [limit] }
+  const credits = { shared: true, base: 'Standard', baseOnly: ['Free'], overflow: 'premium', premiumDirect: [] }
+  const generation = { resolutions: ['720p'], ratios: ['16:9'], duration: [3, 6], offer: offer.id, firstFrame: 'advertised' }
+  const video = { id: 'example', name: 'Example', action: 'video_gen', billing: 'api', generation }
+  const route = { providerId: id, models: [video] }
+  const doc = { ...provider(id, '1.0.0', []), tool: { min: 14 }, media: [route], plans: { credits, offers: [offer] } }
+  checkProvider(doc, id)
+  assert.deepEqual(readProvider(doc), doc)
+  const before = structuredClone(doc)
+  limit.seconds = 12
+  assert(changes(before, doc).changed.includes('plans'))
+  for (const patch of [
+    { tool: { min: 13 } }, { plans: undefined }, { plans: { offers: [offer, offer] } },
+    { plans: { offers: [offer], credits: { ...credits, url: 'https://example.invalid' } } },
+    ...[{ plans: ['Free', 'Free'] }, { seconds: -1 }, { resolution: '2K' }, { headers: {} }]
+      .map(p => ({ plans: { offers: [{ ...offer, limits: [{ ...limit, ...p }] }] } })),
+    ...[{ offer: 'missing' }, { duration: [10, 1] }, { firstFrame: true }, { endpoint: 'other' }]
+      .map(p => ({ media: [{ ...route, models: [{ ...video, generation: { ...generation, ...p } }] }] })),
   ]) {
     assert.throws(() => checkProvider({ ...doc, ...patch }, id))
     assert.throws(() => readProvider({ ...doc, ...patch }))

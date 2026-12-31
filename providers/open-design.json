@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "provider": "open-design",
   "name": "OpenDesign",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "tool": {
-    "min": 13
+    "min": 14
   },
   "entries": [
     {
@@ -22,8 +22,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-fable-5.1",
@@ -32,8 +61,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-fable-5.2",
@@ -42,8 +100,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-haiku-5.5",
@@ -52,8 +139,38 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["none", "low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-opus-4.8",
@@ -62,8 +179,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-opus-5",
@@ -72,8 +218,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-opus-5.5",
@@ -82,8 +257,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-opus-5.6",
@@ -92,8 +296,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-sonnet-5",
@@ -102,8 +335,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-sonnet-5.5",
@@ -112,8 +374,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "claude-sonnet-5.6",
@@ -122,8 +413,37 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "thinking": "adaptive",
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "anthropic-messages",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4-flash",
@@ -132,8 +452,26 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text"],
-          "reasoningEfforts": ["none", "low", "high", "max"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4-flash-vision-exp",
@@ -142,8 +480,27 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["none", "low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4-pro",
@@ -152,8 +509,26 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
-          "input": ["text"],
-          "reasoningEfforts": ["none", "low", "high", "max"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4.1-flash",
@@ -162,8 +537,27 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["none", "low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4.1-flash-1214",
@@ -172,8 +566,26 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4.1-flash-eco",
@@ -182,8 +594,26 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
-          "input": ["text"],
-          "reasoningEfforts": ["none", "low", "high", "max"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "deepseek-v4.1-flash-eco-1214",
@@ -192,8 +622,23 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
-          "input": ["text"],
-          "reasoningEfforts": ["high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gemini-3.7-flash",
@@ -202,8 +647,65 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gemini-3.8-flash",
@@ -212,8 +714,65 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gemini-4-argon",
@@ -222,8 +781,65 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gemini-4-carbon",
@@ -232,8 +848,66 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "no_content",
+                    "http": 200
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gemini-4-hydrogen",
@@ -242,8 +916,66 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "no_content",
+                    "http": 200
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gemini-4-neon",
@@ -252,8 +984,66 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "no_content",
+                    "http": 200
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "glm-5.2",
@@ -262,8 +1052,25 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "glm-5.3-flash",
@@ -272,8 +1079,41 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "glm-5.3-flashx",
@@ -282,8 +1122,56 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "glm-5.4",
@@ -292,8 +1180,25 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text"],
-          "reasoningEfforts": ["low", "medium", "high"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-5.6-luna",
@@ -302,8 +1207,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-5.6-sol",
@@ -312,8 +1252,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-5.6-terra",
@@ -322,8 +1297,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6-astra",
@@ -332,8 +1342,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6-luna",
@@ -342,8 +1387,44 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["none", "low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6-sol",
@@ -352,8 +1433,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6.1-sol",
@@ -362,8 +1478,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6.1-terra",
@@ -372,8 +1523,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6.2-astra",
@@ -382,8 +1568,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6.2-sol",
@@ -392,8 +1613,43 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "gpt-6.3-astra",
@@ -402,8 +1658,61 @@
           "contextWindow": 1050000,
           "maxContextWindow": 1050000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-responses",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "upstream_error",
+                    "http": 400
+                  },
+                  {
+                    "api": "openai-responses",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "upstream_error",
+                    "http": 400
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "grok-4.5",
@@ -412,8 +1721,40 @@
           "contextWindow": 500000,
           "maxContextWindow": 500000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "http_error",
+                    "http": 400
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "grok-4.6",
@@ -422,8 +1763,40 @@
           "contextWindow": 500000,
           "maxContextWindow": 500000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "http_error",
+                    "http": 400
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "grok-4.7",
@@ -432,8 +1805,40 @@
           "contextWindow": 500000,
           "maxContextWindow": 500000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "http_error",
+                    "http": 400
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "hy4",
@@ -442,8 +1847,22 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "hy4-flash",
@@ -452,8 +1871,22 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 64000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "hy4.1-flash",
@@ -462,8 +1895,22 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "kimi-k2.7-code",
@@ -472,8 +1919,22 @@
           "contextWindow": 262000,
           "maxContextWindow": 262000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "kimi-k3",
@@ -482,8 +1943,42 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "http_error",
+                    "http": 400
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "kimi-k3.1-pro",
@@ -492,8 +1987,41 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "kimi-k3.2-flash",
@@ -502,8 +2030,41 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "kimi-k3.2-flash-eco",
@@ -512,8 +2073,41 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "high", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "mimo-v2.6-flash",
@@ -522,8 +2116,49 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["none", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "mimo-v2.6-pro",
@@ -532,8 +2167,49 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["none", "high"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "none",
+            "high"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "minimax-m3.1-flash",
@@ -542,8 +2218,43 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "minimax-m4",
@@ -552,8 +2263,51 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "image",
+                "formats": [
+                  "png",
+                  "jpeg"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "png",
+                    "tested": "2026-12-31",
+                    "method": "digits-and-shapes",
+                    "status": "passed"
+                  },
+                  {
+                    "api": "openai-completions",
+                    "format": "jpeg",
+                    "tested": "2026-12-31",
+                    "method": "digits-and-shapes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "muse-ember-1.0",
@@ -562,8 +2316,63 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "muse-ember-1.1",
@@ -572,8 +2381,68 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["minimal", "low", "medium", "high", "xhigh", "max"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "muse-spark-1.3",
@@ -582,8 +2451,64 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "upstream_error",
+                    "http": 404
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "muse-wonder",
@@ -592,8 +2517,63 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "file",
+                "formats": [
+                  "pdf"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "pdf",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "passed"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "qwen3.7-max",
@@ -602,8 +2582,23 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "qwen4-max",
@@ -612,8 +2607,39 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": ["medium"]
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [
+            "medium"
+          ],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "seed-2.1-lite",
@@ -622,8 +2648,47 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "upstream_error",
+                    "http": 400
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "seed-2.1-pro",
@@ -632,8 +2697,37 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "seed-2.1-turbo",
@@ -642,8 +2736,37 @@
           "contextWindow": 262000,
           "maxContextWindow": 262000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "seed-2.2-turbo",
@@ -652,8 +2775,47 @@
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
-          "input": ["text", "image"],
-          "reasoningEfforts": []
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoningEfforts": [],
+          "capabilities": {
+            "inputs": [
+              {
+                "kind": "video",
+                "formats": [
+                  "mp4"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "mp4",
+                    "tested": "2026-12-31",
+                    "method": "ordered-codes",
+                    "status": "passed"
+                  }
+                ]
+              },
+              {
+                "kind": "audio",
+                "formats": [
+                  "wav",
+                  "mp3"
+                ],
+                "checks": [
+                  {
+                    "api": "openai-completions",
+                    "format": "wav",
+                    "tested": "2026-12-31",
+                    "method": "spoken-challenge",
+                    "status": "upstream_error",
+                    "http": 400
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     }
@@ -676,240 +2838,614 @@
           "id": "doubao-seedance-2-0-260128",
           "name": "Seedance 2.0",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p", "1080p", "4k"],
-            "ratios": ["16:9", "9:16", "1:1"],
-            "duration": [4, 30]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "ratios": [
+              "16:9",
+              "9:16",
+              "1:1"
+            ],
+            "duration": [
+              4,
+              30
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "doubao-seedance-2-0-fast-260128",
           "name": "Seedance 2.0 Fast",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [4, 15]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              4,
+              15
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "doubao-seedance-2-0-mini-260615",
           "name": "Seedance 2.0 Mini",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [4, 15]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              4,
+              15
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "doubao-seedance-2-5-260628",
           "name": "Seedance 2.5",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p", "1080p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [4, 30]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              4,
+              30
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "doubao-seedance-2-5-flash-261115",
           "name": "Seedance 2.5 Flash",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [4, 30]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              4,
+              30
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "doubao-seedance-2-6-261215",
           "name": "Seedance 2.6",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["720p", "1080p", "4k"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [4, 30]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              4,
+              30
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "doubao-seedance-2-6-flash-261215",
           "name": "Seedance 2.6 Flash",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["720p", "1080p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [4, 30]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "720p",
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              4,
+              30
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "gpt-image-2",
           "name": "GPT Image 2",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "2K"],
-            "ratios": ["1:1", "4:3", "3:4", "16:9", "9:16"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "2K"
+            ],
+            "ratios": [
+              "1:1",
+              "4:3",
+              "3:4",
+              "16:9",
+              "9:16"
+            ]
           }
         },
         {
           "id": "gpt-image-2.6-flare",
           "name": "GPT Image 2.6 Flare",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ]
           }
         },
         {
           "id": "gpt-image-2.6-sunburst",
           "name": "GPT Image 2.6 Sunburst",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ]
           }
         },
         {
           "id": "happywan",
           "name": "HappyWan",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p", "1080p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
-            "duration": [2, 45],
-            "promotion": "happywan"
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9",
+              "adaptive"
+            ],
+            "duration": [
+              2,
+              45
+            ],
+            "offer": "video-long",
+            "firstFrame": "allowMissingRole"
           }
         },
         {
           "id": "kling-4.5-preview",
           "name": "Kling 4.5 Preview",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "1080p"],
-            "ratios": ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4", "adaptive"],
-            "duration": [3, 45]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "21:9",
+              "4:3",
+              "3:4"
+            ],
+            "duration": [
+              3,
+              45
+            ],
+            "firstFrame": "allowMissingRole"
           }
         },
         {
           "id": "magi-2",
           "name": "MAGI-2",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1080p"],
-            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
-            "duration": [4, 5],
-            "promotion": "magi"
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "21:9"
+            ],
+            "duration": [
+              4,
+              5
+            ],
+            "offer": "video-hd",
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "nano-banana-2",
           "name": "Nano Banana 2",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "2K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "2K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ]
           }
         },
         {
           "id": "nano-banana-2-lite",
           "name": "Nano Banana 2 Lite",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ]
           }
         },
         {
           "id": "nano-banana-3",
           "name": "Nano Banana 3",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "2K", "4K", "8K"],
-            "ratios": ["1:1", "3:2", "2:3", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "4:1", "1:4", "8:1", "1:8"],
-            "promotion": "image"
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "2K",
+              "4K",
+              "8K"
+            ],
+            "ratios": [
+              "1:1",
+              "3:2",
+              "2:3",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "21:9",
+              "4:1",
+              "1:4",
+              "8:1",
+              "1:8"
+            ],
+            "offer": "image-event"
           }
         },
         {
           "id": "seedream-5.0",
           "name": "Seedream 5.0",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "2K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"],
-            "promotion": "image"
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "2K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ],
+            "offer": "image-event"
           }
         },
         {
           "id": "seedream-5.0-flash",
           "name": "Seedream 5.0 Flash",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "1.5K", "2K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "1.5K",
+              "2K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ]
           }
         },
         {
           "id": "seedream-5.0-pro",
           "name": "Seedream 5.0 Pro",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "2K"],
-            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "2K"
+            ],
+            "ratios": [
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4"
+            ]
           }
         },
         {
           "id": "seedream-5.5",
           "name": "Seedream 5.5",
           "action": "image_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["1K", "2K"],
-            "ratios": ["1:1"],
-            "promotion": "image"
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "1K",
+              "2K"
+            ],
+            "ratios": [
+              "1:1"
+            ],
+            "offer": "image-event"
           }
         },
         {
           "id": "wan-2.7",
           "name": "Wan 2.7",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["720p", "1080p"],
-            "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4", "adaptive"],
-            "duration": [2, 15]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "720p",
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "adaptive"
+            ],
+            "duration": [
+              2,
+              15
+            ],
+            "firstFrame": "advertised"
           }
         },
         {
           "id": "wan3.0-video",
           "name": "Wan 3.0 Video",
           "action": "video_gen",
-          "billing": "api",
-          "design": {
-            "resolutions": ["480p", "720p", "1080p"],
-            "ratios": ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4", "adaptive"],
-            "duration": [2, 30]
+          "billing": "both",
+          "generation": {
+            "resolutions": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "ratios": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "21:9",
+              "4:3",
+              "3:4",
+              "adaptive"
+            ],
+            "duration": [
+              2,
+              30
+            ],
+            "firstFrame": "allowMissingRole"
           }
         }
       ]
     }
-  ]
+  ],
+  "plans": {
+    "credits": {
+      "shared": true,
+      "base": "Coding Plan",
+      "baseOnly": [
+        "Go"
+      ],
+      "overflow": "premium",
+      "premiumDirect": [
+        "GPT",
+        "Claude"
+      ]
+    },
+    "offers": [
+      {
+        "id": "image-event",
+        "limits": [
+          {
+            "plans": [
+              "Pro"
+            ],
+            "resolution": "1K"
+          },
+          {
+            "plans": [
+              "Max",
+              "Ultra $200"
+            ],
+            "resolution": "2K"
+          },
+          {
+            "plans": [
+              "Ultra $300",
+              "Ultra $400"
+            ],
+            "resolution": "4K"
+          }
+        ]
+      },
+      {
+        "id": "video-long",
+        "limits": [
+          {
+            "plans": [
+              "Pro"
+            ],
+            "resolution": "480p",
+            "seconds": 5
+          },
+          {
+            "plans": [
+              "Max"
+            ],
+            "resolution": "720p",
+            "seconds": 10
+          },
+          {
+            "plans": [
+              "Ultra $200"
+            ],
+            "resolution": "1080p",
+            "seconds": 20
+          },
+          {
+            "plans": [
+              "Ultra $300",
+              "Ultra $400"
+            ],
+            "resolution": "1080p",
+            "seconds": 45
+          }
+        ]
+      },
+      {
+        "id": "video-hd",
+        "limits": [
+          {
+            "plans": [
+              "Pro"
+            ],
+            "resolution": "1080p",
+            "seconds": 5
+          },
+          {
+            "plans": [
+              "Max"
+            ],
+            "resolution": "1080p",
+            "seconds": 10
+          },
+          {
+            "plans": [
+              "Ultra"
+            ],
+            "resolution": "1080p",
+            "seconds": 30
+          }
+        ]
+      }
+    ]
+  }
 }

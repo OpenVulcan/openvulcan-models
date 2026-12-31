@@ -27,6 +27,7 @@
         }
       }
     },
+    "plans": { "$ref": "#/definitions/plans" },
     "media": {
       "type": "array", "minItems": 1, "maxItems": 16,
       "items": {
@@ -41,7 +42,8 @@
                 "id": { "type": "string", "pattern": "^(Tripo/)?[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
                 "name": { "$ref": "#/definitions/modelName" },
                 "action": { "enum": ["image_gen", "video_gen", "speech", "vision", "search", "fetch", "transcribe", "audio_read", "audio_gen", "music_gen", "model_3d"] },
-                "billing": { "enum": ["plan", "api"] },
+                "billing": { "enum": ["plan", "api", "both"] },
+                "generation": { "$ref": "#/definitions/generation" },
                 "design": {
                   "type": "object", "additionalProperties": false, "required": ["resolutions", "ratios"],
                   "properties": {
@@ -98,6 +100,287 @@
     }
   },
   "definitions": {
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thinking": {
+          "enum": [
+            "adaptive",
+            "budget"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/definitions/inputCapability"
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "inputCapability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "formats"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "file",
+            "video"
+          ]
+        },
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "png",
+              "jpeg",
+              "webp",
+              "wav",
+              "mp3",
+              "pdf",
+              "mp4"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/definitions/inputCheck"
+          }
+        }
+      }
+    },
+    "inputCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "api",
+        "format",
+        "tested",
+        "method",
+        "status"
+      ],
+      "properties": {
+        "api": {
+          "enum": [
+            "openai-completions",
+            "openai-responses",
+            "anthropic-messages",
+            "google-generative-ai"
+          ]
+        },
+        "format": {
+          "type": "string"
+        },
+        "tested": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "method": {
+          "$ref": "#/definitions/id"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "upstream_error",
+            "http_error",
+            "no_content"
+          ]
+        },
+        "http": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolutions",
+        "ratios"
+      ],
+      "properties": {
+        "resolutions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "1K",
+              "1.5K",
+              "2K",
+              "4K",
+              "8K",
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ]
+          }
+        },
+        "ratios": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]?:[1-9][0-9]?|adaptive)$"
+          }
+        },
+        "duration": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          }
+        },
+        "firstFrame": {
+          "enum": [
+            "advertised",
+            "allowMissingRole"
+          ]
+        },
+        "offer": {
+          "$ref": "#/definitions/id"
+        }
+      }
+    },
+    "plans": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "credits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "shared",
+            "base",
+            "baseOnly",
+            "overflow",
+            "premiumDirect"
+          ],
+          "properties": {
+            "shared": {
+              "type": "boolean"
+            },
+            "base": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "baseOnly": {
+              "type": "array",
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+              }
+            },
+            "overflow": {
+              "enum": [
+                "premium",
+                "stop"
+              ]
+            },
+            "premiumDirect": {
+              "type": "array",
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+              }
+            }
+          }
+        },
+        "offers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "limits"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/id"
+              },
+              "limits": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "items": {
+                  "$ref": "#/definitions/planLimit"
+                }
+              }
+            }
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "planLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plans",
+        "resolution"
+      ],
+      "properties": {
+        "plans": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+          },
+          "minItems": 1
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        }
+      }
+    },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
     "entry": {
       "type": "object",
@@ -124,6 +407,7 @@
       "required": ["id", "name", "contextWindow", "maxContextWindow", "input", "reasoningEfforts"],
       "properties": {
         "id": { "type": "string", "pattern": "^(?!gpt-image-)[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$" },
+        "capabilities": { "$ref": "#/definitions/capabilities" },
         "api": { "enum": ["openai-completions", "openai-responses", "anthropic-messages", "google-generative-ai"] },
         "name": { "$ref": "#/definitions/modelName" },
         "contextWindow": { "$ref": "#/definitions/tokens" },
