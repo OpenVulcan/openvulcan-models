@@ -2,6 +2,10 @@
 
 OpenVulcan 的供应商清单插件与模型目录。每家供应商维护一个 `providers/<id>.json`，可以包含多个服务入口。DSH 只安装 OpenVulcan 主插件。清单独立发布到 npm，更新无需修改主插件、登录凭据或 DSH 源码。
 
+## 模型定价
+
+[独立定价目录](pricing/README.md) 按模型原厂维护版本、别名、服务档位与价格。它与供应商目录共用发布公钥，使用独立签名、版本和 npm 包 `@openvulcan/model-prices`。[多模态定价](pricing/media/catalog.json) 单列计费单位与适用条件，和文本目录分别签名，随同一价格包更新。更新价格无需重签或重发供应商目录。包含价格的完整本地校验和打包分别用 `npm run check` 与 `npm run pack:catalog`。
+
 ## 使用
 
 打开 OpenVulcan 的「模型目录」可下载已安装清单的更新、安装新增的供应商或导入签名 JSON。主插件仅下载 npm 版本元数据中的清单，不运行下载包里的代码。OpenAI 清单分别提供 ChatGPT 套餐对话模型和官方 API 图片模型。账号可用性、实时窗口和宿主协议支持仍由主插件核对。

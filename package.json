@@ -6,11 +6,15 @@
     "node": ">=24"
   },
   "scripts": {
+    "sign:prices": "node scripts/prices.mjs sign",
+    "check:prices": "node scripts/prices.mjs check",
+    "build:prices": "node scripts/prices.mjs build",
+    "pack:prices": "node scripts/prices.mjs pack",
     "keygen": "node scripts/cli.mjs keygen",
-    "check": "node scripts/cli.mjs check",
+    "check": "node scripts/cli.mjs check && npm run check:prices",
     "sign": "node scripts/cli.mjs sign",
-    "build": "node scripts/cli.mjs build",
-    "pack:catalog": "npm run build && node scripts/pack.mjs",
+    "build": "node scripts/cli.mjs build && npm run build:prices",
+    "pack:catalog": "npm run build && node scripts/pack.mjs && npm run pack:prices",
     "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
