@@ -21,7 +21,7 @@ npx openvulcan-models@latest import ./openai-1.2.0.json
 
 - `list` 展示随命令行发布的目录和已缓存的清单。`check` 验证在线目录，不安装供应商。`update` 更新默认的 OpenAI、带用量查询的供应商和已缓存的其他供应商，指定 ID 时只安装或更新该供应商。
 - `download` 下载当前目录指定的供应商快照，写入当前目录，不覆盖已有文件。`import` 校验并安装该文件。两台机器之间只需传递这个 JSON。
-- 缓存按接口等级隔离。等级 12 使用 `$DSH_HOME/cache/openvulcan/models/v12`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
+- 缓存按接口等级隔离。等级 13 使用 `$DSH_HOME/cache/openvulcan/models/v13`，保留旧版目录。未设置 `DSH_HOME` 时从 `~/.dsh` 开始。相同接口等级的主插件和命令行共享缓存。
 
 ## 清单契约
 
@@ -40,7 +40,13 @@ npx openvulcan-models@latest import ./openai-1.2.0.json
 | `entries[].models[].api` | 接口 6 的 `pi-ai.v1` 入口逐模型声明 Chat Completions、Responses、Anthropic Messages 或 Google Generative AI 协议。只在有依据时指定输出上限 |
 | `usage[]` | 接口 5 新增。每个受支持的原生或插件服务入口一条，只有用量扩展的供应商可将 `entries` 设为空数组 |
 
-当前接口等级为 12，仍可读取等级 1 至 11 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+当前接口等级为 13，仍可读取等级 1 至 12 的兼容清单。图片入口要求等级 2，图片定价要求等级 3。旧插件会保留已安装的兼容版。接口等级与 DSH 版本、OpenVulcan 主插件版本、供应商版本各自独立。
+
+### 接口 13 的 OpenDesign
+
+OpenDesign API 和 Account 共用签名清单。每个账号用自己的推理凭据查询 `GET https://amr-link.open-design.ai/v1/models`，只开放对应类型且已启用的模型。不要加 `?all=true`，也不要用 Key 名称、套餐名或余额推断权限。对话按模型声明路由，Claude 走 Anthropic Messages，GPT 走 OpenAI Responses，其余走 Chat Completions。手动添加的模型同样受账号权限限制。
+
+图片与视频单独列入 `media`，默认不对 AI 开启。`design` 中的分辨率、宽高比和视频时长来自官方 API 规格，例如 [Nano Banana 3](https://router.open-design.ai/zh/models/nano-banana-3/)、[Seedream 5.5](https://router.open-design.ai/zh/models/seedream-5-5/)、[HappyWan](https://router.open-design.ai/zh/models/happywan/) 和 [MAGI-2](https://router.open-design.ai/zh/models/magi-2/)。`promotion` 只标识适用的活动规则。[套餐活动](https://open-design.ai/zh/model-credits/)有独立的有效期和规格上限，超出可能消耗旗舰额度。账号可调用某个模型不代表免费。
 
 ### 接口 12 的 Step Plan 语音
 
@@ -72,7 +78,7 @@ Tavily 使用同一账号，分别声明 [Search](https://docs.tavily.com/docume
 
 ### 接口 6 的数据来源
 
-OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 使用授权目录，排除非聊天项目。其 `deepseek-v4.1-flash-1214` 沿用 Vulcan Code 验证的 128000 输出上限，目录标注值为 32000。MiniMax、StepFun 以已有协议适配和可核实的模型参数为准。
+OpenCode Go 采用官方推理目录的聊天模型，排除分类和嵌入。原生混合协议入口只补缺失项。CommandCode 的公开目录可用于检查模型和协议，套餐可用性仍由服务端决定。OpenDesign 对话参数以授权目录为准，保留 Vulcan Code 在 Chat Completions 上实测通过的 MiniMax M4 图片输入能力，尽管目录只标注了文本。MiniMax、StepFun 以已有协议适配和可核实的模型参数为准。
 
 目录 `2026.12.28.5` 将 MiniMax 更新到 `1.1.1`。中国和国际订阅入口不再补充 `MiniMax-M3`，保留 M3.1 Flash。宿主按量 API 的 M3 不受影响。
 

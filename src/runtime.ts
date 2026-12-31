@@ -15,7 +15,8 @@ const tokenPlanVersion = 9
 const tokenRhythmVersion = 10
 const studioVersion = 11
 const stepPlanAudioVersion = 12
-export const toolVersion = stepPlanAudioVersion
+const designVersion = 13
+export const toolVersion = designVersion
 export const rateScale = 1000
 export const packageName = 'openvulcan-models'
 export const compatibilityName = '@openvulcan/models'
@@ -111,6 +112,12 @@ export interface MediaEntry {
     name: string
     action: 'image_gen' | 'video_gen' | 'speech' | 'vision' | 'search' | 'fetch' | 'transcribe' | 'audio_read' | 'audio_gen' | 'music_gen' | 'model_3d'
     billing: 'plan' | 'api'
+    design?: {
+      resolutions: string[]
+      ratios: string[]
+      duration?: [number, number]
+      promotion?: 'image' | 'magi' | 'happywan'
+    }
   }[]
 }
 
@@ -312,6 +319,26 @@ function tokenPlanMedia(provider: string, model: MediaEntry['models'][number]) {
   }
 }
 
+function validateDesignMedia(model: MediaEntry['models'][number]) {
+  const spec = model.design
+  const image = model.action === 'image_gen'
+  ensure(spec && model.billing === 'api' && (image || model.action === 'video_gen'))
+  only(spec, ['resolutions', 'ratios', 'duration', 'promotion'])
+  const sizes = image ? ['1K', '1.5K', '2K', '4K', '8K'] : ['480p', '720p', '1080p', '4k']
+  ensure(Array.isArray(spec.resolutions) && spec.resolutions.length > 0 &&
+    spec.resolutions.every(r => sizes.includes(r)) && new Set(spec.resolutions).size === spec.resolutions.length)
+  ensure(Array.isArray(spec.ratios) && spec.ratios.length > 0 && spec.ratios.length <= 32 &&
+    spec.ratios.every(r => typeof r === 'string' && (/^[1-9][0-9]?:[1-9][0-9]?$/.test(r) || !image && r === 'adaptive')) &&
+    new Set(spec.ratios).size === spec.ratios.length)
+  const range = spec.duration
+  ensure(image ? range === undefined : Array.isArray(range) && range.length === 2 &&
+    positive(range[0]) && positive(range[1]) && range[0] <= range[1] && range[1] <= 120)
+  if (spec.promotion !== undefined) {
+    ensure(image ? spec.promotion === 'image' && ['nano-banana-3', 'seedream-5.0', 'seedream-5.5'].includes(model.id)
+      : spec.promotion === 'magi' && model.id === 'magi-2' || spec.promotion === 'happywan' && model.id === 'happywan')
+  }
+}
+
 function validateMedia(data: Provider) {
   if (data.media === undefined) return
   ensure(data.tool.min >= serviceVersion && Array.isArray(data.media) && data.media.length && data.media.length <= 16)
@@ -330,13 +357,14 @@ function validateMedia(data: Provider) {
       route.providerId === data.provider && data.entries.some(e => e.protocol === 'pi-ai.v1' &&
         e.binding.kind === 'plugin' && e.binding.providerId === route.providerId)
     const studio = data.provider === 'modelstudio' && route.providerId === data.provider
-    ensure(openai || step || tavily || tokenPlan || tokenRhythm || studio ||
+    const design = data.provider === 'open-design' && data.tool.min >= designVersion && route.providerId === data.provider
+    ensure(design || openai || step || tavily || tokenPlan || tokenRhythm || studio ||
       (data.provider === 'minimax' && ['minimax', 'minimax-cn'].includes(route.providerId)))
     ensure(!routes.has(route.providerId) && Array.isArray(route.models) && route.models.length <= 256)
     routes.add(route.providerId)
     const seen = new Set<string>()
     for (const m of route.models) {
-      only(m, ['id', 'name', 'action', 'billing'])
+      only(m, ['id', 'name', 'action', 'billing', ...(design ? ['design'] : [])])
       const key = m.action + '/' + m.id
       if (studio) {
         ensure(m.billing === 'api' && typeof m.action === 'string' && Object.hasOwn(studioMedia, m.action)
@@ -347,6 +375,12 @@ function validateMedia(data: Provider) {
       }
       ensure(typeof m.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(m.id) &&
         !seen.has(key) && title(m.name, 100))
+      if (design) {
+        validateDesignMedia(m)
+        ensure(!data.entries.some(e => e.models.some(chat => chat.id === m.id)))
+        seen.add(key)
+        continue
+      }
       if (step || tokenPlan) {
         ensure(step ? stepAudio(route.providerId, m, data.tool.min) : tokenPlanMedia(route.providerId, m))
         seen.add(key)
@@ -388,6 +422,12 @@ export function validateInference(data: Provider) {
   if (data.provider === 'modelstudio') {
     const dedicated = new Set([...Object.values(studioMedia).flat(), ...Object.values(studioUtilities).flat()])
     ensure(data.entries.every(entry => entry.models.every(model => !dedicated.has(model.id))))
+  }
+  if (data.provider === 'open-design' && data.tool.min >= designVersion) {
+    ensure(data.entries.length === 1 && data.entries.every(entry => entry.protocol === 'pi-ai.v1' &&
+      entry.binding.kind === 'plugin' && entry.binding.providerId === data.provider && entry.models.every(model =>
+        model.api === (model.id.startsWith('claude-') ? 'anthropic-messages'
+          : model.id.startsWith('gpt-') ? 'openai-responses' : 'openai-completions'))))
   }
   if (data.provider === 'tokenrhythm' || data.provider === 'modelstudio') {
     ensure(data.tool.min >= (data.provider === 'modelstudio' ? studioVersion : tokenRhythmVersion) && data.entries.length === 1 &&

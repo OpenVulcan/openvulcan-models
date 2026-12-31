@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "provider": "open-design",
   "name": "OpenDesign",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "tool": {
-    "min": 6
+    "min": 13
   },
   "entries": [
     {
@@ -16,6 +16,36 @@
       "protocol": "pi-ai.v1",
       "models": [
         {
+          "id": "claude-fable-5",
+          "name": "Claude Fable 5",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-fable-5.2",
+          "name": "Claude Fable 5.2",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
           "id": "claude-haiku-5.5",
           "name": "Claude Haiku 5.5",
           "api": "anthropic-messages",
@@ -24,6 +54,76 @@
           "maxOutputTokens": 128000,
           "input": ["text", "image"],
           "reasoningEfforts": ["none", "low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-opus-4.8",
+          "name": "Claude Opus 4.8",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-opus-5",
+          "name": "Claude Opus 5",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-opus-5.6",
+          "name": "Claude Opus 5.6",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-sonnet-5",
+          "name": "Claude Sonnet 5",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "name": "Claude Sonnet 5.6",
+          "api": "anthropic-messages",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
         },
         {
           "id": "deepseek-v4-flash",
@@ -71,7 +171,7 @@
           "api": "openai-completions",
           "contextWindow": 1048000,
           "maxContextWindow": 1048000,
-          "maxOutputTokens": 128000,
+          "maxOutputTokens": 32000,
           "input": ["text", "image"],
           "reasoningEfforts": ["low", "high", "max"]
         },
@@ -93,7 +193,77 @@
           "maxContextWindow": 1048000,
           "maxOutputTokens": 128000,
           "input": ["text"],
-          "reasoningEfforts": []
+          "reasoningEfforts": ["high"]
+        },
+        {
+          "id": "gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high"]
+        },
+        {
+          "id": "glm-5.2",
+          "name": "GLM-5.2",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text"],
+          "reasoningEfforts": ["low", "medium", "high"]
         },
         {
           "id": "glm-5.3-flash",
@@ -126,6 +296,46 @@
           "reasoningEfforts": ["low", "medium", "high"]
         },
         {
+          "id": "gpt-5.6-luna",
+          "name": "GPT-5.6 Luna",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "name": "GPT-5.6 Terra",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
           "id": "gpt-6-luna",
           "name": "GPT-6 Luna",
           "api": "openai-responses",
@@ -134,6 +344,126 @@
           "maxOutputTokens": 128000,
           "input": ["text", "image"],
           "reasoningEfforts": ["none", "low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6-sol",
+          "name": "GPT-6 Sol",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "name": "GPT-6.2 Astra",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxContextWindow": 1050000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "grok-4.5",
+          "name": "Grok 4.5",
+          "api": "openai-completions",
+          "contextWindow": 500000,
+          "maxContextWindow": 500000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "grok-4.6",
+          "name": "Grok 4.6",
+          "api": "openai-completions",
+          "contextWindow": 500000,
+          "maxContextWindow": 500000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "grok-4.7",
+          "name": "Grok 4.7",
+          "api": "openai-completions",
+          "contextWindow": 500000,
+          "maxContextWindow": 500000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "hy4",
+          "name": "HY4",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "hy4-flash",
+          "name": "HY4 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 64000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "hy4.1-flash",
+          "name": "HY4.1 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
         },
         {
           "id": "kimi-k2.7-code",
@@ -146,6 +476,26 @@
           "reasoningEfforts": []
         },
         {
+          "id": "kimi-k3",
+          "name": "Kimi K3",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["low", "high", "max"]
+        },
+        {
           "id": "kimi-k3.2-flash",
           "name": "Kimi K3.2 Flash",
           "api": "openai-completions",
@@ -153,7 +503,7 @@
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
           "input": ["text", "image"],
-          "reasoningEfforts": []
+          "reasoningEfforts": ["low", "high", "max"]
         },
         {
           "id": "kimi-k3.2-flash-eco",
@@ -163,7 +513,7 @@
           "maxContextWindow": 1048000,
           "maxOutputTokens": 32000,
           "input": ["text", "image"],
-          "reasoningEfforts": []
+          "reasoningEfforts": ["low", "high", "max"]
         },
         {
           "id": "mimo-v2.6-flash",
@@ -202,8 +552,18 @@
           "contextWindow": 1000000,
           "maxContextWindow": 1000000,
           "maxOutputTokens": 32000,
-          "input": ["text"],
+          "input": ["text", "image"],
           "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "muse-ember-1.0",
+          "name": "Muse Ember 1.0",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 128000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
         },
         {
           "id": "muse-ember-1.1",
@@ -214,6 +574,86 @@
           "maxOutputTokens": 128000,
           "input": ["text", "image"],
           "reasoningEfforts": ["minimal", "low", "medium", "high", "xhigh", "max"]
+        },
+        {
+          "id": "muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "muse-wonder",
+          "name": "Muse Wonder",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "qwen3.7-max",
+          "name": "Qwen3.7 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
+          "api": "openai-completions",
+          "contextWindow": 1000000,
+          "maxContextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": ["medium"]
+        },
+        {
+          "id": "seed-2.1-lite",
+          "name": "Seed 2.1 Lite",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "seed-2.1-pro",
+          "name": "Seed 2.1 Pro",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "seed-2.1-turbo",
+          "name": "Seed 2.1 Turbo",
+          "api": "openai-completions",
+          "contextWindow": 262000,
+          "maxContextWindow": 262000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
+        },
+        {
+          "id": "seed-2.2-turbo",
+          "name": "Seed 2.2 Turbo",
+          "api": "openai-completions",
+          "contextWindow": 1048000,
+          "maxContextWindow": 1048000,
+          "maxOutputTokens": 32000,
+          "input": ["text", "image"],
+          "reasoningEfforts": []
         }
       ]
     }
@@ -226,6 +666,250 @@
       "card": "windows",
       "bar": "tightest",
       "refreshSeconds": 300
+    }
+  ],
+  "media": [
+    {
+      "providerId": "open-design",
+      "models": [
+        {
+          "id": "doubao-seedance-2-0-260128",
+          "name": "Seedance 2.0",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p", "1080p", "4k"],
+            "ratios": ["16:9", "9:16", "1:1"],
+            "duration": [4, 30]
+          }
+        },
+        {
+          "id": "doubao-seedance-2-0-fast-260128",
+          "name": "Seedance 2.0 Fast",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [4, 15]
+          }
+        },
+        {
+          "id": "doubao-seedance-2-0-mini-260615",
+          "name": "Seedance 2.0 Mini",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [4, 15]
+          }
+        },
+        {
+          "id": "doubao-seedance-2-5-260628",
+          "name": "Seedance 2.5",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p", "1080p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [4, 30]
+          }
+        },
+        {
+          "id": "doubao-seedance-2-5-flash-261115",
+          "name": "Seedance 2.5 Flash",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [4, 30]
+          }
+        },
+        {
+          "id": "doubao-seedance-2-6-261215",
+          "name": "Seedance 2.6",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["720p", "1080p", "4k"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [4, 30]
+          }
+        },
+        {
+          "id": "doubao-seedance-2-6-flash-261215",
+          "name": "Seedance 2.6 Flash",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["720p", "1080p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [4, 30]
+          }
+        },
+        {
+          "id": "gpt-image-2",
+          "name": "GPT Image 2",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "2K"],
+            "ratios": ["1:1", "4:3", "3:4", "16:9", "9:16"]
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare",
+          "name": "GPT Image 2.6 Flare",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst",
+          "name": "GPT Image 2.6 Sunburst",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          }
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p", "1080p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
+            "duration": [2, 45],
+            "promotion": "happywan"
+          }
+        },
+        {
+          "id": "kling-4.5-preview",
+          "name": "Kling 4.5 Preview",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "1080p"],
+            "ratios": ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4", "adaptive"],
+            "duration": [3, 45]
+          }
+        },
+        {
+          "id": "magi-2",
+          "name": "MAGI-2",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1080p"],
+            "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+            "duration": [4, 5],
+            "promotion": "magi"
+          }
+        },
+        {
+          "id": "nano-banana-2",
+          "name": "Nano Banana 2",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "2K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          }
+        },
+        {
+          "id": "nano-banana-2-lite",
+          "name": "Nano Banana 2 Lite",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          }
+        },
+        {
+          "id": "nano-banana-3",
+          "name": "Nano Banana 3",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "2K", "4K", "8K"],
+            "ratios": ["1:1", "3:2", "2:3", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "4:1", "1:4", "8:1", "1:8"],
+            "promotion": "image"
+          }
+        },
+        {
+          "id": "seedream-5.0",
+          "name": "Seedream 5.0",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "2K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"],
+            "promotion": "image"
+          }
+        },
+        {
+          "id": "seedream-5.0-flash",
+          "name": "Seedream 5.0 Flash",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "1.5K", "2K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          }
+        },
+        {
+          "id": "seedream-5.0-pro",
+          "name": "Seedream 5.0 Pro",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "2K"],
+            "ratios": ["1:1", "16:9", "9:16", "4:3", "3:4"]
+          }
+        },
+        {
+          "id": "seedream-5.5",
+          "name": "Seedream 5.5",
+          "action": "image_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["1K", "2K"],
+            "ratios": ["1:1"],
+            "promotion": "image"
+          }
+        },
+        {
+          "id": "wan-2.7",
+          "name": "Wan 2.7",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["720p", "1080p"],
+            "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4", "adaptive"],
+            "duration": [2, 15]
+          }
+        },
+        {
+          "id": "wan3.0-video",
+          "name": "Wan 3.0 Video",
+          "action": "video_gen",
+          "billing": "api",
+          "design": {
+            "resolutions": ["480p", "720p", "1080p"],
+            "ratios": ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4", "adaptive"],
+            "duration": [2, 30]
+          }
+        }
+      ]
     }
   ]
 }

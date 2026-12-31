@@ -737,3 +737,28 @@ test('Step audio enforces the signed service, region, minimum tool and billing',
     assert.throws(() => readProvider(invalid))
   }
 })
+
+test('OpenDesign gates signed mixed-protocol chat and typed media on entitlement-aware readers', () => {
+  const id = 'open-design'
+  const chat = { ...model('claude-example'), api: 'anthropic-messages' }
+  const entry = { id, protocol: 'pi-ai.v1', binding: { kind: 'plugin', providerId: id }, models: [chat] }
+  const design = { resolutions: ['480p'], ratios: ['16:9'], duration: [2, 5], promotion: 'happywan' }
+  const video = { id: 'happywan', name: 'Video', action: 'video_gen', billing: 'api', design }
+  const route = { providerId: id, models: [video] }
+  const doc = { ...provider(id), tool: { min: 13 }, entries: [entry], media: [route] }
+  checkProvider(doc, id)
+  assert.deepEqual(readProvider(doc), doc)
+  for (const patch of [
+    { tool: { min: 12 } },
+    { entries: [{ ...entry, models: [{ ...chat, api: 'openai-completions' }] }] },
+    { entries: [{ ...entry, models: [{ ...chat, id: 'gpt-example' }] }] },
+    { media: [{ ...route, providerId: 'open-design-account' }] },
+    ...[{ path: 'other' }, { design: undefined }, { action: 'image_gen' },
+      ...[{ resolutions: ['1K'] }, { ratios: ['anything'] }, { duration: [5, 2] }, { promotion: 'magi' },
+        { url: 'https://example.invalid' }].map(p => ({ design: { ...design, ...p } }))]
+      .map(p => ({ media: [{ ...route, models: [{ ...video, ...p }] }] })),
+  ]) {
+    assert.throws(() => checkProvider({ ...doc, ...patch }, id))
+    assert.throws(() => readProvider({ ...doc, ...patch }))
+  }
+})

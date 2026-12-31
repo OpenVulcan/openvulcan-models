@@ -41,7 +41,16 @@
                 "id": { "type": "string", "pattern": "^(Tripo/)?[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
                 "name": { "$ref": "#/definitions/modelName" },
                 "action": { "enum": ["image_gen", "video_gen", "speech", "vision", "search", "fetch", "transcribe", "audio_read", "audio_gen", "music_gen", "model_3d"] },
-                "billing": { "enum": ["plan", "api"] }
+                "billing": { "enum": ["plan", "api"] },
+                "design": {
+                  "type": "object", "additionalProperties": false, "required": ["resolutions", "ratios"],
+                  "properties": {
+                    "resolutions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["1K", "1.5K", "2K", "4K", "8K", "480p", "720p", "1080p", "4k"] } },
+                    "ratios": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "type": "string", "pattern": "^([1-9][0-9]?:[1-9][0-9]?|adaptive)$" } },
+                    "duration": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 120 } },
+                    "promotion": { "enum": ["image", "magi", "happywan"] }
+                  }
+                }
               }
             }
           }
